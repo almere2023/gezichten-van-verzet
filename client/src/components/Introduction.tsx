@@ -89,7 +89,7 @@ export default function Introduction() {
                 <div className="absolute -top-3 -right-3 rotate-12 z-20 opacity-70">
                   <div className="border-2 border-[#e0d9c5]/40 bg-[#121212] rounded-sm px-3 py-2">
                     <div className="text-[#e0d9c5] text-center font-['Courier_New'] tracking-wider text-xs font-bold">
-                      ARCHIEF
+                      PODCAST
                     </div>
                   </div>
                 </div>
