@@ -188,86 +188,72 @@ export default function WhatWouldYouDo() {
                 </h4>
               </div>
 
-              <div className="space-y-3">
+              <div className="space-y-4">
                 {situation.choices.map((choice) => (
-                  <motion.button
-                    key={choice.id}
-                    onClick={() => handleChoiceSelect(choice.id)}
-                    disabled={showResponse}
-                    whileHover={{ scale: 1.005, transition: { duration: 0.2 } }}
-                    className={`w-full text-left p-5 border transition-all duration-300 font-['Courier_New'] flex items-center group rounded-sm relative overflow-hidden
-                      ${selectedChoice === choice.id 
-                        ? 'bg-[#1a1a1a] border-[#FF6B00] text-[#e0d9c5]' 
-                        : 'border-[#3d3d3d] text-[#e0d9c5]/80 hover:bg-[#1a1a1a] hover:border-[#FF6B00]/50'}
-                      ${showResponse && selectedChoice !== choice.id ? 'opacity-40' : ''}
-                    `}
-                  >
-                    {/* Decoratieve achtergrond voor geselecteerde keuze */}
-                    {selectedChoice === choice.id && (
-                      <div className="absolute inset-0 bg-[#FF6B00]/5 pointer-events-none"></div>
-                    )}
+                  <div key={choice.id} className="relative">
+                    <motion.button
+                      onClick={() => handleChoiceSelect(choice.id)}
+                      disabled={showResponse}
+                      whileHover={{ scale: 1.005, transition: { duration: 0.2 } }}
+                      className={`w-full text-left p-5 border transition-all duration-300 font-['Courier_New'] flex items-center group rounded-sm relative overflow-hidden
+                        ${selectedChoice === choice.id 
+                          ? 'bg-[#1a1a1a] border-[#FF6B00] text-[#e0d9c5]' 
+                          : 'border-[#3d3d3d] text-[#e0d9c5]/80 hover:bg-[#1a1a1a] hover:border-[#FF6B00]/50'}
+                        ${showResponse && selectedChoice !== choice.id ? 'opacity-40' : ''}
+                      `}
+                    >
+                      {/* Decoratieve achtergrond voor geselecteerde keuze */}
+                      {selectedChoice === choice.id && (
+                        <div className="absolute inset-0 bg-[#FF6B00]/5 pointer-events-none"></div>
+                      )}
+                      
+                      <div className={`min-w-8 h-8 flex items-center justify-center mr-4 text-sm border-2 transition-all font-['Bebas_Neue']
+                        ${selectedChoice === choice.id 
+                          ? 'border-[#FF6B00] bg-[#FF6B00]/20 text-[#FF6B00]' 
+                          : 'border-[#3d3d3d] group-hover:border-[#FF6B00]/50 group-hover:text-[#FF6B00]'}
+                      `}>
+                        {choice.id.slice(-1)}
+                      </div>
+                      <span className="flex-1">{choice.text}</span>
+                    </motion.button>
                     
-                    <div className={`min-w-8 h-8 flex items-center justify-center mr-4 text-sm border-2 transition-all font-['Bebas_Neue']
-                      ${selectedChoice === choice.id 
-                        ? 'border-[#FF6B00] bg-[#FF6B00]/20 text-[#FF6B00]' 
-                        : 'border-[#3d3d3d] group-hover:border-[#FF6B00]/50 group-hover:text-[#FF6B00]'}
-                    `}>
-                      {choice.id.slice(-1)}
-                    </div>
-                    <span className="flex-1">{choice.text}</span>
-                    
-                    {selectedChoice === choice.id && (
-                      <Check className="h-5 w-5 text-[#FF6B00] ml-2" />
+                    {/* Sam's reactie direct onder de geselecteerde keuze */}
+                    {selectedChoice === choice.id && showResponse && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: 'auto' }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.3 }}
+                        className="mt-1 border-l-2 border-[#FF6B00] bg-[#1a1a1a]/60 p-4 rounded-sm"
+                      >
+                        <div className="flex items-center mb-2">
+                          <Award className="text-[#FF6B00] mr-2" size={16} />
+                          <h5 className="text-[#e0d9c5] font-['Bebas_Neue'] tracking-wide text-base">
+                            Wat Samuel deed:
+                          </h5>
+                        </div>
+                        <p className="text-[#e0d9c5]/90 font-['Courier_New'] text-sm leading-relaxed">
+                          {situation.samResponse}
+                        </p>
+                        
+                        <div className="flex justify-end mt-4">
+                          <motion.button 
+                            onClick={handleNext}
+                            whileHover={{ scale: 1.05 }}
+                            className="flex items-center text-[#e0d9c5] bg-[#9b3a00]/20 border border-[#FF6B00]/50 py-1 px-3 rounded-sm group transition-colors duration-300 hover:bg-[#9b3a00]/40"
+                          >
+                            <span className="text-xs font-['Courier_New']">
+                              {currentSituation === situations.length - 1 ? 'Afronden' : 'Volgende situatie'}
+                            </span>
+                            <ArrowRightCircle className="w-3 h-3 ml-2 transition-transform group-hover:translate-x-1" />
+                          </motion.button>
+                        </div>
+                      </motion.div>
                     )}
-                  </motion.button>
+                  </div>
                 ))}
               </div>
             </div>
-
-            {/* Sam's reactie met verbeterde styling */}
-            <AnimatePresence>
-              {showResponse && (
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 20 }}
-                  transition={{ duration: 0.5 }}
-                  className="mt-10 mb-4 relative"
-                >
-                  {/* Decoratieve lijn tussen de keuze en het antwoord */}
-                  <div className="absolute top-0 left-1/2 -translate-x-1/2 w-16 h-8 border-l-2 border-b-2 border-[#3d3d3d]"></div>
-                  
-                  <div className="bg-[#1a1a1a] border border-[#3d3d3d] p-6 rounded-sm mt-8">
-                    <div className="flex items-center mb-3">
-                      <Award className="text-[#FF6B00] mr-2" size={20} />
-                      <h4 className="text-[#e0d9c5] font-['Bebas_Neue'] tracking-wide text-lg flex-1">
-                        Wat Samuel deed:
-                      </h4>
-                    </div>
-                    
-                    <div className="relative pl-6 mb-6">
-                      <div className="absolute top-0 left-0 w-1 h-full bg-[#FF6B00]/50"></div>
-                      <p className="text-[#e0d9c5]/90 font-['Courier_New'] leading-relaxed">
-                        {situation.samResponse}
-                      </p>
-                    </div>
-
-                    <div className="flex justify-end">
-                      <motion.button 
-                        onClick={handleNext}
-                        whileHover={{ scale: 1.05 }}
-                        className="flex items-center text-[#e0d9c5] bg-[#9b3a00]/20 border border-[#FF6B00]/50 py-2 px-4 rounded-sm group transition-colors duration-300 hover:bg-[#9b3a00]/40"
-                      >
-                        <span className="text-sm font-['Courier_New']">
-                          {currentSituation === situations.length - 1 ? 'Afronden' : 'Volgende situatie'}
-                        </span>
-                        <ArrowRightCircle className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
-                      </motion.button>
-                    </div>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
           </div>
         ) : (
           <div className="p-8">
