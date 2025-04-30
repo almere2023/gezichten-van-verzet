@@ -297,6 +297,51 @@ export default function Timeline({ events }: TimelineProps) {
       description: 'De vier verzetshelden worden herbegraven op Erevelden en Erebegraafplaatsen in Bloemendaal, Ancol en Driebergen.',
       position: 'left',
       heroIds: ['helena', 'reinder', 'frans', 'samuel']
+    },
+    {
+      id: 24,
+      year: '1945',
+      date: '15 augustus 1945',
+      title: 'Einde oorlog in Azië',
+      description: 'Einde oorlog in Azië na Japanse overgave - nasleep verzet De Lange.',
+      position: 'right',
+      heroIds: ['reinder']
+    },
+    {
+      id: 25,
+      year: '1946',
+      date: '1946-1948',
+      title: 'Eerbewijzen en naamswijzigingen',
+      description: 'Eerbewijzen en verzoeken tot naamswijziging van straten, oprichting Duwaerprijs.',
+      position: 'left',
+      heroIds: ['frans']
+    },
+    {
+      id: 26,
+      year: '1950',
+      date: '1950',
+      title: 'Militaire Willems-Orde',
+      description: 'De Lange postuum onderscheiden met Militaire Willems-Orde.',
+      position: 'right',
+      heroIds: ['reinder']
+    },
+    {
+      id: 27,
+      year: '1984',
+      date: '1984',
+      title: 'Vernoeming Politieacademie Apeldoorn',
+      description: 'Politieacademie Apeldoorn vernoemd naar Samuel Esmeijer.',
+      position: 'left',
+      heroIds: ['samuel']
+    },
+    {
+      id: 28,
+      year: '1990',
+      date: 'Jaren 90 - heden',
+      title: 'Straatnamen als eerbetoon',
+      description: 'Straatnamen in Almere, Middelburg, Amsterdam en Leidschendam vernoemd naar de verzetshelden.',
+      position: 'right',
+      heroIds: ['helena', 'reinder', 'frans', 'samuel']
     }
   ];
 
@@ -632,7 +677,7 @@ export default function Timeline({ events }: TimelineProps) {
                     
                     {event.heroIds && event.heroIds.length > 0 && (
                       <div className="mt-3 flex flex-wrap gap-2">
-                        {event.heroIds.map(heroId => {
+                        {event.heroIds.map((heroId: string) => {
                           const hero = getHeroById(heroId);
                           if (!hero) return null;
                           return (

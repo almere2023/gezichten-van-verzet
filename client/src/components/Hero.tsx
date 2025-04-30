@@ -16,14 +16,14 @@ export default function Hero() {
       
       {/* Hero background with subtle animation */}
       <motion.div 
-        className="absolute inset-0 opacity-20"
+        className="absolute inset-0 opacity-80"
         initial={{ scale: 1.1, opacity: 0 }}
-        animate={{ scale: 1, opacity: 0.2 }}
+        animate={{ scale: 1, opacity: 0.8 }}
         transition={{ duration: 2 }}
       >
         <img 
-          src="https://images.unsplash.com/photo-1600956571049-9aaa86612e6e?auto=format&fit=crop&q=80" 
-          alt="Historische foto van Nederlands verzet tijdens WOII" 
+          src="/assets/header-image.png" 
+          alt="Gezichten van Verzet - Nederlandse verzetsstrijders tijdens WOII" 
           className="w-full h-full object-cover" 
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[hsl(var(--memorial-blue-900))] via-transparent to-transparent"></div>
