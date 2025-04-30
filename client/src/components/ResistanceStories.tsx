@@ -9,10 +9,10 @@ interface ResistanceStoriesProps {
 }
 
 export default function ResistanceStories({ stories }: ResistanceStoriesProps) {
-  const [showAll, setShowAll] = useState(false);
+  const [showAll, setShowAll] = useState(true);
   
-  // Display only first 3 stories unless "show all" is clicked
-  const displayedStories = showAll ? stories : stories.slice(0, 3);
+  // Display all stories by default
+  const displayedStories = stories;
 
   const container = {
     hidden: { opacity: 0 },
@@ -46,19 +46,7 @@ export default function ResistanceStories({ stories }: ResistanceStoriesProps) {
           ))}
         </motion.div>
         
-        {stories.length > 3 && (
-          <div className="mt-8 text-center">
-            <motion.button 
-              className="inline-flex items-center bg-[hsl(var(--memorial-blue-900))] hover:bg-[hsl(var(--memorial-blue-800))] text-white px-6 py-3 rounded-md font-medium transition-colors duration-200"
-              onClick={() => setShowAll(!showAll)}
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-            >
-              <span>{showAll ? 'Minder verhalen tonen' : 'Meer verhalen ontdekken'}</span>
-              <ChevronDown className={`w-4 h-4 ml-2 transition-transform duration-300 ${showAll ? 'rotate-180' : ''}`} />
-            </motion.button>
-          </div>
-        )}
+        {/* Toon alle verhalen standaard */}
       </div>
     </section>
   );

@@ -46,7 +46,7 @@ export default function StoryCard({ story }: StoryCardProps) {
         
         {/* Spotify player preview */}
         <Link href={`/verhaal/${story.id}`}>
-          <a className="bg-[hsl(var(--memorial-grey-100))] rounded p-3 mb-4 flex items-center hover:bg-[hsl(var(--memorial-grey-200))] transition-colors duration-200">
+          <div className="bg-[hsl(var(--memorial-grey-100))] rounded p-3 mb-4 flex items-center hover:bg-[hsl(var(--memorial-grey-200))] transition-colors duration-200 cursor-pointer">
             <div className="w-10 h-10 bg-[hsl(var(--memorial-blue-900))] rounded-full flex items-center justify-center mr-3 flex-shrink-0">
               <Play className="w-4 h-4 text-white" />
             </div>
@@ -54,7 +54,7 @@ export default function StoryCard({ story }: StoryCardProps) {
               <div className="text-sm font-medium">{`Aflevering ${story.id}: ${story.title}`}</div>
               <div className="text-xs text-[hsl(var(--memorial-grey-500))]">{story.duration}</div>
             </div>
-          </a>
+          </div>
         </Link>
         
         <div className="flex justify-between items-center">
@@ -63,10 +63,10 @@ export default function StoryCard({ story }: StoryCardProps) {
             <span>{story.timeframe}</span>
           </div>
           <Link href={`/verhaal/${story.id}`}>
-            <a className="text-[hsl(var(--memorial-blue-700))] hover:text-[hsl(var(--memorial-orange-500))] flex items-center text-sm font-medium">
+            <span className="text-[hsl(var(--memorial-blue-700))] hover:text-[hsl(var(--memorial-orange-500))] flex items-center text-sm font-medium cursor-pointer">
               <span>Meer lezen</span>
               <ChevronRight className="w-4 h-4 ml-1" />
-            </a>
+            </span>
           </Link>
         </div>
       </div>

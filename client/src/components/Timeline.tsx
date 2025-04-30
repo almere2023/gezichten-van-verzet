@@ -3,6 +3,12 @@ import { useState, useRef } from 'react';
 import { TimelineEvent } from '@shared/schema';
 import { Calendar, ExternalLink } from 'lucide-react';
 
+// Import hero photos
+import helenaPhoto from '@assets/Helena_Kuipers-Rietberg(c)OGS.jpg';
+import reinderPhoto from '@assets/Reinder de Lange(c)OGS.jpg';
+import fransPhoto from '@assets/Frans_Duwaer(c)OGS.png';
+import samuelPhoto from '@assets/Samuel_Esmeijer(c)OGS.jpg';
+
 interface TimelineProps {
   events: TimelineEvent[];
 }
@@ -40,7 +46,7 @@ export default function Timeline({ events }: TimelineProps) {
     { 
       id: 'helena', 
       name: 'Helena Kuipers-Rietberg', 
-      photo: 'https://images.unsplash.com/photo-1551845889-a19ca8932169?auto=format&fit=crop&q=80&w=300',
+      photo: helenaPhoto,
       color: 'hsl(var(--memorial-orange-500))',
       birthYear: '1893',
       birthDate: '26 mei 1893',
@@ -51,7 +57,7 @@ export default function Timeline({ events }: TimelineProps) {
     { 
       id: 'reinder', 
       name: 'Reinder de Lange', 
-      photo: 'https://images.unsplash.com/photo-1562895978-63222af2d7dd?auto=format&fit=crop&q=80&w=300',
+      photo: reinderPhoto,
       color: 'hsl(215, 70%, 40%)',
       birthYear: '1896',
       birthDate: '22 februari 1896',
@@ -62,7 +68,7 @@ export default function Timeline({ events }: TimelineProps) {
     { 
       id: 'frans', 
       name: 'Frans Duwaer', 
-      photo: 'https://images.unsplash.com/photo-1575994927432-249edb65cc87?auto=format&fit=crop&q=80&w=300',
+      photo: fransPhoto,
       color: 'hsl(var(--memorial-blue-500))',
       birthYear: '1911',
       birthDate: '1 januari 1911',
@@ -73,7 +79,7 @@ export default function Timeline({ events }: TimelineProps) {
     { 
       id: 'samuel', 
       name: 'Samuel Esmeijer', 
-      photo: 'https://images.unsplash.com/photo-1605627079912-97c3810a11a4?auto=format&fit=crop&q=80&w=300',
+      photo: samuelPhoto,
       color: 'hsl(130, 50%, 40%)',
       birthYear: '1920',
       birthDate: '20 december 1920',
@@ -415,6 +421,39 @@ export default function Timeline({ events }: TimelineProps) {
     <div className="mt-8 flex flex-wrap justify-center gap-4">
       <div className="mx-auto">
         <div className="flex flex-wrap justify-center gap-3 mb-4">
+          <motion.div
+            key="all"
+            className={`relative cursor-pointer transition-all duration-300 rounded-full overflow-hidden border-4 hero-card ${
+              activeHero === null 
+                ? 'shadow-xl scale-110 z-10' 
+                : 'border-white shadow-md hover:scale-105'
+            }`}
+            style={{ borderColor: activeHero === null ? 'hsl(var(--memorial-blue-900))' : 'white' }}
+            onClick={() => setActiveHero(null)}
+            whileHover={{ y: -5 }}
+            whileTap={{ scale: 0.95 }}
+          >
+            <div className="w-20 h-20 md:w-24 md:h-24 relative bg-[hsl(var(--memorial-blue-900))] flex items-center justify-center">
+              <span className="text-white font-bold text-lg">ALLE</span>
+              <div className={`absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex flex-col justify-end p-1.5 ${
+                activeHero === null ? 'opacity-100' : 'opacity-80 hover:opacity-100'
+              }`}>
+                <div className="text-white text-[10px] leading-tight text-center font-medium">
+                  <div>1940-1945</div>
+                </div>
+              </div>
+            </div>
+            {activeHero === null && (
+              <motion.div 
+                className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-4 h-4 rotate-45 z-20"
+                style={{ backgroundColor: 'hsl(var(--memorial-blue-900))' }}
+                initial={{ y: 10, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ duration: 0.3 }}
+              />
+            )}
+          </motion.div>
+          
           {heroes.map((hero) => (
             <motion.div
               key={hero.id}
@@ -475,244 +514,160 @@ export default function Timeline({ events }: TimelineProps) {
               </motion.div>
             </AnimatePresence>
           ) : (
-            <p className="text-[hsl(var(--memorial-grey-600))] text-sm mt-1">
-              Klik op een portret om hun verhaal te ontdekken
-            </p>
+            <motion.div 
+              className="text-center px-4 py-2 rounded-lg shadow-md bg-[hsl(var(--memorial-blue-900))]"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3 }}
+            >
+              <h3 className="text-white font-medium text-lg">Alle Verzetshelden</h3>
+              <p className="text-white/90 text-sm">Bekijk de complete tijdlijn</p>
+            </motion.div>
           )}
         </div>
       </div>
     </div>
   );
 
-  // Timeline event component
-  const TimelineEventCard = ({ event, index, position }: { event: any, index: number, position: string }) => {
-    const isLeft = position === 'left';
-    const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
-    const showOnLeft = isLeft || isMobile;
-    
-    return (
-      <motion.div 
-        id={`event-${event.id}`}
-        className={`flex flex-col md:flex-row items-center mb-12 last:mb-0 ${
-          activeEvent === event.id ? 'scale-105 z-20' : ''
-        }`}
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-50px" }}
-        transition={{ duration: 0.6, delay: index * 0.1 }}
-        onClick={() => setActiveEvent(activeEvent === event.id ? null : event.id)}
-      >
-        {showOnLeft ? (
-          <>
-            <div className="md:w-1/2 md:pr-8 md:text-right mb-4 md:mb-0">
-              <motion.div 
-                className={`bg-white p-5 rounded-lg shadow-md inline-block transition-all duration-300 border-l-4 paper-texture ${
-                  activeEvent === event.id ? 'shadow-xl -translate-y-1' : 'hover:shadow-lg hover:-translate-y-1'
-                }`}
-                style={{ borderLeftColor: getEventColor(event) }}
-                whileHover={{ scale: 1.02 }}
-                transition={{ duration: 0.2 }}
-              >
-                <TimelineCardContent event={event} />
-              </motion.div>
-            </div>
-            <TimelineYearMarker event={event} />
-            <div className="md:w-1/2 md:pl-8 hidden md:block"></div>
-          </>
-        ) : (
-          <>
-            <div className="md:w-1/2 md:pr-8 hidden md:block"></div>
-            <TimelineYearMarker event={event} />
-            <div className="md:w-1/2 md:pl-8 mb-4 md:mb-0">
-              <motion.div 
-                className={`bg-white p-5 rounded-lg shadow-md inline-block transition-all duration-300 border-l-4 paper-texture ${
-                  activeEvent === event.id ? 'shadow-xl -translate-y-1' : 'hover:shadow-lg hover:-translate-y-1'
-                }`}
-                style={{ borderLeftColor: getEventColor(event) }}
-                whileHover={{ scale: 1.02 }}
-                transition={{ duration: 0.2 }}
-              >
-                <TimelineCardContent event={event} />
-              </motion.div>
-            </div>
-          </>
-        )}
-      </motion.div>
-    );
-  };
-
-  // Timeline year marker component
-  const TimelineYearMarker = ({ event }: { event: any }) => (
-    <motion.div 
-      className={`w-12 h-12 rounded-full flex items-center justify-center z-10 flex-shrink-0 shadow-lg border-4 border-white transition-all duration-300 ${
-        activeEvent === event.id ? 'scale-110' : ''
-      }`}
-      style={{ backgroundColor: getEventColor(event) }}
-      whileHover={{ scale: 1.2 }}
-      whileTap={{ scale: 0.9 }}
-      transition={{ duration: 0.2 }}
-    >
-      <span className="text-white font-bold">{event.year}</span>
-    </motion.div>
-  );
-
-  // Timeline card content component
-  const TimelineCardContent = ({ event }: { event: any }) => (
-    <>
-      <div className="flex flex-wrap items-center gap-1 mb-2">
-        <span className="text-sm font-medium flex items-center gap-1.5 bg-[hsla(var(--memorial-blue-100),0.6)] px-2 py-0.5 rounded text-[hsl(var(--memorial-blue-900))]">
-          <Calendar className="w-3 h-3" />
-          {event.date}
-        </span>
-        
-        {event.heroIds && event.heroIds.length > 0 && (
-          <div className="flex -space-x-2 ml-1">
-            {event.heroIds.map((heroId: string) => {
-              const hero = getHeroById(heroId);
-              return hero ? (
-                <div 
-                  key={heroId}
-                  className="w-6 h-6 rounded-full border-2 border-white overflow-hidden"
-                  style={{ borderColor: activeHero === heroId ? hero.color : 'white' }}
-                  title={hero.name}
-                >
-                  <img 
-                    src={hero.photo} 
-                    alt={hero.name} 
-                    className="w-full h-full object-cover grayscale" 
-                  />
-                </div>
-              ) : null;
-            })}
-          </div>
-        )}
-      </div>
-      
-      <h3 className="font-serif text-lg font-bold mt-1 mb-2 text-[hsl(var(--memorial-blue-900))]">
-        {event.title}
-      </h3>
-      <p className="text-sm text-[hsl(var(--memorial-grey-700))]">
-        {event.description}
-      </p>
-    </>
-  );
-
-  // No events message component
-  const NoEventsMessage = () => (
-    <div className="text-center py-8">
-      <motion.div 
-        className="bg-white p-6 rounded-lg shadow-md inline-block max-w-md"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4 }}
-      >
-        <h3 className="font-serif text-lg font-bold mb-3 text-[hsl(var(--memorial-blue-900))]">
-          Geen gebeurtenissen gevonden
-        </h3>
-        <p className="text-[hsl(var(--memorial-grey-700))] mb-4">
-          Selecteer een andere verzetsstrijder of reset de filters om gebeurtenissen te bekijken.
+  return (
+    <section id="tijdlijn" className="py-16 px-4 bg-[hsl(var(--memorial-grey-50))]">
+      <div className="container mx-auto">
+        <h2 className="text-2xl md:text-3xl font-serif font-bold text-center mb-6">Tijdlijn van Verzet</h2>
+        <p className="text-center text-[hsl(var(--memorial-blue-800))] max-w-2xl mx-auto mb-8">
+          Volg de belangrijke momenten in de levens van vier verzetshelden. Selecteer een persoon om hun individuele tijdlijn te bekijken, of bekijk de complete chronologie.
         </p>
-        <button
-          className="bg-[hsl(var(--memorial-blue-700))] hover:bg-[hsl(var(--memorial-blue-800))] text-white px-4 py-2 rounded-md text-sm transition-colors duration-200"
-          onClick={() => setActiveHero(null)}
-        >
-          Toon alle gebeurtenissen
-        </button>
-      </motion.div>
-    </div>
-  );
-
-  // Timeline navigation component
-  const TimelineNavigation = () => (
-    <motion.div 
-      className="mt-8 flex justify-center"
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.3, duration: 0.4 }}
-    >
-      <div className="inline-flex bg-white shadow-md rounded-full p-1.5">
-        <button 
-          className="px-3 py-1.5 text-sm rounded-full font-medium transition-all duration-200 flex items-center gap-1.5 hover:bg-[hsl(var(--memorial-grey-50))]"
-          onClick={() => navigateTo('start')}
-        >
-          <span className="w-3 h-3 rounded-full bg-[hsl(var(--memorial-orange-500))]"></span>
-          Begin
-        </button>
         
-        {filteredEvents.length > 6 && (
-          <>
-            <span className="mx-1 text-[hsl(var(--memorial-grey-400))]">•</span>
+        <HeroSelector />
+        
+        <div className="flex justify-center my-8">
+          <div className="flex gap-2">
             <button 
-              className="px-3 py-1.5 text-sm rounded-full font-medium transition-all duration-200 hover:bg-[hsl(var(--memorial-grey-50))]"
+              onClick={() => navigateTo('start')}
+              className="py-1 px-2 rounded text-sm bg-[hsl(var(--memorial-blue-900))] text-white hover:bg-[hsl(var(--memorial-blue-700))] transition-colors"
+            >
+              Begin
+            </button>
+            <button 
               onClick={() => navigateTo('middle')}
+              className="py-1 px-2 rounded text-sm bg-[hsl(var(--memorial-blue-900))] text-white hover:bg-[hsl(var(--memorial-blue-700))] transition-colors"
             >
               Midden
             </button>
-          </>
-        )}
-        
-        <span className="mx-1 text-[hsl(var(--memorial-grey-400))]">•</span>
-        <button 
-          className="px-3 py-1.5 text-sm rounded-full font-medium transition-all duration-200 flex items-center gap-1.5 hover:bg-[hsl(var(--memorial-grey-50))]"
-          onClick={() => navigateTo('end')}
-        >
-          Einde
-          <span className="w-3 h-3 rounded-full bg-[hsl(var(--memorial-blue-900))]"></span>
-        </button>
-      </div>
-    </motion.div>
-  );
-
-  return (
-    <section id="tijdlijn" className="py-12 md:py-16 px-4 bg-[hsla(var(--memorial-blue-100),0.5)]">
-      <div className="container mx-auto">
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <h2 className="section-title">Tijdlijn van Verzet</h2>
-          <p className="section-description mb-6">
-            Ontdek het verhaal van vier bijzondere verzetshelden uit de podcastserie "Gezichten van Verzet" – 
-            Helena Kuipers-Rietberg, Reinder de Lange, Frans Duwaer en Samuel Esmeijer.
-          </p>
-
-          {/* Hero selection */}
-          <HeroSelector />
-        </div>
-
-        {/* Timeline container */}
-        <div className="relative max-w-5xl mx-auto" ref={timelineRef}>
-          {/* Timeline line */}
-          <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-1.5 bg-gradient-to-b from-[hsla(var(--memorial-blue-300),0.5)] via-[hsl(var(--memorial-blue-300))] to-[hsla(var(--memorial-blue-300),0.5)] rounded-full"></div>
-          
-          {/* Timeline events */}
-          <div className="relative z-10 max-h-[800px] overflow-y-auto px-4 pb-8 timeline-scrollbar" style={{ scrollBehavior: 'smooth' }}>
-            {filteredEvents.length > 0 ? (
-              filteredEvents.map((event, index) => (
-                <TimelineEventCard 
-                  key={event.id} 
-                  event={event} 
-                  index={index} 
-                  position={event.position} 
-                />
-              ))
-            ) : (
-              <NoEventsMessage />
-            )}
+            <button 
+              onClick={() => navigateTo('end')}
+              className="py-1 px-2 rounded text-sm bg-[hsl(var(--memorial-blue-900))] text-white hover:bg-[hsl(var(--memorial-blue-700))] transition-colors"
+            >
+              Einde
+            </button>
           </div>
-          
-          {/* Timeline navigation */}
-          {filteredEvents.length > 4 && <TimelineNavigation />}
         </div>
         
-        {/* Footer */}
-        <div className="text-center mt-12">
-          <a 
-            href="https://www.4en5mei.nl/oorlogsmonumenten/zoeken/monument/1823/nationaal-monument-op-de-waalsdorpervlakte"
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="inline-flex items-center bg-[hsl(var(--memorial-blue-900))] hover:bg-[hsl(var(--memorial-blue-800))] text-white px-6 py-3 rounded-md font-medium transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5"
-          >
-            <span>Bekijk Nederlandse oorlogsmonumenten</span>
-            <ExternalLink className="w-4 h-4 ml-2" />
-          </a>
+        <div 
+          ref={timelineRef}
+          className="relative max-h-[600px] overflow-y-auto pr-2 timeline-container"
+        >
+          <div className="absolute top-0 bottom-0 left-1/2 w-0.5 bg-[hsl(var(--memorial-blue-900))] transform -translate-x-1/2"></div>
+          
+          <div className="relative">
+            {filteredEvents.map((event: any, index) => {
+              const isLeft = event.position === 'left';
+              const eventColor = getEventColor(event);
+              
+              return (
+                <motion.div 
+                  key={event.id}
+                  id={`event-${event.id}`}
+                  className={`mb-8 flex justify-${isLeft ? 'start' : 'end'} relative timeline-item`}
+                  initial={{ opacity: 0, x: isLeft ? -50 : 50 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.5, delay: index * 0.05 }}
+                >
+                  {!isLeft && <div className="w-1/2"></div>}
+                  
+                  <div className={`absolute top-4 left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full z-10`} style={{ backgroundColor: eventColor }}></div>
+                  
+                  <div 
+                    className={`w-5/12 p-4 rounded-lg shadow-md ${
+                      activeEvent === event.id 
+                        ? 'ring-2 ring-offset-2 timeline-item-active' 
+                        : 'hover:shadow-lg'
+                    }`}
+                    style={{ 
+                      backgroundColor: activeEvent === event.id 
+                        ? eventColor 
+                        : 'white',
+                      borderLeft: `4px solid ${eventColor}`
+                    }}
+                    onClick={() => setActiveEvent(activeEvent === event.id ? null : event.id)}
+                  >
+                    <div className="flex items-center mb-2">
+                      <div 
+                        className="rounded-full w-8 h-8 flex items-center justify-center mr-2 text-sm font-medium"
+                        style={{ backgroundColor: eventColor, color: 'white' }}
+                      >
+                        {event.year}
+                      </div>
+                      <div className="flex-1">
+                        <h3 
+                          className={`font-medium text-base ${
+                            activeEvent === event.id ? 'text-white' : 'text-[hsl(var(--memorial-blue-900))]'
+                          }`}
+                        >
+                          {event.title}
+                        </h3>
+                        <div className={`text-xs flex items-center ${
+                          activeEvent === event.id ? 'text-white/80' : 'text-[hsl(var(--memorial-blue-600))]'
+                        }`}>
+                          <Calendar className="w-3 h-3 mr-1" />
+                          {event.date}
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <p className={`text-sm ${
+                      activeEvent === event.id ? 'text-white' : 'text-[hsl(var(--memorial-blue-700))]'
+                    }`}>
+                      {event.description}
+                    </p>
+                    
+                    {event.heroIds && event.heroIds.length > 0 && (
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        {event.heroIds.map(heroId => {
+                          const hero = getHeroById(heroId);
+                          if (!hero) return null;
+                          return (
+                            <div 
+                              key={heroId}
+                              className="inline-flex items-center rounded-full px-2 py-1 text-xs"
+                              style={{ 
+                                backgroundColor: activeEvent === event.id ? 'rgba(255,255,255,0.2)' : hero.color,
+                                color: activeEvent === event.id ? 'white' : 'white'
+                              }}
+                            >
+                              {hero.name.split(' ')[0]}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+                    
+                    {event.spotifyLink && (
+                      <a 
+                        href={event.spotifyLink} 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        className={`mt-2 inline-flex items-center text-xs font-medium ${
+                          activeEvent === event.id ? 'text-white hover:text-white/90' : 'text-[hsl(var(--memorial-orange-500))] hover:text-[hsl(var(--memorial-orange-600))]'
+                        }`}
+                      >
+                        Luister de podcast <ExternalLink className="w-3 h-3 ml-1" />
+                      </a>
+                    )}
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

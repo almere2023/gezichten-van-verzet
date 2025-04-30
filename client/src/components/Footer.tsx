@@ -37,22 +37,22 @@ export default function Footer() {
             <ul className="space-y-2">
               <li>
                 <Link href="/#verhalen">
-                  <a className="text-[hsl(var(--memorial-grey-300))] hover:text-white transition-colors duration-200">Verhalen</a>
+                  <span className="text-[hsl(var(--memorial-grey-300))] hover:text-white transition-colors duration-200 cursor-pointer">Verhalen</span>
                 </Link>
               </li>
               <li>
-                <Link href="/#kaart">
-                  <a className="text-[hsl(var(--memorial-grey-300))] hover:text-white transition-colors duration-200">Interactieve Kaart</a>
+                <Link href="/#tijdlijn">
+                  <span className="text-[hsl(var(--memorial-grey-300))] hover:text-white transition-colors duration-200 cursor-pointer">Tijdlijn</span>
                 </Link>
               </li>
               <li>
                 <Link href="/#herdenking">
-                  <a className="text-[hsl(var(--memorial-grey-300))] hover:text-white transition-colors duration-200">Herinneringsmuur</a>
+                  <span className="text-[hsl(var(--memorial-grey-300))] hover:text-white transition-colors duration-200 cursor-pointer">Herinneringsmuur</span>
                 </Link>
               </li>
               <li>
                 <Link href="/#over">
-                  <a className="text-[hsl(var(--memorial-grey-300))] hover:text-white transition-colors duration-200">Over ons</a>
+                  <span className="text-[hsl(var(--memorial-grey-300))] hover:text-white transition-colors duration-200 cursor-pointer">Over ons</span>
                 </Link>
               </li>
             </ul>
