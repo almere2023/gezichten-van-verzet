@@ -143,7 +143,7 @@ export default function StoryCard({ story }: StoryCardProps) {
           <span className="font-['Courier_New'] text-base">{story.timeframe || "1940-1945"}</span>
         </div>
         
-        <p className="text-white text-base line-clamp-3 mb-5 font-normal">{story.description}</p>
+        <p className="text-[#ffffff] text-base line-clamp-3 mb-5 font-normal">{story.description}</p>
         
         {/* Action button with worn, vintage look */}
         <motion.button 
