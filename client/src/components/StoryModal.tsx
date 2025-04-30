@@ -3,11 +3,11 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { X, Clock, MapPin, Calendar } from 'lucide-react';
 import { Story } from '@shared/schema';
 import { samuelEsmeijerBio } from '../data/samuel-esmeijer-bio';
-import samuelFoto from '@assets/Samuel_Esmeijer(c)OGS.jpg';
-import helenaFoto from '@assets/Helena_Kuipers-Rietberg(c)OGS.jpg';
-import reinderFoto from '@assets/Reinder de Lange(c)OGS.jpg';
-import fransFoto from '@assets/Frans_Duwaer(c)OGS.png';
-import verzetshelderBanner from '@assets/Untitled design (2).png';
+import samuelFoto from '../assets/Samuel_Esmeijer(c)OGS.jpg';
+import helenaFoto from '../assets/Helena_Kuipers-Rietberg(c)OGS.jpg';
+import reinderFoto from '../assets/Reinder de Lange(c)OGS.jpg';
+import fransFoto from '../assets/Frans_Duwaer(c)OGS.png';
+import verzetshelderBanner from '../assets/Untitled design (2).png';
 
 interface StoryModalProps {
   story: Story | null;
