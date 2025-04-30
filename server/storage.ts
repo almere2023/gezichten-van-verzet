@@ -117,7 +117,31 @@ export class MemStorage implements IStorage {
   
   // Seed the storage with initial data
   private seedData() {
-    // Seed stories met de vier bekende verzetshelden
+    // Seed stories met de vier bekende verzetshelden (beginnend met Samuel Esmeijer)
+    this.addStory({
+      title: "Samuel Esmeijer: Studenten in het verzet",
+      subtitle: "Als jonge student riskeerde Samuel Esmeijer zijn leven door deel te nemen aan gewapend verzet tegen de Duitse bezetter.",
+      description: "Samuel Esmeijer (1921-1944) was een Nederlandse student en verzetsstrijder tijdens de Tweede Wereldoorlog. Als lid van de Raad van Verzet raakte hij betrokken bij sabotageacties, het verspreiden van illegale kranten en het helpen van onderduikers. Esmeijer werd in 1944 gearresteerd tijdens een wapendropping en later dat jaar gefusilleerd. Zijn jonge leeftijd en vastberadenheid maken hem tot een symbool van de moed van studenten die zich verzetten tegen de Duitse bezetting.",
+      spotifyUrl: "https://open.spotify.com/episode/1ezdL2LcfszVeIyHFB1MWZ",
+      spotifyEmbedId: "1ezdL2LcfszVeIyHFB1MWZ",
+      duration: "30 minuten",
+      location: "Rotterdam",
+      timeframe: "1942-1944",
+      imageUrl: "/attached_assets/Samuel_Esmeijer(c)OGS.jpg"
+    });
+    
+    this.addStory({
+      title: "Reinder de Lange: Verzetsstrijder in Friesland",
+      subtitle: "Als politieman koos Reinder de Lange ervoor om tijdens de bezetting levens te redden in plaats van orders op te volgen.",
+      description: "Reinder de Lange (1896-1945) was een Nederlandse politieman en verzetsstrijder in Friesland tijdens de Tweede Wereldoorlog. Als hoofdinspecteur van politie in Leeuwarden gebruikte hij zijn positie om mensen te waarschuwen voor razzia's en deportaties. Hij hielp joden en anderen die vervolgd werden door de nazi's bij het vinden van onderduikadressen en het verkrijgen van vervalste documenten. De Lange werd in 1944 gearresteerd en naar verschillende concentratiekampen gedeporteerd. Hij overleed in maart 1945 in het concentratiekamp Bergen-Belsen, kort voor de bevrijding.",
+      spotifyUrl: "https://open.spotify.com/episode/1ezdL2LcfszVeIyHFB1MWZ",
+      spotifyEmbedId: "1ezdL2LcfszVeIyHFB1MWZ",
+      duration: "38 minuten",
+      location: "Leeuwarden",
+      timeframe: "1940-1945",
+      imageUrl: "/attached_assets/Reinder de Lange(c)OGS.jpg"
+    });
+    
     this.addStory({
       title: "Helena Kuipers-Rietberg: Moeder van het verzet",
       subtitle: "Helena Kuipers-Rietberg was een van de oprichters van de Landelijke Organisatie voor Hulp aan Onderduikers (LO).",
@@ -142,56 +166,32 @@ export class MemStorage implements IStorage {
       imageUrl: "/attached_assets/Frans_Duwaer(c)OGS.png"
     });
     
-    this.addStory({
-      title: "Reinder de Lange: Verzetsstrijder in Friesland",
-      subtitle: "Als politieman koos Reinder de Lange ervoor om tijdens de bezetting levens te redden in plaats van orders op te volgen.",
-      description: "Reinder de Lange (1896-1945) was een Nederlandse politieman en verzetsstrijder in Friesland tijdens de Tweede Wereldoorlog. Als hoofdinspecteur van politie in Leeuwarden gebruikte hij zijn positie om mensen te waarschuwen voor razzia's en deportaties. Hij hielp joden en anderen die vervolgd werden door de nazi's bij het vinden van onderduikadressen en het verkrijgen van vervalste documenten. De Lange werd in 1944 gearresteerd en naar verschillende concentratiekampen gedeporteerd. Hij overleed in maart 1945 in het concentratiekamp Bergen-Belsen, kort voor de bevrijding.",
-      spotifyUrl: "https://open.spotify.com/episode/1ezdL2LcfszVeIyHFB1MWZ",
-      spotifyEmbedId: "1ezdL2LcfszVeIyHFB1MWZ",
-      duration: "38 minuten",
-      location: "Leeuwarden",
-      timeframe: "1940-1945",
-      imageUrl: "/attached_assets/Reinder de Lange(c)OGS.jpg"
-    });
-    
-    this.addStory({
-      title: "Samuel Esmeijer: Studenten in het verzet",
-      subtitle: "Als jonge student riskeerde Samuel Esmeijer zijn leven door deel te nemen aan gewapend verzet tegen de Duitse bezetter.",
-      description: "Samuel Esmeijer (1921-1944) was een Nederlandse student en verzetsstrijder tijdens de Tweede Wereldoorlog. Als lid van de Raad van Verzet raakte hij betrokken bij sabotageacties, het verspreiden van illegale kranten en het helpen van onderduikers. Esmeijer werd in 1944 gearresteerd tijdens een wapendropping en later dat jaar gefusilleerd. Zijn jonge leeftijd en vastberadenheid maken hem tot een symbool van de moed van studenten die zich verzetten tegen de Duitse bezetting.",
-      spotifyUrl: "https://open.spotify.com/episode/1ezdL2LcfszVeIyHFB1MWZ",
-      spotifyEmbedId: "1ezdL2LcfszVeIyHFB1MWZ",
-      duration: "30 minuten",
-      location: "Rotterdam",
-      timeframe: "1942-1944",
-      imageUrl: "/attached_assets/Samuel_Esmeijer(c)OGS.jpg"
-    });
-    
     // Seed locations
     this.addLocation({
-      name: "Winterswijk",
-      posX: 280,
-      posY: 220,
+      name: "Rotterdam",
+      posX: 170,
+      posY: 190,
       storyId: 1
-    });
-    
-    this.addLocation({
-      name: "Amsterdam",
-      posX: 150,
-      posY: 150,
-      storyId: 2
     });
     
     this.addLocation({
       name: "Leeuwarden",
       posX: 180,
       posY: 80,
+      storyId: 2
+    });
+    
+    this.addLocation({
+      name: "Winterswijk",
+      posX: 280,
+      posY: 220,
       storyId: 3
     });
     
     this.addLocation({
-      name: "Rotterdam",
-      posX: 170,
-      posY: 190,
+      name: "Amsterdam",
+      posX: 150,
+      posY: 150,
       storyId: 4
     });
     
