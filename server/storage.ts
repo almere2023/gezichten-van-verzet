@@ -119,12 +119,12 @@ export class MemStorage implements IStorage {
   private seedData() {
     // Seed stories met de vier bekende verzetshelden (beginnend met Samuel Esmeijer)
     this.addStory({
-      title: "Samuel Esmeijer: Studenten in het verzet",
-      subtitle: "Als jonge student riskeerde Samuel Esmeijer zijn leven door deel te nemen aan gewapend verzet tegen de Duitse bezetter.",
+      title: "Samuel Esmeijer – Politieagent die zich keerde tegen het systeem",
+      subtitle: "",
       description: "Samuel Esmeijer (1921-1944) was een Nederlandse student en verzetsstrijder tijdens de Tweede Wereldoorlog. Als lid van de Raad van Verzet raakte hij betrokken bij sabotageacties, het verspreiden van illegale kranten en het helpen van onderduikers. Esmeijer werd in 1944 gearresteerd tijdens een wapendropping en later dat jaar gefusilleerd. Zijn jonge leeftijd en vastberadenheid maken hem tot een symbool van de moed van studenten die zich verzetten tegen de Duitse bezetting.",
-      spotifyUrl: "https://open.spotify.com/episode/1ezdL2LcfszVeIyHFB1MWZ",
-      spotifyEmbedId: "1ezdL2LcfszVeIyHFB1MWZ",
-      duration: "30 minuten",
+      spotifyUrl: "https://open.spotify.com/episode/5er0vfLKgvF5R1gNHgN3gL",
+      spotifyEmbedId: "5er0vfLKgvF5R1gNHgN3gL",
+      duration: "09:40 minuten",
       location: "Rotterdam",
       timeframe: "1942-1944",
       imageUrl: "/attached_assets/Samuel_Esmeijer(c)OGS.jpg"
