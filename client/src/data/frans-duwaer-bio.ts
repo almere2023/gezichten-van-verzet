@@ -1,0 +1,5 @@
+export const fransDuwaerBio = `
+Het Stedelijk Museum in Amsterdam bezit een illustratie van grafisch ontwerper Hajo Rose van een gekooide vredesduif met twijgje en een kanon. De illustratie op beige papier is in 1941 gedrukt door N.V. Drukkerij en Uitgeverij J.F. Duwaer en Zonen aan de Nieuwe Looierstraat 45-47. Het is de drukkerij van Frans Duwaer, die weldra een prominente rol speelt in de wereld van vervalsingen van persoonsbewijzen in Amsterdam.
+
+Franciscus of kortweg Frans Duwaer is de jongste in een gezin van acht kinderen. Hij wordt geboren in januari 1911, zijn oudste broer Johannes Franciscus is vijftien jaar ouder. Vader Johannes Franciscus is een geboren Rotterdammer en werkt in 1902 als meesterknecht bij drukkerij Vooruitgang. Waarschijnlijk vanwege een intern conflict begint hij twee jaar later in Amsterdam aan de Bloemgracht 8 met een partner een eigen drukkerij, Duwaer en Van Ginkel.
+`;

@@ -4,6 +4,8 @@ import { X, Clock, MapPin, Calendar, Headphones } from 'lucide-react';
 import { Story } from '@shared/schema';
 import { samuelEsmeijerBio } from '../data/samuel-esmeijer-bio';
 import { reinderDeLangeBio } from '../data/reinder-de-lange-bio';
+import { helenaKuipersBio } from '../data/helena-kuipers-bio';
+import { fransDuwaerBio } from '../data/frans-duwaer-bio';
 import samuelFoto from '../assets/Samuel_Esmeijer(c)OGS.jpg';
 import helenaFoto from '../assets/Helena_Kuipers-Rietberg(c)OGS.jpg';
 import reinderFoto from '../assets/Reinder de Lange(c)OGS.jpg';
@@ -30,6 +32,12 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
           break;
         case 2:
           setBio(reinderDeLangeBio);
+          break;
+        case 3:
+          setBio(helenaKuipersBio);
+          break;
+        case 4:
+          setBio(fransDuwaerBio);
           break;
         default:
           setBio('');

@@ -1,0 +1,5 @@
+export const helenaKuipersBio = `
+'De personificatie van het verzet', 'de moeder van de LO': in veel publicaties krijgt Helena Kuipers-Rietberg alias 'Tante Riek' een welhaast mythische status. Met haar portret als eerbetoon voorin het gedenkboek 'Het Grote Gebod' van de Landelijke Organisatie voor hulp aan Onderduikers en Landelijke Knokploegen (LO-LKP) is die status sinds 1951 gevormd. Waarschijnlijk zou zij er zelf heel nuchter onder zijn geweest.
+
+De geboren Winterswijkse leidt aanvankelijk een onopvallend leven. Ze werkt op kantoor van de graanhandel van haar vader en trouwt in april 1921 met Pieter Heyo Kuipers, die haar aanvankelijk wil meenemen naar Nederlands-Indië. Haar vader wil dat ze in Winterswijk blijft, zodat Piet de graanhandel kan overnemen. In 1922 wordt Clara geboren, in 1924 dochter Eddie, in 1926 de tweelingjongens Piet en Helmer en in 1932 Heleen.
+`;
