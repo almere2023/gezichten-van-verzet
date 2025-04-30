@@ -6,8 +6,8 @@ export default function VerzetswijkSection() {
     <section className="py-20 relative bg-white text-[#333] overflow-hidden">
       {/* Luchtfoto als achtergrond voor het hele blok */}
       <div 
-        className="absolute inset-0 bg-cover bg-center opacity-10"
-        style={{ backgroundImage: `url('https://assets.replit.com/ephemeral/250422_boek1_2C8369FB0FAEA0A1C1258C6E00382276.jpg')` }}
+        className="absolute inset-0 bg-cover bg-center opacity-20"
+        style={{ backgroundImage: `url('/verzetswijk-luchtfoto.jpg')` }}
       ></div>
       
       {/* Overlay effect over de foto */}
