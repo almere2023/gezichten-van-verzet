@@ -183,9 +183,9 @@ export default function QandA() {
         </motion.div>
       </div>
       
-      {/* Film frame flicker effect */}
+      {/* Film frame flicker effect - met lagere z-index zodat het de content eronder niet beïnvloedt */}
       <motion.div 
-        className="absolute inset-0 bg-black pointer-events-none z-20"
+        className="absolute inset-0 bg-black pointer-events-none z-[5]"
         animate={{ opacity: [0, 0.02, 0, 0.01, 0] }}
         transition={{ repeat: Infinity, duration: 10, times: [0, 0.2, 0.3, 0.35, 0.4] }}
       />
