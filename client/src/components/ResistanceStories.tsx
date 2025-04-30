@@ -32,7 +32,7 @@ export default function ResistanceStories({ stories }: ResistanceStoriesProps) {
   };
 
   return (
-    <section id="verhalen" className="py-16 md:py-24 px-4 bg-gradient-to-b from-[#f8f8f8] to-white relative">
+    <section id="resistance-stories" className="py-16 md:py-24 px-4 bg-gradient-to-b from-[#f8f8f8] to-white relative">
       {/* Decorative elements for the section */}
       <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#FF6B00] to-transparent opacity-30"></div>
       <div className="absolute -top-6 left-1/2 transform -translate-x-1/2 bg-white w-12 h-12 rounded-full border-4 border-[#FF6B00]/30 z-10"></div>

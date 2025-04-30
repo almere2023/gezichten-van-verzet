@@ -134,7 +134,7 @@ export default function Hero() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 1, duration: 0.8 }}
                 >
-                  <Link href="#verhalen">
+                  <a href="#resistance-stories">
                     <motion.div 
                       className="group relative overflow-hidden bg-gradient-to-r from-[#FF6B00] to-[#FF8A3D] text-white font-medium py-5 px-12 rounded-lg text-center block cursor-pointer shadow-xl hover:shadow-2xl transition-all duration-300 border border-orange-400/30"
                       whileHover={{ scale: 1.05, y: -5 }}
@@ -148,10 +148,10 @@ export default function Hero() {
                         <span className="ml-2 transform group-hover:translate-x-1 transition-transform duration-300">→</span>
                       </span>
                     </motion.div>
-                  </Link>
+                  </a>
                   
                   <a 
-                    href="https://open.spotify.com/episode/5er0vfLKgvF5R1gNHgN3gL?si=040a69854f9d4289" 
+                    href="https://open.spotify.com/show/0RGLvtxwswF1CVQB4INtS3" 
                     target="_blank" 
                     rel="noopener noreferrer"
                   >
@@ -179,16 +179,16 @@ export default function Hero() {
         </div>
       </div>
       
-      {/* Enhanced scroll indicator */}
+      {/* Enhanced scroll indicator - better centered */}
       <motion.div 
-        className="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex flex-col items-center z-10"
+        className="absolute bottom-10 left-0 right-0 mx-auto w-max flex flex-col items-center z-10"
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 2, duration: 1 }}
       >
-        <span className="text-white/90 text-sm font-medium mb-2 tracking-wide">Scroll naar beneden</span>
+        <span className="text-white/90 text-sm font-medium mb-2 tracking-wide text-center">Scroll naar beneden</span>
         <motion.div 
-          className="w-8 h-16 border-2 border-white/50 rounded-full flex justify-center p-2"
+          className="w-8 h-16 border-2 border-white/50 rounded-full flex justify-center p-2 mx-auto"
           animate={{ y: [0, 10, 0] }}
           transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
         >
