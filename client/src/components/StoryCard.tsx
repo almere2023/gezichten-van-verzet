@@ -23,10 +23,11 @@ const cardVariants = {
 };
 
 const imageVariants = {
-  rest: { scale: 1.0 },
+  rest: { scale: 1.0, filter: "brightness(1.0)" },
   hover: { 
-    scale: 1.05,
-    transition: { duration: 0.4, ease: "easeOut" }
+    scale: 1.07,
+    filter: "brightness(1.1)",
+    transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] }
   }
 };
 
@@ -34,8 +35,9 @@ const buttonVariants = {
   rest: { scale: 1, boxShadow: "0px 3px 8px rgba(0, 0, 0, 0.15)" },
   hover: { 
     scale: 1.05, 
-    boxShadow: "0px 5px 15px rgba(0, 0, 0, 0.2)",
-    transition: { duration: 0.3, ease: "easeOut" }
+    boxShadow: "0px 5px 20px rgba(255, 107, 0, 0.25)",
+    y: -2,
+    transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] }
   },
   tap: { scale: 0.98 }
 };
