@@ -82,35 +82,31 @@ export default function Hero() {
                   animate={{ y: 0 }}
                   transition={{ delay: 0.3, duration: 1 }}
                 >
-                  <h1 className="font-sans text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[0.9] text-shadow-lg">
-                    <motion.span 
-                      className="block relative inline-block mb-3"
+                  <h1 className="px-4 text-center">
+                    <motion.div
+                      className="mb-3 inline-block"
                       initial={{ opacity: 0, y: 100 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.4, duration: 0.8 }}
                     >
-                      <span className="bg-gradient-to-r from-white via-white to-orange-200 text-transparent bg-clip-text">Gezichten</span>
-                      <motion.span 
-                        className="absolute -bottom-2 md:-bottom-3 left-0 right-0 mx-auto h-[3px] md:h-[6px] bg-gradient-to-r from-[hsl(var(--memorial-orange-500))] to-[hsl(var(--memorial-orange-400))]" 
-                        initial={{ width: 0 }}
-                        animate={{ width: "100%" }}
-                        transition={{ delay: 1.2, duration: 1 }}
-                      />
-                    </motion.span>
-                    <motion.span 
-                      className="block relative inline-block"
+                      <span className="inline-block font-['Bebas_Neue'] text-5xl sm:text-6xl md:text-8xl lg:text-9xl tracking-tight leading-[0.9] text-white">GEZICHTEN VAN</span>
+                    </motion.div>
+                    
+                    <motion.div 
+                      className="block mt-0"
                       initial={{ opacity: 0, y: 100 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.6, duration: 0.8 }}
                     >
-                      <span className="bg-gradient-to-r from-white via-white to-orange-200 text-transparent bg-clip-text">van Verzet</span>
-                      <motion.span 
-                        className="absolute -bottom-2 md:-bottom-3 left-0 right-0 mx-auto h-[3px] md:h-[6px] bg-gradient-to-r from-[hsl(var(--memorial-orange-500))] to-[hsl(var(--memorial-orange-400))]" 
-                        initial={{ width: 0 }}
-                        animate={{ width: "100%" }}
-                        transition={{ delay: 1.4, duration: 1 }}
-                      />
-                    </motion.span>
+                      <span className="inline-block font-['Bebas_Neue'] text-5xl sm:text-6xl md:text-8xl lg:text-9xl tracking-tight leading-[0.9] text-[#FF6B00]">VERZET</span>
+                    </motion.div>
+                    
+                    <motion.div 
+                      className="w-32 h-1 bg-[#FF6B00] mx-auto rounded-full mt-5"
+                      initial={{ width: 0, opacity: 0 }}
+                      animate={{ width: "8rem", opacity: 1 }}
+                      transition={{ delay: 1.2, duration: 0.8 }}
+                    />
                   </h1>
                 </motion.div>
                 
@@ -149,16 +145,7 @@ export default function Hero() {
                   </Link>
                 </motion.div>
                 
-                {/* Eye-catching badge with improved visibility */}
-                <motion.div
-                  className="absolute top-auto right-[-30px] md:top-auto md:right-[-50px] md:bottom-[-50px] bg-gradient-to-br from-[hsl(var(--memorial-orange-500))] to-[hsl(var(--memorial-orange-600))] text-white px-8 py-4 rounded-full shadow-xl transform rotate-12 border-2 border-orange-400/30"
-                  initial={{ opacity: 0, scale: 0.8, rotate: 20 }}
-                  animate={{ opacity: 1, scale: 1, rotate: 12 }}
-                  transition={{ delay: 1.6, duration: 0.8 }}
-                  whileHover={{ scale: 1.05, rotate: 5 }}
-                >
-                  <span className="text-base md:text-lg font-bold tracking-wide">4 Nieuwe Afleveringen</span>
-                </motion.div>
+                {/* We verwijderen de '4 Nieuwe Afleveringen' badge */}
               </motion.div>
             )}
           </AnimatePresence>
