@@ -52,11 +52,11 @@ export default function QandA() {
             </div>
             
             <Accordion type="single" collapsible className="w-full bg-transparent text-[#e0d9c5]">
-              <AccordionItem value="wat-is" className="border-b border-[#3d3d3d]">
-                <AccordionTrigger className="text-xl font-['Bebas_Neue'] text-[#e0d9c5] tracking-wide px-6 py-4 hover:text-[#FF6B00]">
+              <AccordionItem value="wat-is" className="border-b border-[#3d3d3d] data-[state=open]:pb-4">
+                <AccordionTrigger className="text-xl font-['Bebas_Neue'] text-[#e0d9c5] tracking-wide px-6 py-4 hover:text-[#FF6B00] flex flex-1 items-center justify-between">
                   Wat is Gezichten van Verzet?
                 </AccordionTrigger>
-                <AccordionContent className="text-[#e0d9c5] text-base leading-relaxed font-['Courier_New'] px-6 pb-6">
+                <AccordionContent className="text-[#e0d9c5] text-base leading-relaxed font-['Courier_New'] px-6">
                   Gezichten van Verzet is een verhalende podcastserie van 1Almere over de levens van vier verzetsmensen 
                   naar wie straten zijn vernoemd in de Verzetswijk van Almere. De afleveringen zijn gebaseerd op het 
                   boek Gezichten van Verzetswijk Almere en vertellen hun verhalen in de ik-vorm, met gebruik van AI-stemmen.
