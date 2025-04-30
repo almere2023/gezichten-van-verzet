@@ -121,14 +121,14 @@ export default function StoryCard({ story }: StoryCardProps) {
         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent z-10"></div>
         
         {/* Duration badge with vintage look */}
-        <div className="absolute top-3 left-3 z-20 flex items-center space-x-1 bg-black/70 backdrop-blur-sm text-[#e0d9c5] text-xs py-1 px-2 rounded-sm border border-[#e0d9c5]/20">
+        <div className="absolute top-3 left-3 z-20 flex items-center space-x-1 bg-black/70 backdrop-blur-sm text-white text-xs py-1 px-2 rounded-sm border border-white/20">
           <Clock className="w-3 h-3" />
           <span className="font-['Courier_New']">{story.duration || '30 min'}</span>
         </div>
         
         {/* Classified/restricted stamp effect */}
         <div className="absolute top-3 right-3 rotate-12 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-          <div className="text-[#e0d9c5]/80 border border-[#e0d9c5]/30 px-2 py-1 text-xs font-['Courier_New'] font-bold tracking-wider">
+          <div className="text-white border border-white/30 px-2 py-1 text-xs font-['Courier_New'] font-bold tracking-wider">
             VERZET
           </div>
         </div>
@@ -136,18 +136,18 @@ export default function StoryCard({ story }: StoryCardProps) {
       
       <div className="p-5 relative border-t border-[#3d3d3d]">
         {/* Basic info with vintage styling */}
-        <h3 className="text-2xl font-['Bebas_Neue'] tracking-wide text-[#e0d9c5] mb-2">{story.title}</h3>
+        <h3 className="text-2xl font-['Bebas_Neue'] tracking-wide text-white mb-2">{story.title}</h3>
         
-        <div className="flex items-center text-[#e0d9c5] mb-3">
+        <div className="flex items-center text-white mb-3">
           <Calendar className="w-4 h-4 mr-1 inline" />
           <span className="font-['Courier_New'] text-base">{story.timeframe || "1940-1945"}</span>
         </div>
         
-        <p className="text-[#e0d9c5] text-base line-clamp-3 mb-5 font-normal">{story.description}</p>
+        <p className="text-white text-base line-clamp-3 mb-5 font-normal">{story.description}</p>
         
         {/* Action button with worn, vintage look */}
         <motion.button 
-          className="mt-2 px-4 py-2 bg-[#9b3a00] text-[#e0d9c5] font-medium flex items-center border border-[#e0d9c5]/20 relative overflow-hidden group"
+          className="mt-2 px-4 py-2 bg-[#9b3a00] text-white font-medium flex items-center border border-white/20 relative overflow-hidden group"
           variants={buttonVariants}
           whileTap="tap"
           onClick={() => window.location.href = `#story/${story.id}`}
