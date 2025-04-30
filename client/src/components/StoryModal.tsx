@@ -131,17 +131,37 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
                 <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#1a1a1a] via-[#FF6B00]/30 to-[#1a1a1a]"></div>
                 <div className="absolute -left-5 top-0 bottom-0 w-1 bg-gradient-to-b from-[#1a1a1a] via-[#FF6B00]/30 to-[#1a1a1a]"></div>
                 
-                <iframe 
-                  src={spotifyEpisodeUrl}
-                  width="100%" 
-                  height="180" 
-                  frameBorder="0" 
-                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
-                  loading="lazy"
-                  title="Gezichten van Verzet Podcast"
-                  className="rounded-none w-full"
-                  style={{ colorScheme: 'dark' }}
-                ></iframe>
+                {/* Donkere overlay om de witte randen te verbergen */}
+                <div className="rounded-lg overflow-hidden">
+                  {/* Extra buitenste wrapper voor de donkere rand */}
+                  <div 
+                    className="relative w-full bg-[#121212] p-[1px] overflow-hidden"
+                    style={{
+                      boxShadow: 'inset 0 0 0 1px #121212, 0 0 0 1px #121212',
+                    }}
+                  >
+                    {/* Donkere overlay onder de iframe */}
+                    <div className="absolute inset-0 bg-[#121212] z-0"></div>
+                    
+                    {/* Iframe met aangepaste styling */}
+                    <iframe 
+                      src={spotifyEpisodeUrl}
+                      width="100%" 
+                      height="180" 
+                      frameBorder="0" 
+                      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+                      loading="lazy"
+                      title="Gezichten van Verzet Podcast"
+                      className="rounded-none w-full z-10 relative"
+                      style={{
+                        colorScheme: 'dark',
+                        border: 'none',
+                        backgroundColor: '#121212',
+                        boxShadow: 'inset 0 0 0 3px #121212', // Extra schaduw binnen de iframe
+                      }}
+                    ></iframe>
+                  </div>
+                </div>
               </div>
               
               {/* URL backup link voor als iframe niet werkt */}

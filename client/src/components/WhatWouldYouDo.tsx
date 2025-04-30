@@ -106,27 +106,29 @@ export default function WhatWouldYouDo() {
   const situation = situations[currentSituation];
 
   return (
-    <div className="mt-10 mb-14">
+    <div className="mt-8 mb-10">
+      {/* Top ribbon to make the component stand out */}
+      <div className="absolute left-0 right-0 h-1 bg-[#FF6B00]/20 -mt-8"></div>
+      
       <div className="relative">
         {/* Title with styling that matches the story modal */}
-        <div className="flex justify-between items-end mb-6">
+        <div className="flex justify-between items-center border-b border-[#3d3d3d] pb-2 mb-4">
           <div className="relative">
             <div className="flex items-center">
-              <FileBadge2 className="text-[#FF6B00] mr-2" size={24} />
-              <h2 className="relative text-2xl sm:text-3xl font-['Bebas_Neue'] tracking-wide inline-block">
+              <FileBadge2 className="text-[#FF6B00] mr-2 hidden sm:block" size={24} />
+              <h2 className="relative text-xl sm:text-2xl font-['Bebas_Neue'] tracking-wide inline-block">
                 <span className="relative z-10">Wat zou jij hebben gedaan?</span>
               </h2>
             </div>
-            <div className="absolute -bottom-2 left-0 w-full h-0.5 bg-[#FF6B00]/30"></div>
           </div>
           
-          {/* Voortgangsindicator */}
+          {/* Mobile-friendly progress indicator - always visible */}
           {!completed && (
-            <div className="hidden sm:flex items-center space-x-1">
+            <div className="flex items-center space-x-1">
               {situations.map((s, index) => (
                 <div 
                   key={s.id} 
-                  className={`w-2 h-2 rounded-full ${currentSituation === index 
+                  className={`w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full ${currentSituation === index 
                     ? 'bg-[#FF6B00]' 
                     : index < currentSituation 
                       ? 'bg-[#9b3a00]/70' 
@@ -158,12 +160,12 @@ export default function WhatWouldYouDo() {
         {!completed ? (
           <div className="p-8">
             {/* Situatieblok met verbeterd oorlogsthema */}
-            <div className="mb-8">
-              <div className="flex items-center mb-4">
-                <div className="h-10 w-10 flex items-center justify-center bg-[#1a1a1a] border border-[#FF6B00]/50 text-[#FF6B00] font-['Bebas_Neue'] text-lg mr-3">
+            <div className="mb-5">
+              <div className="flex items-center mb-3">
+                <div className="h-8 w-8 sm:h-10 sm:w-10 flex items-center justify-center bg-[#1a1a1a] border border-[#FF6B00]/50 text-[#FF6B00] font-['Bebas_Neue'] text-lg mr-3">
                   {situation.id}
                 </div>
-                <h3 className="text-[#FF6B00] font-['Bebas_Neue'] text-xl flex-1 relative group">
+                <h3 className="text-[#FF6B00] font-['Bebas_Neue'] text-lg sm:text-xl flex-1 relative group">
                   <span>{situation.title}</span>
                   <div className="absolute left-0 bottom-0 w-[50%] h-0.5 bg-[#9b3a00]/20"></div>
                 </h3>
@@ -171,7 +173,7 @@ export default function WhatWouldYouDo() {
               
               <div className="relative">
                 <div className="absolute top-0 left-0 w-1 h-full bg-[#3d3d3d]"></div>
-                <p className="text-[#e0d9c5]/90 font-['Courier_New'] leading-relaxed pl-6">
+                <p className="text-[#e0d9c5]/90 font-['Courier_New'] text-sm sm:text-base leading-relaxed pl-4 sm:pl-6">
                   {situation.description}
                 </p>
               </div>
