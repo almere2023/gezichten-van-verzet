@@ -56,6 +56,9 @@ export default function StoryCard({ story }: StoryCardProps) {
     });
   }, [controls]);
 
+  // Debug foto url
+  console.log('Story image URL:', story.imageUrl);
+  
   return (
     <motion.div 
       ref={cardRef}
