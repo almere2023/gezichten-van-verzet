@@ -130,7 +130,7 @@ export class MemStorage implements IStorage {
       duration: "09:40 minuten",
       location: "Rotterdam",
       timeframe: "1920-1944",
-      imageUrl: "/attached_assets/Samuel_Esmeijer(c)OGS.jpg"
+      imageUrl: "/Samuel_Esmeijer(c)OGS.jpg"
     });
     
     this.addStory({
@@ -143,7 +143,7 @@ export class MemStorage implements IStorage {
       duration: "38 minuten",
       location: "Leeuwarden",
       timeframe: "1940-1945",
-      imageUrl: "/attached_assets/Reinder de Lange(c)OGS.jpg"
+      imageUrl: "/Reinder de Lange(c)OGS.jpg"
     });
     
     this.addStory({
@@ -156,7 +156,7 @@ export class MemStorage implements IStorage {
       duration: "35 minuten",
       location: "Winterswijk",
       timeframe: "1941-1944",
-      imageUrl: "/attached_assets/Helena_Kuipers-Rietberg(c)OGS.jpg"
+      imageUrl: "/Helena_Kuipers-Rietberg(c)OGS.jpg"
     });
     
     this.addStory({
@@ -169,7 +169,7 @@ export class MemStorage implements IStorage {
       duration: "32 minuten",
       location: "Amsterdam",
       timeframe: "1940-1944",
-      imageUrl: "/attached_assets/Frans_Duwaer(c)OGS.png"
+      imageUrl: "/Frans_Duwaer(c)OGS.png"
     });
     
     // Seed locations

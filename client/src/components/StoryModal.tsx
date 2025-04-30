@@ -74,20 +74,27 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
         </div>
         
         <div className="p-6">
-          {/* Spotify Embed */}
+          {/* Audio Player Component */}
           <div className="mb-8">
             <h3 className="text-2xl font-['Bebas_Neue'] text-[#333] mb-4">Luister de podcast</h3>
-            <div className="aspect-auto w-full rounded-lg overflow-hidden">
-              <iframe 
-                src={spotifyEpisodeUrl}
-                width="100%" 
-                height="152" 
-                frameBorder="0" 
-                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
-                loading="lazy"
-                className="rounded-lg shadow-md w-full"
-              ></iframe>
-            </div>
+            
+            {story.audioFile ? (
+              // Eigen AudioPlayer component gebruiken indien beschikbaar
+              <AudioPlayer src={story.audioFile} title={story.title} />
+            ) : (
+              // Spotify embed als fallback
+              <div className="aspect-auto w-full rounded-lg overflow-hidden">
+                <iframe 
+                  src={spotifyEpisodeUrl}
+                  width="100%" 
+                  height="152" 
+                  frameBorder="0" 
+                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+                  loading="lazy"
+                  className="rounded-lg shadow-md w-full"
+                ></iframe>
+              </div>
+            )}
           </div>
           
           {/* Story Content */}
