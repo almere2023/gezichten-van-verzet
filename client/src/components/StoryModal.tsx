@@ -80,7 +80,7 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
           <div className="mb-8">
             <h3 className="text-2xl font-['Bebas_Neue'] text-[#333] mb-4">Luister de podcast</h3>
             
-            <div className="aspect-auto w-full rounded-lg overflow-hidden">
+            <div className="bg-white shadow-md border border-gray-100 rounded-lg overflow-hidden p-5">
               <iframe 
                 src={spotifyEpisodeUrl}
                 width="100%" 
@@ -88,7 +88,7 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
                 frameBorder="0" 
                 allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
                 loading="lazy"
-                className="rounded-lg shadow-md w-full"
+                className="rounded-md w-full"
               ></iframe>
             </div>
           </div>

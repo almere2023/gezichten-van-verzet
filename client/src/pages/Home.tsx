@@ -4,6 +4,7 @@ import Introduction from "@/components/Introduction";
 import ResistanceStories from "@/components/ResistanceStories";
 import MemorialWall from "@/components/MemorialWall";
 import AboutSection from "@/components/AboutSection";
+import QandA from "@/components/QandA";
 import { Story, Memorial } from "@shared/schema";
 
 export default function Home() {
@@ -24,6 +25,7 @@ export default function Home() {
       <ResistanceStories stories={stories || []} />
       <MemorialWall memorials={memorials || []} />
       <AboutSection />
+      <QandA />
     </main>
   );
 }
