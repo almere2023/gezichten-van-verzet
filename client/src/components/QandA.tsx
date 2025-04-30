@@ -30,7 +30,7 @@ export default function QandA() {
     {
       question: "6. Hoe gaan jullie om met de gevoelige aspecten van deze verhalen?",
       answer: "Sommige afleveringen raken aan moeilijke onderwerpen: liquidaties, angst, foute keuzes. We wilden dat niet uit de weg gaan. Geen heldenverering, geen zwart-wit, maar juist de grijze zones van het verzet tonen. Voor deze serie zijn familieleden niet actief benaderd. De verhalen zijn gebaseerd op het boek Gezichten van Verzetswijk Almere. Omdat het gaat om mensen die een grote rol speelden in het collectieve geheugen van ons land, is ervoor gekozen om hun verhalen journalistiek te reconstrueren voor het brede publiek. 1Almere hoopt dat nabestaanden de serie als een respectvol eerbetoon ervaren. Wat we hopen dat je als luisteraar meeneemt? Dat vrijheid nooit vanzelf spreekt. En dat het mensenwerk is — met alles wat daarbij hoort. Twijfel, moed, verlies, overtuiging. Als deze serie daaraan bijdraagt, dan was het de moeite waard."
-    }
+    },
     {
       question: "Is deze website ook met AI gemaakt?",
       answer: "Zeker. De volledige code van deze website is geschreven door AI, op basis van prompts die wij stap voor stap hebben ingevoerd. We wilden ontdekken hoe ver je kunt komen met AI als bouwpartner. Na veel experimenteren, bijsturen en finetunen — in totaal zo'n 8 uur werk — is deze site tot stand gekomen. Alles is gebouwd en gecodeerd in het platform Replit."
