@@ -14,7 +14,7 @@ export default function VerzetswijkSection() {
       <div className="absolute inset-0 z-[2] opacity-20 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iNTAwIj48ZmlsdGVyIGlkPSJhIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIuNSIvPjxmZVR1cmJ1bGVuY2UgYmFzZUZyZXF1ZW5jeT0iLjAyIiBudW1PY3RhdmVzPSIyIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIiB0eXBlPSJmcmFjdGFsTm9pc2UiLz48ZmVCbGVuZCBpbjI9IlNvdXJjZUdyYXBoaWMiIG1vZGU9ImxpZ2h0ZW4iLz48L2ZpbHRlcj48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iLjUiIGQ9Ik0wIDBoMjAwTTAgNWgyMDBNMCAxMGgyMDBNMCAxNWgyMDBNMCAyMGgyMDBNMCAyNWgyMDBNMCAzMGgyMDBNMCAzNWgyMDBNMCA0MGgyMDBNMCA0NWgyMDBNMCA1MGgyMDAiIGZpbHRlcj0idXJsKCNhKSIgb3BhY2l0eT0iLjEiIHRyYW5zZm9ybT0icm90YXRlKDkwIDEwMCAyNTApIi8+PC9zdmc+')]"></div>
       
       {/* Light effects */}
-      <div className="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-[#9b3a00] opacity-5 blur-3xl"></div>
+      <div className="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-[#ff6b00] opacity-5 blur-3xl"></div>
       <div className="absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-[#3a3a3a] opacity-10 blur-3xl"></div>
       
       <div className="container mx-auto px-4 lg:px-8 max-w-7xl relative z-10">
@@ -30,7 +30,7 @@ export default function VerzetswijkSection() {
               <h2 className="font-['Bebas_Neue'] text-3xl md:text-4xl lg:text-5xl tracking-wide mb-4 text-[#e0d9c5] drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
                 De Verzetswijk
               </h2>
-              <div className="w-24 h-1 bg-[#9b3a00] mb-6 lg:mx-0 mx-auto"></div>
+              <div className="w-24 h-1 bg-[#ff6b00] mb-6 lg:mx-0 mx-auto"></div>
             </div>
             
             {/* Content box with vintage paper styling */}
@@ -40,7 +40,7 @@ export default function VerzetswijkSection() {
               
               {/* Classification stamp */}
               <div className="absolute top-3 right-3 rotate-12 z-20 opacity-70">
-                <div className="border-2 border-[#8B0000]/40 bg-[#121212] rounded-sm px-3 py-2">
+                <div className="border-2 border-[#ff6b00]/40 bg-[#121212] rounded-sm px-3 py-2">
                   <div className="text-[#e0d9c5] text-center font-['Courier_New'] tracking-wider text-xs font-bold">
                     1992-1995
                   </div>
@@ -53,7 +53,7 @@ export default function VerzetswijkSection() {
                   In die brief staan dertig namen van verzetsmensen naar wie een straat naar zou kunnen worden vernoemd in de nog te bouwen Verzetswijk.
                 </p>
                 
-                <div className="border-l-4 border-[#8B0000] pl-4 italic my-6">
+                <div className="border-l-4 border-[#ff6b00] pl-4 italic my-6">
                   <p>De Verzetswijk heeft 27 straten, vier paden, een park en het Nationaal verzetsmonument met de naam Het Bos der Onverzettelijken.</p>
                 </div>
                 
@@ -63,7 +63,7 @@ export default function VerzetswijkSection() {
                 </p>
                 
                 <div className="flex items-center justify-start gap-2 my-4">
-                  <span className="inline-block w-2 h-2 bg-[#8B0000] rounded-full animate-morse"></span>
+                  <span className="inline-block w-2 h-2 bg-[#ff6b00] rounded-full animate-morse"></span>
                   <p className="text-sm text-[#e0d9c5]/70 uppercase tracking-widest">Historisch document</p>
                 </div>
                 
@@ -75,7 +75,7 @@ export default function VerzetswijkSection() {
             </div>
             
             {/* Vintage factbox */}
-            <div className="bg-[#8B0000]/10 border-2 border-dashed border-[#8B0000]/40 p-4 relative">
+            <div className="bg-[#ff6b00]/10 border-2 border-dashed border-[#ff6b00]/40 p-4 relative">
               <h3 className="font-['Bebas_Neue'] text-xl mb-2 text-[#e0d9c5] tracking-wide">Wist u dat?</h3>
               <p className="text-[#e0d9c5]/90 font-['Courier_New'] text-sm leading-relaxed">
                 De langste straat in de Verzetswijk is de Kapitein de Langestraat - een frivoliteit van de leden van de Naamgevingscommissie. 
@@ -95,10 +95,10 @@ export default function VerzetswijkSection() {
             {/* Vintage photo frame */}
             <div className="relative border-8 border-[#1a1a1a] shadow-xl bg-[#121212] p-2 max-w-lg mx-auto overflow-hidden">
               {/* Corner pins */}
-              <div className="absolute top-2 left-2 w-4 h-4 border-l-2 border-t-2 border-[#8B0000]/40"></div>
-              <div className="absolute top-2 right-2 w-4 h-4 border-r-2 border-t-2 border-[#8B0000]/40"></div>
-              <div className="absolute bottom-2 left-2 w-4 h-4 border-l-2 border-b-2 border-[#8B0000]/40"></div>
-              <div className="absolute bottom-2 right-2 w-4 h-4 border-r-2 border-b-2 border-[#8B0000]/40"></div>
+              <div className="absolute top-2 left-2 w-4 h-4 border-l-2 border-t-2 border-[#ff6b00]/40"></div>
+              <div className="absolute top-2 right-2 w-4 h-4 border-r-2 border-t-2 border-[#ff6b00]/40"></div>
+              <div className="absolute bottom-2 left-2 w-4 h-4 border-l-2 border-b-2 border-[#ff6b00]/40"></div>
+              <div className="absolute bottom-2 right-2 w-4 h-4 border-r-2 border-b-2 border-[#ff6b00]/40"></div>
               
               {/* Photo and overlay effects */}
               <div className="relative overflow-hidden">
@@ -123,14 +123,14 @@ export default function VerzetswijkSection() {
             
             {/* Archived document style annotation */}
             <div className="mt-6 bg-[#1a1a1a] p-4 border border-[#3d3d3d] max-w-md mx-auto relative">
-              <div className="absolute -top-3 left-4 px-2 bg-[#121212] text-[#8B0000] text-xs font-['Courier_New'] uppercase tracking-wider">Geclassificeerd</div>
+              <div className="absolute -top-3 left-4 px-2 bg-[#121212] text-[#ff6b00] text-xs font-['Courier_New'] uppercase tracking-wider">Geclassificeerd</div>
               <p className="text-[#e0d9c5]/80 text-sm font-['Courier_New'] leading-relaxed">
                 "Als enige wijk in Almere krijgt de Verzetswijk bijschriften bij de namen, zodat men weet wat de persoon voor het verzet heeft betekend 
                 of waar de andere namen voor staan. Dit op nadrukkelijk verzoek van de Almeerse politiek en de Naamgevingscommissie."
               </p>
               <div className="flex justify-end mt-2">
-                <div className="w-16 h-16 rounded-full border-2 border-[#8B0000]/40 flex items-center justify-center rotate-12 opacity-60">
-                  <span className="text-[#8B0000] text-xs font-['Courier_New']">ARCHIEF</span>
+                <div className="w-16 h-16 rounded-full border-2 border-[#ff6b00]/40 flex items-center justify-center rotate-12 opacity-60">
+                  <span className="text-[#ff6b00] text-xs font-['Courier_New']">ARCHIEF</span>
                 </div>
               </div>
             </div>
