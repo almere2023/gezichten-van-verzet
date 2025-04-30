@@ -137,6 +137,7 @@ export class MemStorage implements IStorage {
       description: "Reinder de Lange (1896-1945) was een Nederlandse politieman en verzetsstrijder in Friesland tijdens de Tweede Wereldoorlog. Als hoofdinspecteur van politie in Leeuwarden gebruikte hij zijn positie om mensen te waarschuwen voor razzia's en deportaties. Hij hielp joden en anderen die vervolgd werden door de nazi's bij het vinden van onderduikadressen en het verkrijgen van vervalste documenten. De Lange werd in 1944 gearresteerd en naar verschillende concentratiekampen gedeporteerd. Hij overleed in maart 1945 in het concentratiekamp Bergen-Belsen, kort voor de bevrijding.",
       spotifyUrl: "https://open.spotify.com/episode/1ezdL2LcfszVeIyHFB1MWZ",
       spotifyEmbedId: "1ezdL2LcfszVeIyHFB1MWZ",
+      audioFile: "",
       duration: "38 minuten",
       location: "Leeuwarden",
       timeframe: "1940-1945",
