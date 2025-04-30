@@ -159,17 +159,17 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
                     <iframe 
                       src={spotifyEpisodeUrl}
                       width="100%" 
-                      height="180" 
+                      height="152" 
                       frameBorder="0" 
                       allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
                       loading="lazy"
                       title="Gezichten van Verzet Podcast"
-                      className="rounded-none w-full z-10 relative"
+                      className="rounded-none w-full z-10 relative -m-[1px]"
                       style={{
                         colorScheme: 'dark',
                         border: 'none',
                         backgroundColor: '#121212',
-                        boxShadow: 'inset 0 0 0 3px #121212', // Extra schaduw binnen de iframe
+                        display: 'block',
                       }}
                     ></iframe>
                   </div>
