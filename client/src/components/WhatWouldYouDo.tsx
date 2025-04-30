@@ -16,8 +16,8 @@ type Situation = {
   samResponse: string;
 };
 
-// Data voor het keuzeverhaal over Samuel Esmeijer
-const situations: Situation[] = [
+// Data voor het keuzeverhaal over de verzetshelden
+const samuelSituations: Situation[] = [
   {
     id: 1,
     title: "Situatie 1 — Je kiest een beroep",
@@ -75,11 +75,71 @@ const situations: Situation[] = [
   }
 ];
 
-export default function WhatWouldYouDo() {
+const biesSituations: Situation[] = [
+  {
+    id: 1,
+    title: "Situatie 1 — De bezetter neemt controle over het spoor",
+    description: "Je werkt als kapitein van de Generale Staf bij de Staatsspoorwegen in Bandoeng. Na de Japanse overgave op Java word je als 'Nipponwerker' verplicht ingezet door de bezetter. Je hebt zicht op militaire transporten.",
+    choices: [
+      { id: "1A", text: "Ik werk mee en hoop zo uit de problemen te blijven." },
+      { id: "1B", text: "Ik werk mee, maar verzamel in het geheim informatie." },
+      { id: "1C", text: "Ik probeer sabotage te plegen en collega's te helpen." }
+    ],
+    samResponse: "Bies bleef op zijn post en speelde via collega's informatie door aan verzetscontacten. Hij hielp gezinnen van spoorwegmedewerkers en KNIL'ers met voedsel, kleding en geld."
+  },
+  {
+    id: 2,
+    title: "Situatie 2 — Je krijgt contact met andere verzetsmensen",
+    description: "Je ontmoet andere mensen die zich verzetten tegen de Japanse overheersing, onder wie een journalist en een Britse officier in Australische dienst. Je weet dat de Japanse geheime politie keihard optreedt.",
+    choices: [
+      { id: "2A", text: "Ik houd afstand — het is te gevaarlijk." },
+      { id: "2B", text: "Ik luister en geef beperkte hulp." },
+      { id: "2C", text: "Ik bouw mee aan een netwerk voor sabotage en inlichtingen." }
+    ],
+    samResponse: "Bies werd leider van de Groep de Lange, waarin hij sabotage, wapendiefstal, onderduik en communicatie met geallieerden coördineerde. Hij gebruikte de schuilnaam De Graaf en werkte samen met onder andere pastoor De Bekker en zijn zoon Henk."
+  },
+  {
+    id: 3,
+    title: "Situatie 3 — Je hoort dat de Japanners op je spoor zitten",
+    description: "Er is verraad geweest. Iemand noemt jouw schuilnaam én je functie. Anderen raden je aan te vluchten, maar je hebt je gezin nog bij je.",
+    choices: [
+      { id: "3A", text: "Ik probeer te ontsnappen." },
+      { id: "3B", text: "Ik stuur mijn gezin weg en blijf zelf." },
+      { id: "3C", text: "Ik blijf en accepteer wat komt — het hoort bij mijn keuze." }
+    ],
+    samResponse: "Bies weigerde te vluchten zolang zijn gezin niet veilig was. Hij bleef op zijn post, ondanks waarschuwingen, en werd op 27 augustus 1942 gearresteerd. Zijn zoon wist wel te ontsnappen."
+  },
+  {
+    id: 4,
+    title: "Situatie 4 — Je staat terecht voor een Japanse krijgsraad",
+    description: "Je weet dat je veroordeeld zult worden. Wat je ook zegt, de straf is waarschijnlijk executie. Je krijgt het woord.",
+    choices: [
+      { id: "4A", text: "Ik zwijg of probeer straf te ontlopen." },
+      { id: "4B", text: "Ik spreek over plicht, maar houd het kort." },
+      { id: "4C", text: "Ik spreek openlijk over trouw aan je land." }
+    ],
+    samResponse: "Tijdens zijn proces sprak De Lange de krijgsraad toe. Hij zei dat hij geen spijt had en zijn trouw had gezworen aan Hare Majesteit. \"Al zou ik tien keer herleven, dan zou ik tien keer opnieuw mijn leven voor mijn land geven.\" De rechters zouden hem hebben gesalueerd."
+  }
+];
+
+// Standaard wordt Samuel's situaties gebruikt, maar we kunnen switchen naar andere verzetshelden
+const situations: Situation[] = samuelSituations;
+
+interface WhatWouldYouDoProps {
+  heroId?: number; // 1 voor Samuel, 2 voor Bies, etc.
+}
+
+export default function WhatWouldYouDo({ heroId = 1 }: WhatWouldYouDoProps) {
   const [currentSituation, setCurrentSituation] = useState<number>(0);
   const [selectedChoice, setSelectedChoice] = useState<string | null>(null);
   const [showResponse, setShowResponse] = useState<boolean>(false);
   const [completed, setCompleted] = useState<boolean>(false);
+  
+  // Kies de juiste situaties op basis van heroId
+  const activeSituations = heroId === 2 ? biesSituations : samuelSituations;
+  
+  const heroName = heroId === 2 ? "Bies de Lange" : "Samuel Esmeijer";
+  const heroYears = heroId === 2 ? "1896-1943" : "1919-1945";
 
   const handleChoiceSelect = (choiceId: string) => {
     setSelectedChoice(choiceId);
@@ -87,7 +147,7 @@ export default function WhatWouldYouDo() {
   };
 
   const handleNext = () => {
-    if (currentSituation < situations.length - 1) {
+    if (currentSituation < activeSituations.length - 1) {
       setCurrentSituation(prev => prev + 1);
       setSelectedChoice(null);
       setShowResponse(false);
@@ -103,7 +163,7 @@ export default function WhatWouldYouDo() {
     setCompleted(false);
   };
 
-  const situation = situations[currentSituation];
+  const situation = activeSituations[currentSituation];
 
   return (
     <div className="mt-8 mb-10">
@@ -122,10 +182,16 @@ export default function WhatWouldYouDo() {
             </div>
           </div>
           
+          {/* Held-info met jaartallen */}
+          <div className="hidden md:flex items-center">
+            <span className="text-white text-sm font-['Courier_New'] tracking-wide">{heroName}</span>
+            <span className="text-white/60 text-xs ml-2 font-['Courier_New']">{heroYears}</span>
+          </div>
+          
           {/* Mobile-friendly progress indicator - always visible */}
           {!completed && (
             <div className="flex items-center space-x-1">
-              {situations.map((s, index) => (
+              {activeSituations.map((s, index) => (
                 <div 
                   key={s.id} 
                   className={`w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full ${currentSituation === index 
@@ -229,7 +295,7 @@ export default function WhatWouldYouDo() {
                         <div className="flex items-center mb-2">
                           <Award className="text-[#FF6B00] mr-2" size={16} />
                           <h5 className="text-white font-['Bebas_Neue'] tracking-wide text-base">
-                            Wat Samuel deed:
+                            Wat {heroId === 2 ? "Bies" : "Samuel"} deed:
                           </h5>
                         </div>
                         <p className="text-white font-['Courier_New'] text-base leading-relaxed">
@@ -268,7 +334,10 @@ export default function WhatWouldYouDo() {
             <div className="relative pl-6 mb-6">
               <div className="absolute top-0 left-0 w-1 h-full bg-[#3d3d3d]"></div>
               <p className="text-white font-['Courier_New'] text-base leading-relaxed mb-4">
-                De keuzes die Sam Esmeijer maakte waren uitzonderlijk — en gevaarlijk. Niet iedereen kon of durfde zulke stappen te zetten. Vaak speelden ook angst, gezin, geloof en persoonlijke omstandigheden mee.
+                {heroId === 2 
+                  ? `De keuzes die Bies de Lange maakte waren uitzonderlijk — en gevaarlijk. Als kapitein in Nederlands-Indië stond hij voor moeilijke beslissingen onder Japanse bezetting. Niet iedereen kon of durfde zulke stappen te zetten. Vaak speelden ook angst, gezin, geloof en persoonlijke omstandigheden mee.`
+                  : `De keuzes die Sam Esmeijer maakte waren uitzonderlijk — en gevaarlijk. Niet iedereen kon of durfde zulke stappen te zetten. Vaak speelden ook angst, gezin, geloof en persoonlijke omstandigheden mee.`
+                }
               </p>
               <p className="text-white font-['Courier_New'] text-base leading-relaxed mb-4">
                 Wat roepen deze situaties bij jou op? Wat zou jij doen in tijden van onderdrukking?
