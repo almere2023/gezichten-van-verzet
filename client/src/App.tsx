@@ -6,7 +6,6 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import StoryDetail from "@/pages/StoryDetail";
-import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
 function Router() {
@@ -24,8 +23,7 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Toaster />
-        <div className="min-h-screen flex flex-col">
-          <Header />
+        <div className="min-h-screen flex flex-col bg-texture">
           <Router />
           <Footer />
         </div>

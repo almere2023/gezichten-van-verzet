@@ -48,8 +48,8 @@ export default function MemorialWall({ memorials }: MemorialWallProps) {
   });
 
   const addMemorialMutation = useMutation({
-    mutationFn: (memorial: typeof form.getValues) => {
-      return apiRequest('POST', '/api/memorials', memorial());
+    mutationFn: (memorial: any) => {
+      return apiRequest('POST', '/api/memorials', memorial);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/memorials'] });
@@ -70,13 +70,16 @@ export default function MemorialWall({ memorials }: MemorialWallProps) {
     }
   });
 
-  function onSubmit() {
-    addMemorialMutation.mutate(form.getValues);
+  function onSubmit(values: any) {
+    console.log("Submitting memorial:", values);
+    addMemorialMutation.mutate(values);
   }
 
   function placeCandle() {
     form.setValue('isCandle', true);
-    addMemorialMutation.mutate(form.getValues);
+    const values = form.getValues();
+    console.log("Placing candle:", values);
+    addMemorialMutation.mutate(values);
   }
 
   const formatDate = (date: Date) => {
