@@ -22,6 +22,7 @@ export const stories = pgTable("stories", {
   description: text("description").notNull(),
   spotifyUrl: text("spotify_url").notNull(),
   spotifyEmbedId: text("spotify_embed_id").notNull(),
+  audioFile: text("audio_file").notNull().default(""),
   duration: text("duration").notNull(),
   location: text("location").notNull(),
   timeframe: text("timeframe").notNull(),

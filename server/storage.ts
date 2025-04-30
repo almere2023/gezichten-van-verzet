@@ -124,6 +124,7 @@ export class MemStorage implements IStorage {
       description: "Samuel Esmeijer (1921-1944) was een Nederlandse student en verzetsstrijder tijdens de Tweede Wereldoorlog. Als lid van de Raad van Verzet raakte hij betrokken bij sabotageacties, het verspreiden van illegale kranten en het helpen van onderduikers. Esmeijer werd in 1944 gearresteerd tijdens een wapendropping en later dat jaar gefusilleerd. Zijn jonge leeftijd en vastberadenheid maken hem tot een symbool van de moed van studenten die zich verzetten tegen de Duitse bezetting.",
       spotifyUrl: "https://open.spotify.com/episode/5er0vfLKgvF5R1gNHgN3gL",
       spotifyEmbedId: "5er0vfLKgvF5R1gNHgN3gL",
+      audioFile: "/attached_assets/Gezichten van Verzet Samuel Esmeijer .MP3",
       duration: "09:40 minuten",
       location: "Rotterdam",
       timeframe: "1942-1944",
