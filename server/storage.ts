@@ -117,77 +117,82 @@ export class MemStorage implements IStorage {
   
   // Seed the storage with initial data
   private seedData() {
-    // Seed stories
+    // Seed stories met de vier bekende verzetshelden
     this.addStory({
-      title: "Anna de Vries: De koerier van Amsterdam",
-      subtitle: "Als jonge vrouw vervoerde Anna geheime documenten door de bezette stad. Haar onopvallende verschijning maakte haar een essentieel onderdeel van het ondergrondse netwerk.",
-      description: "Anna de Vries was een 23-jarige secretaresse toen de oorlog uitbrak. Haar schijnbaar onopvallende verschijning maakte haar een ideale koerier voor het verzet. Tussen 1942 en 1944 vervoerde ze honderden geheime documenten, vervalste persoonsbewijzen en berichten door Amsterdam. Ze verstopte deze documenten in dubbele bodems van boodschappentassen, in haar kapsel en soms in de voering van haar kleding. Anna's verhaal is er een van alledaagse moed: ze nam enorme risico's tijdens haar dagelijkse routine. In april 1944 werd ze bijna gepakt bij een controle, maar dankzij haar tegenwoordigheid van geest en de hulp van een omstander wist ze te ontsnappen. Na de oorlog trouwde Anna en sprak ze zelden over haar verzetsactiviteiten. Pas in de jaren '80 begon ze haar ervaringen te delen met historici en schoolkinderen.",
+      title: "Helena Kuipers-Rietberg: Moeder van het verzet",
+      subtitle: "Helena Kuipers-Rietberg was een van de oprichters van de Landelijke Organisatie voor Hulp aan Onderduikers (LO).",
+      description: "Helena Kuipers-Rietberg (1893-1944), ook bekend als 'Tante Riek', was een Nederlandse verzetsstrijdster tijdens de Tweede Wereldoorlog. Ze was een van de oprichters van de Landelijke Organisatie voor Hulp aan Onderduikers (LO), een van de grootste verzetsorganisaties in Nederland tijdens de oorlog. De LO hielp joden, verzetsstrijders en anderen die moesten onderduiken om aan de nazi's te ontsnappen. Helena werd in 1944 gearresteerd en naar het concentratiekamp Ravensbrück gedeporteerd, waar ze later dat jaar stierf. Haar bijdrage aan het verzet en haar moed worden tot op de dag van vandaag herdacht.",
+      spotifyUrl: "https://open.spotify.com/episode/1ezdL2LcfszVeIyHFB1MWZ",
+      spotifyEmbedId: "1ezdL2LcfszVeIyHFB1MWZ",
+      duration: "35 minuten",
+      location: "Winterswijk",
+      timeframe: "1941-1944",
+      imageUrl: "/attached_assets/Helena_Kuipers-Rietberg(c)OGS.jpg"
+    });
+    
+    this.addStory({
+      title: "Frans Duwaer: Meestervervalser voor het verzet",
+      subtitle: "Frans Duwaer gebruikte zijn drukkerij om duizenden vervalste documenten te produceren die levens redden tijdens de bezetting.",
+      description: "Frans Duwaer (1911-1944) was een Nederlandse drukker en verzetsstrijder tijdens de Tweede Wereldoorlog. Hij gebruikte zijn drukkerij in Amsterdam om duizenden vervalste identiteitsbewijzen, stempels, en andere documenten te produceren die cruciaal waren voor het redden van levens. Naar schatting heeft zijn werk bijgedragen aan de redding van 66.000 mensen. Duwaer werd in 1944 verraden, gearresteerd en later door de nazi's geëxecuteerd. Zijn vakmanschap en moed waren van onschatbare waarde voor het Nederlandse verzet.",
       spotifyUrl: "https://open.spotify.com/episode/1ezdL2LcfszVeIyHFB1MWZ",
       spotifyEmbedId: "1ezdL2LcfszVeIyHFB1MWZ",
       duration: "32 minuten",
       location: "Amsterdam",
-      timeframe: "1942-1944",
-      imageUrl: "https://images.unsplash.com/photo-1562895978-63222af2d7dd?auto=format&fit=crop&q=80&w=500"
+      timeframe: "1940-1944",
+      imageUrl: "/attached_assets/Frans_Duwaer(c)OGS.png"
     });
     
     this.addStory({
-      title: "Jan Bakker: De drukker van het verzet",
-      subtitle: "Met zijn verborgen drukpers produceerde Jan illegale kranten en vervalste documenten die levens redden. Zijn verhaal laat zien hoe gewone ambachtslieden buitengewone helden werden.",
-      description: "Jan Bakker was een meesterdrukker met een kleine drukkerij in Rotterdam. Toen de bezetting begon, besloot hij zijn vakmanschap te gebruiken om tegen de Duitsers te vechten. In een geheime kelder onder zijn werkplaats installeerde hij een oude drukpers waarop hij illegale kranten zoals 'Het Parool' en 'Trouw' drukte. Maar zijn belangrijkste bijdrage aan het verzet waren de duizenden vervalste identiteitsbewijzen, voedselbonnen en andere officiële documenten die hij produceerde. Deze vervalsingen waren zo vakkundig gemaakt dat ze door de meeste controles kwamen en daardoor levens redden van onderduikers, Joodse Nederlanders en geallieerde piloten. Jan werkte vaak hele nachten door, met gevaar voor eigen leven. In 1943 ontsnapte hij ternauwernood aan arrestatie toen Duitse soldaten zijn buurt doorzochten, maar ze ontdekten zijn ondergrondse werkplaats nooit. Na de oorlog bleef Jan drukker en vertelde hij zijn verhaal aan jongere generaties tot aan zijn dood in 1982.",
-      spotifyUrl: "https://open.spotify.com/episode/1ezdL2LcfszVeIyHFB1MWZ",
-      spotifyEmbedId: "1ezdL2LcfszVeIyHFB1MWZ",
-      duration: "29 minuten",
-      location: "Rotterdam",
-      timeframe: "1940-1945",
-      imageUrl: "https://images.unsplash.com/photo-1551845889-a19ca8932169?auto=format&fit=crop&q=80&w=500"
-    });
-    
-    this.addStory({
-      title: "Familie Cohen: Onderduik en redding",
-      subtitle: "Het verhaal van de familie Cohen die meer dan twee jaar ondergedoken leefde op een zolder in Utrecht. Een verhaal over angst, hoop en de buitengewone moed van de mensen die hen hielpen.",
-      description: "In april 1942 dook de familie Cohen - David, Ruth en hun twee jonge kinderen Sarah en Jacob - onder op de zolder van een boekwinkel in Utrecht. De eigenaar, Pieter de Wit, was een vooroorlogse vriend die zonder aarzelen besloot hen te helpen toen de deportaties begonnen. De zolderruimte was klein, slechts 15 vierkante meter, en daar leefden ze 25 maanden lang in stilte en angst. Overdag moesten de kinderen, toen 6 en 8 jaar oud, fluisteren en op sokken lopen om niet ontdekt te worden door klanten in de winkel beneden. De familie Cohen overleefde dankzij een netwerk van helpers: naast Pieter waren er nog minstens vijf andere mensen die boodschappen brachten, voor medische zorg zorgden en soms zelfs boeken en speelgoed voor de kinderen meebrachten. Hun onderduikperiode werd gekenmerkt door momenten van intense angst - zoals de keer dat Duitse soldaten de winkel doorzochten - maar ook door kleine vreugdes en de kracht van menselijke verbondenheid. Na de bevrijding emigreerde de familie uiteindelijk naar Israël, maar hielden altijd contact met hun redders in Nederland.",
+      title: "Reinder de Lange: Verzetsstrijder in Friesland",
+      subtitle: "Als politieman koos Reinder de Lange ervoor om tijdens de bezetting levens te redden in plaats van orders op te volgen.",
+      description: "Reinder de Lange (1896-1945) was een Nederlandse politieman en verzetsstrijder in Friesland tijdens de Tweede Wereldoorlog. Als hoofdinspecteur van politie in Leeuwarden gebruikte hij zijn positie om mensen te waarschuwen voor razzia's en deportaties. Hij hielp joden en anderen die vervolgd werden door de nazi's bij het vinden van onderduikadressen en het verkrijgen van vervalste documenten. De Lange werd in 1944 gearresteerd en naar verschillende concentratiekampen gedeporteerd. Hij overleed in maart 1945 in het concentratiekamp Bergen-Belsen, kort voor de bevrijding.",
       spotifyUrl: "https://open.spotify.com/episode/1ezdL2LcfszVeIyHFB1MWZ",
       spotifyEmbedId: "1ezdL2LcfszVeIyHFB1MWZ",
       duration: "38 minuten",
-      location: "Utrecht",
+      location: "Leeuwarden",
+      timeframe: "1940-1945",
+      imageUrl: "/attached_assets/Reinder de Lange(c)OGS.jpg"
+    });
+    
+    this.addStory({
+      title: "Samuel Esmeijer: Studenten in het verzet",
+      subtitle: "Als jonge student riskeerde Samuel Esmeijer zijn leven door deel te nemen aan gewapend verzet tegen de Duitse bezetter.",
+      description: "Samuel Esmeijer (1921-1944) was een Nederlandse student en verzetsstrijder tijdens de Tweede Wereldoorlog. Als lid van de Raad van Verzet raakte hij betrokken bij sabotageacties, het verspreiden van illegale kranten en het helpen van onderduikers. Esmeijer werd in 1944 gearresteerd tijdens een wapendropping en later dat jaar gefusilleerd. Zijn jonge leeftijd en vastberadenheid maken hem tot een symbool van de moed van studenten die zich verzetten tegen de Duitse bezetting.",
+      spotifyUrl: "https://open.spotify.com/episode/1ezdL2LcfszVeIyHFB1MWZ",
+      spotifyEmbedId: "1ezdL2LcfszVeIyHFB1MWZ",
+      duration: "30 minuten",
+      location: "Rotterdam",
       timeframe: "1942-1944",
-      imageUrl: "https://images.unsplash.com/photo-1575994927432-249edb65cc87?auto=format&fit=crop&q=80&w=500"
+      imageUrl: "/attached_assets/Samuel_Esmeijer(c)OGS.jpg"
     });
     
     // Seed locations
     this.addLocation({
-      name: "Amsterdam",
-      posX: 150,
-      posY: 150,
+      name: "Winterswijk",
+      posX: 280,
+      posY: 220,
       storyId: 1
     });
     
     this.addLocation({
-      name: "Rotterdam",
-      posX: 250,
-      posY: 200,
+      name: "Amsterdam",
+      posX: 150,
+      posY: 150,
       storyId: 2
     });
     
     this.addLocation({
-      name: "Utrecht",
-      posX: 200,
-      posY: 220,
+      name: "Leeuwarden",
+      posX: 180,
+      posY: 80,
       storyId: 3
     });
     
     this.addLocation({
-      name: "Nijmegen",
-      posX: 300,
-      posY: 300,
-      storyId: 0
-    });
-    
-    this.addLocation({
-      name: "Eindhoven",
-      posX: 200,
-      posY: 350,
-      storyId: 0
+      name: "Rotterdam",
+      posX: 170,
+      posY: 190,
+      storyId: 4
     });
     
     // Seed timeline events
@@ -214,6 +219,13 @@ export class MemStorage implements IStorage {
       title: "Geboorte van Frans Duwaer",
       description: "Frans Duwaer wordt geboren in Amsterdam. Hij zou later een cruciale rol spelen bij het vervalsen van persoonsbewijzen.",
       position: "left"
+    });
+    this.addTimelineEvent({
+      year: "1921",
+      date: "4 juli 1921",
+      title: "Geboorte van Samuel Esmeijer",
+      description: "Samuel Esmeijer wordt geboren in Rotterdam. Hij zou later als student actief worden in het verzet.",
+      position: "right"
     });
     
     this.addTimelineEvent({
@@ -249,7 +261,7 @@ export class MemStorage implements IStorage {
     });
     
     this.addMemorial({
-      name: "",
+      name: null,
       message: "Als we deze verhalen vertellen, leven zij door. Vrijheid is niet vanzelfsprekend, dat besef ik elke keer weer als ik naar deze podcast luister.",
       date: this.getDaysAgo(5),
       isCandle: false
