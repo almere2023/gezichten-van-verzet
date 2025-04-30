@@ -3,7 +3,10 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { X, Clock, MapPin, Calendar } from 'lucide-react';
 import { Story } from '@shared/schema';
 import { samuelEsmeijerBio } from '../data/samuel-esmeijer-bio';
-import samuelFoto from '../assets/Samuel_Esmeijer(c)OGS.jpg';
+import samuelFoto from '@assets/Samuel_Esmeijer(c)OGS.jpg';
+import helenaFoto from '@assets/Helena_Kuipers-Rietberg(c)OGS.jpg';
+import reinderFoto from '@assets/Reinder de Lange(c)OGS.jpg';
+import fransFoto from '@assets/Frans_Duwaer(c)OGS.png';
 import verzetshelderBanner from '@assets/Untitled design (2).png';
 
 interface StoryModalProps {
@@ -45,7 +48,13 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
         
         <div className="relative w-full h-auto overflow-hidden">
           <img 
-            src={verzetshelderBanner}
+            src={
+              story.id === 1 ? samuelFoto : 
+              story.id === 2 ? helenaFoto :
+              story.id === 3 ? reinderFoto :
+              story.id === 4 ? fransFoto :
+              verzetshelderBanner
+            }
             alt={story.title}
             className="w-full h-auto object-cover"
             style={{aspectRatio: "16/9"}}
@@ -93,13 +102,13 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
           <div className="prose lg:prose-lg max-w-none">
             {bio ? (
               <>
-                <h2 className="text-2xl font-['Bebas_Neue'] text-[#333] mb-4">Het verhaal van Samuel Esmeijer</h2>
+                <h2 className="text-2xl font-['Bebas_Neue'] text-[#333] mb-4">Het verhaal van {story.title.split('–')[0].trim()}</h2>
                 <div className="text-gray-700">
                   <p className="leading-relaxed">{story.description}</p>
                   <br/>
                   <hr className="my-6 border-gray-200"/>
                   <br/>
-                  <h2 className="text-2xl font-['Bebas_Neue'] text-[#333] mb-4">Meer over Samuel Esmeijer</h2>
+                  <h2 className="text-2xl font-['Bebas_Neue'] text-[#333] mb-4">Meer over {story.title.split('–')[0].trim()}</h2>
                   <div>
                     {bio.split('\n\n').map((paragraph, index) => {
                       // Skip the first paragraph which is the title
