@@ -1,0 +1,234 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 0 0% 100%;
+  --foreground: 20 14.3% 4.1%;
+  --muted: 60 4.8% 95.9%;
+  --muted-foreground: 25 5.3% 44.7%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 20 14.3% 4.1%;
+  --card: 0 0% 100%;
+  --card-foreground: 20 14.3% 4.1%;
+  --border: 20 5.9% 90%;
+  --input: 20 5.9% 90%;
+  
+  /* Memorial colors */
+  --primary: 207 90% 54%;
+  --primary-foreground: 211 100% 99%;
+  --secondary: 60 4.8% 95.9%;
+  --secondary-foreground: 24 9.8% 10%;
+  --accent: 60 4.8% 95.9%;
+  --accent-foreground: 24 9.8% 10%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 60 9.1% 97.8%;
+  --ring: 20 14.3% 4.1%;
+  --radius: 0.5rem;
+
+  /* Memorial blue */
+  --memorial-blue-950: 215 46% 12%;
+  --memorial-blue-900: 215 42% 18%;
+  --memorial-blue-800: 215 29% 23%;
+  --memorial-blue-700: 215 29% 29%;
+  --memorial-blue-600: 215 34% 35%;
+  --memorial-blue-500: 215 34% 43%;
+  --memorial-blue-400: 215 31% 52%;
+  --memorial-blue-300: 215 36% 61%;
+  --memorial-blue-200: 215 46% 75%;
+  --memorial-blue-100: 215 52% 88%;
+  --memorial-blue-50: 215 62% 95%;
+  
+  /* Memorial orange */
+  --memorial-orange-900: 16 80% 36%;
+  --memorial-orange-800: 16 77% 40%;
+  --memorial-orange-700: 16 77% 46%;
+  --memorial-orange-600: 16 75% 48%;
+  --memorial-orange-500: 16 74% 52%;
+  --memorial-orange-400: 16 74% 60%;
+  --memorial-orange-300: 16 64% 68%;
+  --memorial-orange-200: 16 75% 77%;
+  --memorial-orange-100: 16 76% 90%;
+  --memorial-orange-50: 16 85% 96%;
+  
+  /* Memorial grey */
+  --memorial-grey-900: 0 0% 16%;
+  --memorial-grey-800: 0 0% 23%;
+  --memorial-grey-700: 0 0% 32%;
+  --memorial-grey-600: 0 0% 41%;
+  --memorial-grey-500: 0 0% 50%;
+  --memorial-grey-400: 0 0% 60%;
+  --memorial-grey-300: 0 0% 70%;
+  --memorial-grey-200: 0 0% 81%;
+  --memorial-grey-100: 0 0% 92%;
+  --memorial-grey-50: 0 0% 97%;
+}
+
+.dark {
+  --background: 240 10% 3.9%;
+  --foreground: 0 0% 98%;
+  --muted: 240 3.7% 15.9%;
+  --muted-foreground: 240 5% 64.9%;
+  --popover: 240 10% 3.9%;
+  --popover-foreground: 0 0% 98%;
+  --card: 240 10% 3.9%;
+  --card-foreground: 0 0% 98%;
+  --border: 240 3.7% 15.9%;
+  --input: 240 3.7% 15.9%;
+  --primary: 207 90% 54%;
+  --primary-foreground: 211 100% 99%;
+  --secondary: 240 3.7% 15.9%;
+  --secondary-foreground: 0 0% 98%;
+  --accent: 240 3.7% 15.9%;
+  --accent-foreground: 0 0% 98%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 0 0% 98%;
+  --ring: 240 4.9% 83.9%;
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-white text-[hsl(var(--memorial-grey-900))];
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif font-bold;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .memorial-btn-primary {
+    @apply bg-[hsl(var(--memorial-orange-500))] hover:bg-[hsl(var(--memorial-orange-400))] text-white transition-all duration-200 font-medium rounded-md shadow hover:shadow-md transform hover:-translate-y-0.5;
+  }
+  
+  .memorial-btn-outline {
+    @apply bg-transparent border border-white hover:bg-white/10 transition-all duration-200 text-white font-medium rounded-md transform hover:-translate-y-0.5;
+  }
+
+  .memorial-container {
+    @apply container mx-auto px-4 md:px-8;
+  }
+
+  .section-title {
+    @apply font-serif text-2xl md:text-3xl lg:text-4xl font-bold mb-4 text-[hsl(var(--memorial-blue-900))];
+  }
+
+  .section-description {
+    @apply text-[hsl(var(--memorial-grey-700))] max-w-2xl mx-auto text-base md:text-lg;
+  }
+  
+  /* Timeline scrollbar styling */
+  .timeline-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--memorial-blue-400)) hsl(var(--memorial-grey-100));
+  }
+  
+  .timeline-scrollbar::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  .timeline-scrollbar::-webkit-scrollbar-track {
+    background: hsl(var(--memorial-grey-100));
+    border-radius: 20px;
+  }
+  
+  .timeline-scrollbar::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--memorial-blue-400));
+    border-radius: 20px;
+    transition: background-color 0.3s ease;
+  }
+  
+  .timeline-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(var(--memorial-blue-600));
+  }
+  
+  /* Candle animation */
+  .candle-flame {
+    animation: flicker 2s infinite alternate;
+  }
+  
+  @keyframes flicker {
+    0%, 18%, 22%, 25%, 53%, 57%, 100% {
+      opacity: 0.9;
+      filter: blur(1px) brightness(1.2);
+      transform: translateY(-5%) scale(1.05);
+    }
+    20%, 24%, 55% {
+      opacity: 0.7;
+      filter: blur(2px) brightness(1);
+      transform: translateY(-3%) scale(1);
+    }
+  }
+  
+  /* Hero card hover effect */
+  .hero-card {
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    overflow: hidden;
+  }
+  
+  .hero-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+  }
+  
+  .hero-card:hover .hero-image {
+    transform: scale(1.05);
+  }
+  
+  .hero-image {
+    transition: transform 0.5s ease;
+  }
+  
+  /* Interactive map effects */
+  .map-location {
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  
+  .map-location:hover {
+    filter: brightness(1.2);
+    transform: scale(1.1);
+  }
+  
+  .map-location.active {
+    filter: drop-shadow(0 0 8px hsl(var(--memorial-orange-400)));
+  }
+  
+  /* Paper texture effect for timeline cards */
+  .paper-texture {
+    background-color: white;
+    background-image: 
+      linear-gradient(rgba(255, 255, 255, 0.7) 2px, transparent 2px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.7) 2px, transparent 2px),
+      linear-gradient(rgba(242, 242, 242, 0.5) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(242, 242, 242, 0.5) 1px, transparent 1px);
+    background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+    background-position: -2px -2px, -2px -2px, -1px -1px, -1px -1px;
+  }
+  
+  /* Fixed navigation with smooth scroll */
+  .fixed-navigation {
+    @apply fixed bottom-0 left-0 right-0 z-50 py-2 px-4 bg-white/85 backdrop-blur-sm shadow-lg transition-all duration-300 transform;
+    animation: slideUp 0.3s ease-out;
+  }
+  
+  @keyframes slideUp {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+}
