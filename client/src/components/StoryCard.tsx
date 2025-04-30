@@ -79,7 +79,13 @@ export default function StoryCard({ story }: StoryCardProps) {
           variants={imageVariants}
         >
           <img 
-            src={story.id === 1 ? samuelFoto : story.imageUrl} 
+            src={
+              story.id === 1 ? samuelFoto : 
+              story.id === 2 ? helenaFoto :
+              story.id === 3 ? reinderFoto :
+              story.id === 4 ? fransFoto :
+              story.imageUrl
+            } 
             alt={story.title} 
             className="w-full h-full object-cover object-top"
           />
