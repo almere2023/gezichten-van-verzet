@@ -81,7 +81,7 @@ export default function QandA() {
               </div>
 
               <p className="leading-relaxed">
-                De scripts zijn volledig gebaseerd op het boek Gezichten van Verzetswijk Almere. Maar dat zorgde ook voor een dilemma. In ChatGPT maakten we een prompt die een eerste versie van het script uitschreef, maar dit ging niet zonder slag of stoot. Soms waren feiten net niet juist, of werd een detail uit het boek verkeerd geïnterpreteerd.
+                De scripts zijn volledig gebaseerd op het boek Gezichten van Verzetswijk Almere. In ChatGPT maakten we een prompt die een eerste versie van het script uitschreef, maar dit ging niet zonder slag of stoot. Soms waren feiten net niet juist, of werd een detail uit het boek verkeerd geïnterpreteerd.
               </p>
 
               <p className="leading-relaxed">
