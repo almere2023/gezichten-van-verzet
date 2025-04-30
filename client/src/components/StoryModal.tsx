@@ -4,6 +4,7 @@ import { X, Clock, MapPin, Calendar } from 'lucide-react';
 import { Story } from '@shared/schema';
 import { samuelEsmeijerBio } from '../data/samuel-esmeijer-bio';
 import samuelFoto from '../assets/Samuel_Esmeijer(c)OGS.jpg';
+import verzetshelderBanner from '@assets/Untitled design (2).png';
 
 interface StoryModalProps {
   story: Story | null;
@@ -44,7 +45,7 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
         
         <div className="relative w-full h-auto overflow-hidden">
           <img 
-            src="/verzetshelder-banner.png"
+            src={verzetshelderBanner}
             alt={story.title}
             className="w-full h-auto object-cover"
             style={{aspectRatio: "16/9"}}
