@@ -94,6 +94,7 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
                 frameBorder="0" 
                 allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
                 loading="lazy"
+                title="Gezichten van Verzet Podcast"
                 className="rounded-md w-full"
               ></iframe>
             </div>

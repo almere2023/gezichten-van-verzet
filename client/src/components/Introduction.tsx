@@ -1,9 +1,7 @@
-import { useState } from 'react';
-import { Music, Headphones } from 'lucide-react';
+import { Headphones } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export default function Introduction() {
-  const [isLoading, setIsLoading] = useState(true);
 
   return (
     <section className="py-16 md:py-24 px-4 bg-[#f8f8f8]">
@@ -50,14 +48,6 @@ export default function Introduction() {
               </h3>
               
               <div className="mb-6 rounded-lg overflow-hidden shadow-md">
-                {isLoading && (
-                  <div className="w-full h-[180px] bg-gray-100 rounded flex items-center justify-center">
-                    <div className="text-center p-4">
-                      <Music className="w-8 h-8 mx-auto mb-2 text-gray-400 animate-pulse" />
-                      <p className="text-gray-500">Spotify Podcast laden...</p>
-                    </div>
-                  </div>
-                )}
                 <iframe 
                   src="https://open.spotify.com/embed/show/0RGLvtxwswF1CVQB4INtS3?utm_source=generator" 
                   width="100%" 
@@ -66,8 +56,6 @@ export default function Introduction() {
                   allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
                   loading="lazy"
                   title="Gezichten van Verzet"
-                  className={isLoading ? "hidden" : ""}
-                  onLoad={() => setIsLoading(false)}
                 ></iframe>
               </div>
               
