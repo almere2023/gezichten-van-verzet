@@ -51,7 +51,7 @@ export default function QandA() {
               </div>
             </div>
             
-            <Accordion type="single" collapsible className="w-full bg-transparent text-[#e0d9c5]">
+            <Accordion type="single" collapsible className="w-full bg-transparent text-[#e0d9c5]" defaultValue="wat-is">
               <AccordionItem value="wat-is" className="border-b border-[#3d3d3d] data-[state=open]:pb-4">
                 <AccordionTrigger className="text-xl font-['Bebas_Neue'] text-[#e0d9c5] tracking-wide px-6 py-4 hover:text-[#FF6B00] flex flex-1 items-center justify-between">
                   Wat is Gezichten van Verzet?
