@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion, Variants } from 'framer-motion';
 import { useState } from 'react';
 
 interface CandleProps {
@@ -8,8 +8,8 @@ interface CandleProps {
 export default function Candle({ name }: CandleProps) {
   const [isLit, setIsLit] = useState(true);
   
-  // Create flame animation variants
-  const flameVariants = {
+  // Create flame animation variants with proper TypeScript types
+  const flameVariants: Variants = {
     lit: {
       scale: [1, 1.1, 0.9, 1.15, 0.95, 1],
       opacity: [0.7, 0.9, 0.8, 1, 0.9, 0.8],
@@ -31,7 +31,7 @@ export default function Candle({ name }: CandleProps) {
   };
 
   // Create glow variants
-  const glowVariants = {
+  const glowVariants: Variants = {
     lit: {
       opacity: [0.4, 0.6, 0.5, 0.7, 0.5],
       scale: [1.8, 2.1, 1.9, 2.2, 1.8],
@@ -49,8 +49,11 @@ export default function Candle({ name }: CandleProps) {
   };
 
   // Smoke animation when candle is blown out
-  const smokeVariants = {
-    hidden: { opacity: 0, y: 0 },
+  const smokeVariants: Variants = {
+    hidden: { 
+      opacity: 0, 
+      y: 0 
+    },
     visible: { 
       opacity: [0, 0.3, 0.5, 0.2, 0],
       y: [-5, -20],
@@ -80,7 +83,7 @@ export default function Candle({ name }: CandleProps) {
       {/* Candle Light Reflection Effect */}
       {isLit && (
         <motion.div 
-          className="absolute w-36 h-36 rounded-full bg-gradient-radial from-[hsl(var(--memorial-orange-400))] to-transparent opacity-10 z-0"
+          className="absolute w-36 h-36 rounded-full bg-gradient-to-r from-[hsl(var(--memorial-orange-400))] to-transparent opacity-10 z-0"
           style={{ top: '-10px', filter: 'blur(8px)' }}
           animate={{ opacity: [0.1, 0.15, 0.1] }}
           transition={{ 
