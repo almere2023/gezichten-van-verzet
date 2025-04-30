@@ -142,7 +142,7 @@ export class MemStorage implements IStorage {
       audioFile: "",
       duration: "9:37 minuten",
       location: "Nederlands-Indië",
-      timeframe: "1942-1943",
+      timeframe: "1896-1943",
       imageUrl: "/Reinder de Lange(c)OGS.jpg"
     });
     
@@ -155,7 +155,7 @@ export class MemStorage implements IStorage {
       audioFile: "",
       duration: "35 minuten",
       location: "Winterswijk",
-      timeframe: "1941-1944",
+      timeframe: "1893-1944",
       imageUrl: "/Helena_Kuipers-Rietberg(c)OGS.jpg"
     });
     
@@ -168,7 +168,7 @@ export class MemStorage implements IStorage {
       audioFile: "",
       duration: "32 minuten",
       location: "Amsterdam",
-      timeframe: "1940-1944",
+      timeframe: "1911-1944",
       imageUrl: "/Frans_Duwaer(c)OGS.png"
     });
     

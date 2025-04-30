@@ -139,7 +139,7 @@ export default function WhatWouldYouDo({ heroId = 1 }: WhatWouldYouDoProps) {
   const activeSituations = heroId === 2 ? biesSituations : samuelSituations;
   
   const heroName = heroId === 2 ? "Bies de Lange" : "Samuel Esmeijer";
-  const heroYears = heroId === 2 ? "1896-1943" : "1919-1945";
+  const heroYears = heroId === 2 ? "1896-1943" : "1919-1944";
 
   const handleChoiceSelect = (choiceId: string) => {
     setSelectedChoice(choiceId);
