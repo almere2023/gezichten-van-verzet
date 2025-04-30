@@ -50,8 +50,8 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
           <img 
             src={
               story.id === 1 ? samuelFoto : 
-              story.id === 2 ? helenaFoto :
-              story.id === 3 ? reinderFoto :
+              story.id === 2 ? reinderFoto :
+              story.id === 3 ? helenaFoto :
               story.id === 4 ? fransFoto :
               verzetshelderBanner
             }
