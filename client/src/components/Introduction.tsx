@@ -38,12 +38,16 @@ export default function Introduction() {
               <div className="absolute inset-0 opacity-5 mix-blend-overlay bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIj48ZmlsdGVyIGlkPSJhIj48ZmVUdXJidWxlbmNlIGJhc2VGcmVxdWVuY3k9Ii4yIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIiB0eXBlPSJmcmFjdGFsTm9pc2UiLz48ZmVEaWZmdXNlTGlnaHRpbmcgbGlnaHRpbmctY29sb3I9IiNmZmYiIHJlc3VsdD0iZGlmZnVzZSIgc3VyZmFjZVNjYWxlPSIxIj48ZmVEaXN0YW50TGlnaHQgYXppbXV0aD0iNDUiIGVsZXZhdGlvbj0iMzUiLz48L2ZlRGlmZnVzZUxpZ2h0aW5nPjxmZUNvbXBvc2l0ZSBpbj0iZGlmZnVzZSIgaW4yPSJTb3VyY2VHcmFwaGljIiBrMT0iMSIgazI9IjAiIGszPSIwIiBrND0iMCIgb3BlcmF0b3I9ImFyaXRobWV0aWMiIHJlc3VsdD0iY29tcG9zaXRlIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsdGVyPSJ1cmwoI2EpIiBvcGFjaXR5PSIuMSIvPjwvc3ZnPg==')]"></div>
               
               <p className="font-['Courier_New'] mb-5 text-lg leading-relaxed text-[#e0d9c5]/90 first-letter:text-2xl first-letter:font-bold first-letter:text-[#FF6B00] first-letter:mr-1 first-letter:float-left">
-                De podcast 'Gezichten van Verzet' brengt de persoonlijke verhalen van verzetsstrijders tijdens de Tweede Wereldoorlog tot leven. 
-                Deze interactieve ervaring geeft je de mogelijkheid om deze verhalen op jouw eigen tempo te ontdekken.
+                Welkom bij Gezichten van de Verzetswijk, een podcast van 1Almere.
+              </p>
+              <p className="font-['Courier_New'] mb-5 text-lg leading-relaxed text-[#e0d9c5]/90">
+                Gezichten van Verzet is een verhalende podcastserie van 1Almere over de levens van vier verzetsmensen naar wie straten zijn vernoemd in de Verzetswijk van Almere. De afleveringen zijn gebaseerd op het boek Gezichten van Verzetswijk Almere en vertellen hun verhalen in de ik-vorm, met gebruik van AI-stemmen.
+              </p>
+              <p className="font-['Courier_New'] mb-5 text-lg leading-relaxed text-[#e0d9c5]/90">
+                We wilden de verhalen van toen vertellen met de middelen van nu. We wilden laten zien wat er vandaag de dag technisch mogelijk is. Bij 1Almere zien we AI niet als vervanging van journalistiek, maar als een gereedschap om journalistieke producties te verrijken, te versnellen of om nieuwe vertelvormen te verkennen. Met deze serie onderzochten we hoe je AI op een transparante, zorgvuldige manier kunt inzetten bij het reconstrueren van historische verhalen.
               </p>
               <p className="font-['Courier_New'] text-lg leading-relaxed text-[#e0d9c5]/90">
-                Gebruik de interactieve kaart of verhalentijdlijn om de geschiedenis te verkennen. 
-                Bij elk verhaal kun je direct luisteren naar de bijbehorende podcastaflevering.
+                Met deze special kun je ook zelf kiezen wat jij gedaan zou hebben, stel jij had in de schoenen van Samuel, Reinder, Helena of Frans gestaan.
               </p>
               
               {/* Torn paper effect on top */}
