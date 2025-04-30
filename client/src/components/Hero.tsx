@@ -127,52 +127,7 @@ export default function Hero() {
                   <span className="block mt-1">die hun leven riskeerden voor vrijheid en rechtvaardigheid.</span>
                 </motion.p>
                 
-                {/* Call to action button with enhanced animation */}
-                <motion.div 
-                  className="flex flex-col sm:flex-row justify-center gap-5 mt-10"
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 1, duration: 0.8 }}
-                >
-                  <a href="#resistance-stories">
-                    <motion.div 
-                      className="group relative overflow-hidden bg-gradient-to-r from-[#FF6B00] to-[#FF8A3D] text-white font-medium py-5 px-12 rounded-lg text-center block cursor-pointer shadow-xl hover:shadow-2xl transition-all duration-300 border border-orange-400/30"
-                      whileHover={{ scale: 1.05, y: -5 }}
-                      whileTap={{ scale: 0.98 }}
-                    >
-                      {/* Button hover effect - light sweep */}
-                      <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-all duration-700 ease-in-out"></span>
-                      
-                      <span className="relative text-xl tracking-wide inline-flex items-center">
-                        Bekijk verhalen
-                        <span className="ml-2 transform group-hover:translate-x-1 transition-transform duration-300">→</span>
-                      </span>
-                    </motion.div>
-                  </a>
-                  
-                  <a 
-                    href="https://open.spotify.com/show/0RGLvtxwswF1CVQB4INtS3" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                  >
-                    <motion.div 
-                      className="group relative overflow-hidden bg-[#121212] text-white font-medium py-5 px-12 rounded-lg text-center block cursor-pointer shadow-xl hover:shadow-2xl transition-all duration-300 border border-[#FF6B00]/30"
-                      whileHover={{ scale: 1.05, y: -5 }}
-                      whileTap={{ scale: 0.98 }}
-                    >
-                      {/* Button hover effect - light sweep */}
-                      <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-all duration-700 ease-in-out"></span>
-                      
-                      <span className="relative text-xl tracking-wide inline-flex items-center">
-                        <svg className="w-5 h-5 mr-2" viewBox="0 0 24 24" fill="currentColor">
-                          <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"></path>
-                        </svg>
-                        Luister op Spotify
-                        <span className="ml-2 transform group-hover:translate-x-1 transition-transform duration-300">→</span>
-                      </span>
-                    </motion.div>
-                  </a>
-                </motion.div>
+                {/* Geen CTA knoppen meer zoals gevraagd */}
               </motion.div>
             )}
           </AnimatePresence>
