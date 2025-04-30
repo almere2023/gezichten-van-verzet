@@ -123,13 +123,13 @@ export class MemStorage implements IStorage {
     this.addStory({
       title: "Samuel Esmeijer – Politieagent die zich keerde tegen het systeem",
       subtitle: "",
-      description: "Samuel Esmeijer (1920-1944) was een Nederlandse student en verzetsstrijder tijdens de Tweede Wereldoorlog. Als lid van de Raad van Verzet raakte hij betrokken bij sabotageacties, het verspreiden van illegale kranten en het helpen van onderduikers. Esmeijer werd in 1944 gearresteerd tijdens een wapendropping en later dat jaar gefusilleerd. Zijn jonge leeftijd en vastberadenheid maken hem tot een symbool van de moed van studenten die zich verzetten tegen de Duitse bezetting.",
+      description: "Samuel Esmeijer (1919-1944) was een Nederlandse politieagent die zich bij het verzet aansloot. Hij weigerde zich bij de SS te voegen en kreeg oneervol ontslag. Als verzetsstrijder gebruikte hij de schuilnaam 'Paul' en werd leider van meerdere knokploegen in Rotterdam en Zuid-Holland. Hij coördineerde overvallen op distributiekantoren, gevangenissen en leidde de bevrijding van Joodse onderduikers. In november 1944 werd hij tijdens een verkenning bij de Willem III-kazerne in Apeldoorn neergeschoten door een Duitse officier.",
       spotifyUrl: "https://open.spotify.com/episode/5er0vfLKgvF5R1gNHgN3gL",
       spotifyEmbedId: "5er0vfLKgvF5R1gNHgN3gL",
       audioFile: "/attached_assets/Gezichten van Verzet Samuel Esmeijer .MP3",
       duration: "09:40 minuten",
       location: "Rotterdam",
-      timeframe: "1920-1944",
+      timeframe: "1919-1944",
       imageUrl: "/Samuel_Esmeijer(c)OGS.jpg"
     });
     
@@ -227,10 +227,10 @@ export class MemStorage implements IStorage {
       position: "left"
     });
     this.addTimelineEvent({
-      year: "1920",
-      date: "1920",
+      year: "1919",
+      date: "1919",
       title: "Geboorte van Samuel Esmeijer",
-      description: "Samuel Esmeijer wordt geboren in Rotterdam. Hij zou later als student actief worden in het verzet.",
+      description: "Samuel Esmeijer wordt geboren in Driebergen. Hij zou later als politieagent bij het verzet gaan en knokploegen leiden.",
       position: "right"
     });
     
