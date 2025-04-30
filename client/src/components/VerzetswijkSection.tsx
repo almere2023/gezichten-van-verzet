@@ -1,11 +1,18 @@
 import { motion } from 'framer-motion';
-import verzetswijk from '@assets/Verzetswijk_achterzijde.png';
+import verzetswijk from '../assets/Verzetswijk_achterzijde.png';
+import verzetshelden from '../assets/verzetswijk-luchtfoto-nieuw.jpg';
 
 export default function VerzetswijkSection() {
   return (
     <section className="py-20 relative bg-white text-[#333] overflow-hidden">
-      {/* Modern gradient background - lichter en subtieler */}
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-50 via-white to-orange-50"></div>
+      {/* Luchtfoto als achtergrond voor het hele blok */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center opacity-10"
+        style={{ backgroundImage: `url(${verzetshelden})` }}
+      ></div>
+      
+      {/* Overlay effect over de foto */}
+      <div className="absolute inset-0 bg-gradient-to-br from-blue-50/90 via-white/90 to-orange-50/90"></div>
       
       {/* Modern, subtiel geometrisch patroon */}
       <div className="absolute inset-0 opacity-3 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCI+PHBhdGggZD0iTTAgMGg2MHY2MEgweiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9Ii4xNSIvPjwvc3ZnPg==')]"></div>
@@ -100,7 +107,7 @@ export default function VerzetswijkSection() {
               {/* Moderne onderschrift met verbeterde typografie */}
               <div className="py-4 px-2 text-center">
                 <p className="text-gray-600 text-sm font-sans tracking-wide">
-                  <span className="font-medium">Luchtfoto van de Verzetswijk</span> in Almere, ca. 1995
+                  <span className="font-medium">Een deel van de verzetshelden</span> van de Verzetswijk in Almere
                 </p>
               </div>
             </div>
