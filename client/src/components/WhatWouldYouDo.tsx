@@ -173,7 +173,7 @@ export default function WhatWouldYouDo() {
               
               <div className="relative">
                 <div className="absolute top-0 left-0 w-1 h-full bg-[#3d3d3d]"></div>
-                <p className="text-[#e0d9c5]/90 font-['Courier_New'] text-sm sm:text-base leading-relaxed pl-4 sm:pl-6">
+                <p className="text-white font-['Courier_New'] text-sm sm:text-base leading-relaxed pl-4 sm:pl-6">
                   {situation.description}
                 </p>
               </div>
@@ -183,7 +183,7 @@ export default function WhatWouldYouDo() {
             <div className="my-8">
               <div className="flex items-center mb-4">
                 <HelpCircle className="h-4 w-4 text-[#FF6B00] mr-2" />
-                <h4 className="text-[#e0d9c5] font-['Bebas_Neue'] tracking-wide text-lg">
+                <h4 className="text-white font-['Bebas_Neue'] tracking-wide text-lg">
                   Wat zou jij doen?
                 </h4>
               </div>
@@ -197,8 +197,8 @@ export default function WhatWouldYouDo() {
                       whileHover={{ scale: 1.005, transition: { duration: 0.2 } }}
                       className={`w-full text-left p-5 border transition-all duration-300 font-['Courier_New'] flex items-center group rounded-sm relative overflow-hidden
                         ${selectedChoice === choice.id 
-                          ? 'bg-[#1a1a1a] border-[#FF6B00] text-[#e0d9c5]' 
-                          : 'border-[#3d3d3d] text-[#e0d9c5]/80 hover:bg-[#1a1a1a] hover:border-[#FF6B00]/50'}
+                          ? 'bg-[#1a1a1a] border-[#FF6B00] text-white' 
+                          : 'border-[#3d3d3d] text-white hover:bg-[#1a1a1a] hover:border-[#FF6B00]/50'}
                         ${showResponse && selectedChoice !== choice.id ? 'opacity-40' : ''}
                       `}
                     >
@@ -228,11 +228,11 @@ export default function WhatWouldYouDo() {
                       >
                         <div className="flex items-center mb-2">
                           <Award className="text-[#FF6B00] mr-2" size={16} />
-                          <h5 className="text-[#e0d9c5] font-['Bebas_Neue'] tracking-wide text-base">
+                          <h5 className="text-white font-['Bebas_Neue'] tracking-wide text-base">
                             Wat Samuel deed:
                           </h5>
                         </div>
-                        <p className="text-[#e0d9c5] font-['Courier_New'] text-base leading-relaxed">
+                        <p className="text-white font-['Courier_New'] text-base leading-relaxed">
                           {situation.samResponse}
                         </p>
                         
@@ -240,7 +240,7 @@ export default function WhatWouldYouDo() {
                           <motion.button 
                             onClick={handleNext}
                             whileHover={{ scale: 1.05 }}
-                            className="flex items-center text-[#e0d9c5] bg-[#9b3a00]/20 border border-[#FF6B00]/50 py-1 px-3 rounded-sm group transition-colors duration-300 hover:bg-[#9b3a00]/40"
+                            className="flex items-center text-white bg-[#9b3a00]/20 border border-[#FF6B00]/50 py-1 px-3 rounded-sm group transition-colors duration-300 hover:bg-[#9b3a00]/40"
                           >
                             <span className="text-xs font-['Courier_New']">
                               {currentSituation === situations.length - 1 ? 'Afronden' : 'Volgende situatie'}
@@ -267,10 +267,10 @@ export default function WhatWouldYouDo() {
             
             <div className="relative pl-6 mb-6">
               <div className="absolute top-0 left-0 w-1 h-full bg-[#3d3d3d]"></div>
-              <p className="text-[#e0d9c5] font-['Courier_New'] text-base leading-relaxed mb-4">
+              <p className="text-white font-['Courier_New'] text-base leading-relaxed mb-4">
                 De keuzes die Sam Esmeijer maakte waren uitzonderlijk — en gevaarlijk. Niet iedereen kon of durfde zulke stappen te zetten. Vaak speelden ook angst, gezin, geloof en persoonlijke omstandigheden mee.
               </p>
-              <p className="text-[#e0d9c5] font-['Courier_New'] text-base leading-relaxed mb-4">
+              <p className="text-white font-['Courier_New'] text-base leading-relaxed mb-4">
                 Wat roepen deze situaties bij jou op? Wat zou jij doen in tijden van onderdrukking?
                 Deze oefening is bedoeld om stil te staan bij moed, twijfel en verantwoordelijkheid — toen én nu.
               </p>
@@ -280,7 +280,7 @@ export default function WhatWouldYouDo() {
               <motion.button 
                 onClick={handleReset}
                 whileHover={{ scale: 1.05 }}
-                className="flex items-center text-[#e0d9c5] bg-[#9b3a00]/20 border border-[#FF6B00]/50 py-2 px-4 rounded-sm group transition-colors duration-300 hover:bg-[#9b3a00]/40"
+                className="flex items-center text-white bg-[#9b3a00]/20 border border-[#FF6B00]/50 py-2 px-4 rounded-sm group transition-colors duration-300 hover:bg-[#9b3a00]/40"
               >
                 <span className="text-sm font-['Courier_New']">Opnieuw beginnen</span>
                 <ArrowRightCircle className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
