@@ -29,9 +29,10 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
   
   if (!story) return null;
   
-  // URL voor de Spotify embed (algemene serie als er geen specifieke episode is)
-  const spotifyShowUrl = "https://open.spotify.com/embed/show/0RGLvtxwswF1CVQB4INtS3";
-  const spotifyEpisodeUrl = `https://open.spotify.com/embed/episode/${story.spotifyEmbedId}`;
+  // URL voor de Spotify embed (algemene serie show)
+  const spotifyShowUrl = "https://open.spotify.com/embed/show/0RGLvtxwswF1CVQB4INtS3?utm_source=generator";
+  // We gebruiken nu alleen de show URL ipv episodes
+  const spotifyEpisodeUrl = spotifyShowUrl;
   
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>

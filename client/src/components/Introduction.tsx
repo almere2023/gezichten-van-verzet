@@ -16,9 +16,7 @@ export default function Introduction() {
               viewport={{ once: true }}
               transition={{ duration: 0.7 }}
             >
-              <div className="mb-8">
-                <img src="/verzetshelder-banner.png" alt="Gezichten van Verzet" className="w-full rounded-xl shadow-lg" style={{aspectRatio: "16/9"}} />
-              </div>
+              {/* Afbeelding verwijderd zoals gevraagd */}
             
               <h2 className="font-['Bebas_Neue'] text-3xl md:text-4xl tracking-wide mb-5 text-[#333]">
                 De stemmen van verzet en vrijheid
