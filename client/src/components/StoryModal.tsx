@@ -182,7 +182,7 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
           {story.id === 1 && <WhatWouldYouDo />}
           
           {/* Story Content with Vintage Styling */}
-          <div className="prose lg:prose-lg max-w-none prose-headings:font-['Bebas_Neue'] prose-headings:tracking-wide prose-headings:text-[#e0d9c5] prose-p:text-[#e0d9c5]/90 prose-p:font-light">
+          <div className="prose lg:prose-lg max-w-none prose-headings:font-['Bebas_Neue'] prose-headings:tracking-wide prose-headings:text-[#e0d9c5] prose-p:text-[#e0d9c5] prose-p:font-normal">
             {bio ? (
               <>
                 <h2 className="relative text-2xl mb-6 inline-block">
@@ -227,7 +227,7 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
                         
                         // For normal paragraphs, create a typewriter-like appearance
                         return (
-                          <p key={index} className="leading-relaxed mb-4 font-['Courier_New'] text-[#e0d9c5]/80">
+                          <p key={index} className="leading-relaxed mb-4 font-['Courier_New'] text-[#e0d9c5] text-base">
                             {paragraph}
                           </p>
                         );
@@ -249,7 +249,7 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
               <div>
                 <h2 className="text-2xl mb-4">Over {story.title.split(':')[0]}</h2>
                 <div className="bg-[#242424] border border-[#3d3d3d] p-6 rounded-sm">
-                  <p className="leading-relaxed font-['Courier_New'] text-[#e0d9c5]/80">{story.description}</p>
+                  <p className="leading-relaxed font-['Courier_New'] text-[#e0d9c5] text-base">{story.description}</p>
                 </div>
               </div>
             )}

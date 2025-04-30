@@ -214,7 +214,7 @@ export default function WhatWouldYouDo() {
                       `}>
                         {choice.id.slice(-1)}
                       </div>
-                      <span className="flex-1">{choice.text}</span>
+                      <span className="flex-1 text-base">{choice.text}</span>
                     </motion.button>
                     
                     {/* Sam's reactie direct onder de geselecteerde keuze */}
@@ -232,7 +232,7 @@ export default function WhatWouldYouDo() {
                             Wat Samuel deed:
                           </h5>
                         </div>
-                        <p className="text-[#e0d9c5]/90 font-['Courier_New'] text-sm leading-relaxed">
+                        <p className="text-[#e0d9c5] font-['Courier_New'] text-base leading-relaxed">
                           {situation.samResponse}
                         </p>
                         
@@ -267,10 +267,10 @@ export default function WhatWouldYouDo() {
             
             <div className="relative pl-6 mb-6">
               <div className="absolute top-0 left-0 w-1 h-full bg-[#3d3d3d]"></div>
-              <p className="text-[#e0d9c5]/90 font-['Courier_New'] leading-relaxed mb-4">
+              <p className="text-[#e0d9c5] font-['Courier_New'] text-base leading-relaxed mb-4">
                 De keuzes die Sam Esmeijer maakte waren uitzonderlijk — en gevaarlijk. Niet iedereen kon of durfde zulke stappen te zetten. Vaak speelden ook angst, gezin, geloof en persoonlijke omstandigheden mee.
               </p>
-              <p className="text-[#e0d9c5]/90 font-['Courier_New'] leading-relaxed mb-4">
+              <p className="text-[#e0d9c5] font-['Courier_New'] text-base leading-relaxed mb-4">
                 Wat roepen deze situaties bij jou op? Wat zou jij doen in tijden van onderdrukking?
                 Deze oefening is bedoeld om stil te staan bij moed, twijfel en verantwoordelijkheid — toen én nu.
               </p>
