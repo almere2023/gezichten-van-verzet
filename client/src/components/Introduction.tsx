@@ -25,12 +25,18 @@ export default function Introduction() {
               viewport={{ once: true }}
               transition={{ duration: 0.7 }}
             >
-              {/* Typographic header with war-time feel */}
-              <div className="border-l-4 border-[#9b3a00] pl-4 mb-6">
-                <h2 className="font-['Bebas_Neue'] text-3xl md:text-4xl tracking-wide mb-2 text-[#e0d9c5] drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
-                  De stemmen van verzet en vrijheid
+              {/* Propaganda/Poster-style header */}
+              <div className="mb-8 relative">
+                <h2 className="propaganda-headline propaganda-headline--black mb-3">
+                  LUISTER NAAR
                 </h2>
-                <div className="text-sm font-['Courier_New'] text-[#e0d9c5]/70 uppercase tracking-wider">1940-1945 • Bezettingstijd</div>
+                <h2 className="propaganda-headline propaganda-headline--large propaganda-headline--orange ml-8">
+                  DE STEMMEN
+                </h2>
+                <h2 className="propaganda-headline propaganda-headline--medium propaganda-headline--white mt-1 ml-16">
+                  VAN VERZET EN VRIJHEID
+                </h2>
+                <div className="mt-6 ml-4 text-sm font-['Courier_New'] text-[#e0d9c5]/70 uppercase tracking-wider">1940-1945 • Bezettingstijd</div>
               </div>
               
               {/* Typewriter text style */}

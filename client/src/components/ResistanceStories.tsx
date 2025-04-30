@@ -38,23 +38,31 @@ export default function ResistanceStories({ stories }: ResistanceStoriesProps) {
       <div className="absolute -top-6 left-1/2 transform -translate-x-1/2 bg-white w-12 h-12 rounded-full border-4 border-[#FF6B00]/30 z-10"></div>
       
       <div className="container mx-auto max-w-7xl">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <motion.h2 
-            className="font-['Bebas_Neue'] text-4xl md:text-5xl lg:text-6xl mb-5 tracking-wide text-[#333] relative inline-block"
+        <div className="text-center max-w-4xl mx-auto mb-16 relative">
+          {/* Propaganda style diagonal banner */}
+          <div className="absolute top-0 right-0 transform rotate-45 translate-x-4 -translate-y-4 hidden md:block">
+            <span className="propaganda-diagonal-banner">1940-1945</span>
+          </div>
+          
+          {/* Propaganda-style headlines */}
+          <motion.div
+            className="mb-14 relative"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
           >
-            <span className="inline-block">Verzetshelden</span>
-            <motion.div 
-              className="absolute -bottom-2 left-0 h-1 bg-[#FF6B00]" 
-              initial={{ width: 0 }}
-              whileInView={{ width: "100%" }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.5 }}
-            />
-          </motion.h2>
+            <h2 className="propaganda-headline propaganda-headline--black mb-3 inline-block mr-3">
+              KEN DE
+            </h2>
+            <h2 className="propaganda-headline propaganda-headline--large propaganda-headline--orange inline-block relative z-10">
+              VERZETS
+            </h2>
+            <h2 className="propaganda-headline propaganda-headline--medium propaganda-headline--white mt-2 ml-16 inline-block">
+              HELDEN
+            </h2>
+          </motion.div>
+          
           <motion.p 
             className="text-[#555] text-lg md:text-xl max-w-3xl mx-auto font-light leading-relaxed"
             initial={{ opacity: 0, y: 20 }}
