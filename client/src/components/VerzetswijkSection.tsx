@@ -1,21 +1,22 @@
 import { motion } from 'framer-motion';
-import verzetswijk from '../assets/verzetswijk-luchtfoto.jpg';
+import verzetswijk from '@assets/Verzetswijk_achterzijde.png';
 
 export default function VerzetswijkSection() {
   return (
-    <section className="py-16 relative bg-white text-[#333] overflow-hidden">
-      {/* Modern gradient background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-white"></div>
+    <section className="py-20 relative bg-white text-[#333] overflow-hidden">
+      {/* Modern gradient background - lichter en subtieler */}
+      <div className="absolute inset-0 bg-gradient-to-br from-blue-50 via-white to-orange-50"></div>
       
-      {/* Light geometric pattern */}
-      <div className="absolute inset-0 opacity-5 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MCIgaGVpZ2h0PSI1MCI+PHBhdGggZD0iTTAgMGg1MHY1MEgweiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9Ii4yNSIvPjwvc3ZnPg==')]"></div>
+      {/* Modern, subtiel geometrisch patroon */}
+      <div className="absolute inset-0 opacity-3 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCI+PHBhdGggZD0iTTAgMGg2MHY2MEgweiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9Ii4xNSIvPjwvc3ZnPg==')]"></div>
       
-      {/* Subtle accent colors */}
-      <div className="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-blue-100 opacity-30 blur-3xl"></div>
-      <div className="absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-orange-100 opacity-30 blur-3xl"></div>
+      {/* Moderne kleuraccenten - groter en subtielere blur voor meer diepte */}
+      <div className="absolute -top-48 -right-48 w-96 h-96 rounded-full bg-blue-100 opacity-20 blur-3xl"></div>
+      <div className="absolute -bottom-48 -left-48 w-96 h-96 rounded-full bg-orange-100 opacity-20 blur-3xl"></div>
+      <div className="absolute top-1/3 left-1/4 w-48 h-48 rounded-full bg-blue-50 opacity-15 blur-3xl"></div>
       
-      <div className="container mx-auto px-4 lg:px-8 max-w-7xl relative z-10">
-        <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-16">
+      <div className="container mx-auto px-4 lg:px-8 max-w-6xl relative z-10">
+        <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
           <motion.div 
             className="w-full lg:w-1/2 mb-8 lg:mb-0"
             initial={{ opacity: 0, x: -50 }}
@@ -23,34 +24,37 @@ export default function VerzetswijkSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
-            <div className="text-center lg:text-left mb-8">
-              <h2 className="font-['Bebas_Neue'] text-3xl md:text-4xl lg:text-5xl tracking-wide mb-4 text-[#333]">
+            {/* Moderne titel met verbeterde styling */}
+            <div className="text-center lg:text-left mb-10">
+              <h2 className="font-['Bebas_Neue'] text-4xl md:text-5xl lg:text-6xl tracking-wide mb-4 text-[#333] relative inline-block">
                 De Verzetswijk
+                <div className="absolute -bottom-2 left-0 w-full h-1 bg-[#ff6b00] transform -skew-x-12"></div>
               </h2>
-              <div className="w-24 h-1 bg-[#ff6b00] mb-6 lg:mx-0 mx-auto"></div>
+              <p className="text-gray-500 text-lg max-w-xl mt-4">
+                Een moderne wijk in Almere met een bijzondere historische verbinding
+              </p>
             </div>
             
-            {/* Content box with modern styling */}
-            <div className="relative bg-white mb-6 p-6 rounded-lg shadow-lg border border-gray-200">
-              <div className="font-sans leading-relaxed text-gray-700 space-y-4 relative z-10">
-                <p className="mb-4">
+            {/* Moderne contentvak met schaduweffecten en interactieve hover */}
+            <div className="relative bg-white mb-8 p-8 rounded-xl shadow-xl border border-gray-100 transform transition-all duration-500 hover:shadow-2xl">
+              {/* Subtiel patroon voor moderne uitstraling */}
+              <div className="absolute inset-0 opacity-5 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMTAiIGN5PSIxMCIgcj0iMSIgZmlsbD0iIzAwMCIvPjwvc3ZnPg==')] rounded-xl pointer-events-none"></div>
+              
+              <div className="font-sans leading-relaxed text-gray-700 space-y-6 relative z-10">
+                <p className="text-lg">
                   In januari 1992 ontvangt de gemeente Almere een brief van het Rijksinstituut voor Oorlogsdocumentatie (RIOD, het huidige NIOD).
-                  In die brief staan dertig namen van verzetsmensen naar wie een straat naar zou kunnen worden vernoemd in de nog te bouwen Verzetswijk.
+                  In die brief staan dertig namen van verzetsmensen naar wie een straat zou kunnen worden vernoemd in de nog te bouwen Verzetswijk.
                 </p>
                 
-                <div className="border-l-4 border-[#ff6b00] pl-4 italic my-6 bg-orange-50 py-3 rounded-r">
-                  <p>De Verzetswijk heeft 27 straten, vier paden, een park en het Nationaal verzetsmonument met de naam Het Bos der Onverzettelijken.</p>
+                {/* Stijlvolle quote box */}
+                <div className="border-l-4 border-[#ff6b00] pl-6 my-8 bg-gradient-to-r from-orange-50 to-transparent py-4 rounded-r transform hover:scale-[1.01] transition-transform">
+                  <p className="italic text-gray-700 font-medium">De Verzetswijk heeft 27 straten, vier paden, een park en het Nationaal verzetsmonument met de naam Het Bos der Onverzettelijken.</p>
                 </div>
                 
                 <p>
                   Een wijk met straatnamen van verzetsstrijders die nooit in Almere zijn geweest, omdat de stad simpelweg tijdens de Tweede Wereldoorlog 
                   niet bestond; het was nog water in die tijd. En toch is er een wijk, een bos en een park dat herinnert aan die periode.
                 </p>
-                
-                <div className="flex items-center justify-start gap-2 my-4">
-                  <span className="inline-block w-3 h-3 bg-[#ff6b00] rounded-full"></span>
-                  <p className="text-sm text-gray-500 font-medium">Historisch document</p>
-                </div>
                 
                 <p>
                   Uiteindelijk zijn vijftien van de voorgestelde namen gebruikt, met een focus op dragers van het Verzetskruis 1940-1945 - 
@@ -59,10 +63,13 @@ export default function VerzetswijkSection() {
               </div>
             </div>
             
-            {/* Modern factbox */}
-            <div className="bg-blue-50 p-4 rounded-lg shadow border border-blue-100">
-              <h3 className="font-['Bebas_Neue'] text-xl mb-2 text-blue-800">Wist u dat?</h3>
-              <p className="text-gray-700 font-sans text-sm leading-relaxed">
+            {/* Moderne factbox met verbeterde styling */}
+            <div className="bg-gradient-to-br from-blue-50 to-blue-100/50 p-6 rounded-xl shadow-lg border border-blue-100">
+              <h3 className="font-['Bebas_Neue'] text-2xl mb-3 text-blue-800 flex items-center">
+                <span className="relative z-10">Wist u dat?</span>
+                <div className="w-2 h-2 rounded-full bg-[#ff6b00] ml-2"></div>
+              </h3>
+              <p className="text-gray-700 font-sans leading-relaxed">
                 De langste straat in de Verzetswijk is de Kapitein de Langestraat - een frivoliteit van de leden van de Naamgevingscommissie. 
                 Ook de ligging van de Oltman Thomsenstraat is geen toeval. De straat ligt parallel aan het spoor en Oltman Thomsen zat in het spoorwegverzet.
               </p>
@@ -77,34 +84,47 @@ export default function VerzetswijkSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            {/* Modern photo frame */}
-            <div className="relative bg-white shadow-xl rounded-lg p-3 max-w-lg mx-auto overflow-hidden">
-              {/* Photo with modern styling */}
-              <div className="relative overflow-hidden rounded-md">
+            {/* Moderne foto met elegante schaduweffecten */}
+            <div className="relative bg-white shadow-2xl rounded-xl p-4 max-w-lg mx-auto overflow-hidden transform transition-all duration-500 hover:scale-[1.02] hover:shadow-[0_20px_50px_rgba(0,0,0,0.08)]">
+              {/* Stijlvolle fotocontainer met subtiele schaduw */}
+              <div className="relative overflow-hidden rounded-lg">
                 <img 
                   src={verzetswijk} 
                   alt="Luchtfoto van de Verzetswijk in Almere" 
-                  className="w-full h-auto"
+                  className="w-full h-auto hover:brightness-105 transition-all duration-500"
                 />
+                {/* Stijlvolle overlay met gradual fade */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/15 to-transparent opacity-50"></div>
               </div>
               
-              {/* Modern caption */}
-              <div className="py-3 px-2 text-center">
-                <p className="text-gray-500 text-sm font-sans">Luchtfoto van de Verzetswijk in Almere, ca. 1995</p>
+              {/* Moderne onderschrift met verbeterde typografie */}
+              <div className="py-4 px-2 text-center">
+                <p className="text-gray-600 text-sm font-sans tracking-wide">
+                  <span className="font-medium">Luchtfoto van de Verzetswijk</span> in Almere, ca. 1995
+                </p>
               </div>
             </div>
             
-            {/* Modern information box */}
-            <div className="mt-6 bg-white p-4 border border-gray-200 rounded-lg shadow-md max-w-md mx-auto">
-              <div className="absolute -top-3 left-4 px-2 bg-white text-[#ff6b00] text-xs uppercase tracking-wider shadow-sm border border-orange-200 rounded-full">
-                <span className="font-medium">Bijzonder</span>
+            {/* Modern informatievak met verbeterde stijling */}
+            <div className="mt-8 bg-white p-6 border border-gray-100 rounded-xl shadow-lg max-w-md mx-auto relative transform transition-all duration-500 hover:shadow-xl">
+              {/* Stijlvoller label */}
+              <div className="absolute -top-3 left-6 px-3 py-1 bg-white text-[#ff6b00] text-xs uppercase tracking-wider shadow-md border border-orange-200 rounded-full">
+                <span className="font-semibold">Bijzonder</span>
               </div>
-              <p className="text-gray-700 text-sm font-sans leading-relaxed pt-3">
-                "Als enige wijk in Almere krijgt de Verzetswijk bijschriften bij de namen, zodat men weet wat de persoon voor het verzet heeft betekend 
-                of waar de andere namen voor staan. Dit op nadrukkelijk verzoek van de Almeerse politiek en de Naamgevingscommissie."
-              </p>
-              <div className="flex justify-end mt-4">
-                <div className="rounded-full bg-blue-50 p-2 text-blue-500 text-xs font-medium">
+              
+              {/* Verbeterde tekstopmaak met quotes */}
+              <div className="pt-4 relative">
+                <span className="absolute -left-1 -top-1 text-5xl text-[#ff6b00]/20 font-serif">"</span>
+                <p className="text-gray-700 text-sm font-sans leading-relaxed pl-5 relative z-10">
+                  Als enige wijk in Almere krijgt de Verzetswijk bijschriften bij de namen, zodat men weet wat de persoon voor het verzet heeft betekend 
+                  of waar de andere namen voor staan. Dit op nadrukkelijk verzoek van de Almeerse politiek en de Naamgevingscommissie.
+                </p>
+                <span className="absolute -right-1 -bottom-3 text-5xl text-[#ff6b00]/20 font-serif">"</span>
+              </div>
+              
+              {/* Stijlvolle bronvermelding */}
+              <div className="flex justify-end mt-5">
+                <div className="rounded-full bg-blue-50 px-4 py-2 text-blue-600 text-xs font-medium tracking-wider border border-blue-100 shadow-sm">
                   ALMERE ARCHIEF
                 </div>
               </div>
