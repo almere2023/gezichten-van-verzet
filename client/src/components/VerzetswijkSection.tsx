@@ -93,10 +93,15 @@ export default function VerzetswijkSection() {
             {/* Moderne foto met elegante schaduweffecten */}
             <div className="relative bg-white shadow-2xl rounded-xl p-4 max-w-lg mx-auto overflow-hidden transform transition-all duration-500 hover:scale-[1.02] hover:shadow-[0_20px_50px_rgba(0,0,0,0.08)]">
               {/* Stijlvolle fotocontainer met subtiele schaduw */}
-              <div className="relative overflow-hidden rounded-lg">
+              <div className="relative overflow-hidden rounded-lg space-y-4">
                 <img 
                   src={verzetswijk} 
                   alt="Luchtfoto van de Verzetswijk in Almere" 
+                  className="w-full h-auto hover:brightness-105 transition-all duration-500"
+                />
+                <img 
+                  src="/verzetswijk-luchtfoto-nieuw.jpg" 
+                  alt="Moderne luchtfoto van de Verzetswijk in Almere" 
                   className="w-full h-auto hover:brightness-105 transition-all duration-500"
                 />
                 {/* Stijlvolle overlay met gradual fade */}
