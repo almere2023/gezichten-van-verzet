@@ -93,24 +93,16 @@ export default function VerzetswijkSection() {
             {/* Moderne foto met elegante schaduweffecten */}
             <div className="relative bg-white shadow-2xl rounded-xl p-4 max-w-lg mx-auto overflow-hidden transform transition-all duration-500 hover:scale-[1.02] hover:shadow-[0_20px_50px_rgba(0,0,0,0.08)]">
               {/* Stijlvolle fotocontainer met subtiele schaduw */}
-              <div className="relative overflow-hidden rounded-lg space-y-4">
-                <div className="relative">
-                  <img 
-                    src={verzetswijk} 
-                    alt="Gezichten van de verzetshelden" 
-                    className="w-full h-auto hover:brightness-105 transition-all duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/15 to-transparent opacity-50"></div>
+              <div className="relative overflow-hidden rounded-lg">
+                  <div className="relative">
+                    <img 
+                      src={verzetswijk} 
+                      alt="Gezichten van de verzetshelden" 
+                      className="w-full h-auto hover:brightness-105 transition-all duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/15 to-transparent opacity-50"></div>
+                  </div>
                 </div>
-                <div className="relative">
-                  <img 
-                    src="/verzetswijk-luchtfoto-nieuw.jpg" 
-                    alt="Moderne luchtfoto van de Verzetswijk in Almere" 
-                    className="w-full h-auto hover:brightness-105 transition-all duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/15 to-transparent opacity-50"></div>
-                </div>
-              </div>
               
               {/* Moderne onderschrift met verbeterde typografie */}
               <div className="py-4 px-2 text-center">
