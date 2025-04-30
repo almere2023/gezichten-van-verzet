@@ -12,6 +12,14 @@ export default function QandA() {
       answer: "Gezichten van Verzet is een verhalende podcastserie van 1Almere over de levens van vier verzetsmensen naar wie straten zijn vernoemd in de Verzetswijk van Almere. De afleveringen zijn gebaseerd op het boek Gezichten van Verzetswijk Almere en vertellen hun verhalen in de ik-vorm, met gebruik van AI-stemmen. Toen we begonnen met Gezichten van Verzet, wilden we méér doen dan herdenken. We wilden de verhalen van deze vier mensen opnieuw voelbaar maken: niet als standbeeld of straatnaambord, maar als mens van vlees en bloed. De oorlog ligt tachtig jaar achter ons, en juist daarom is het belangrijk om de morele keuzes, de spanning en de risico's van toen opnieuw tot leven te brengen. Niet om te oordelen, maar om te begrijpen."
     },
     {
+      question: "Is deze website ook met AI gemaakt?",
+      answer: "Zeker. De volledige code van deze website is geschreven door AI, op basis van prompts die wij stap voor stap hebben ingevoerd. We wilden ontdekken hoe ver je kunt komen met AI als bouwpartner. Na veel experimenteren, bijsturen en finetunen — in totaal zo'n 8 uur werk — is deze site tot stand gekomen. Alles is gebouwd en gecodeerd in het platform Replit."
+    },
+    {
+      question: "Zijn de radiofragmenten en foto's op deze site wel origineel?",
+      answer: "Ja. De foto's zijn met zorg opgespoord door de journalisten die aan het boek Gezichten van Verzet hebben gewerkt. De radiofragmenten zijn door 1Almere online teruggevonden. We hebben hierbij dus geen gebruik gemaakt van AI-gegenereerd beeld of geluid, maar gekozen voor echte bronnen die de verhalen ondersteunen."
+    },
+    {
       question: "Waarom is er gekozen voor AI in plaats van traditionele aanpak?",
       answer: "We wilden die verhalen van toen vertellen met de middelen van nu. Bij 1Almere zien we AI niet als vervanging van journalistiek, maar als een gereedschap om journalistieke producties te verrijken, te versnellen of om nieuwe vertelvormen te verkennen. Juist doordat we voor een experimentele aanpak met AI kozen, konden we veel sneller itereren: testen, herschrijven, schrappen, aanscherpen. Dat gaf ons vrijheid om vorm en inhoud gelijktijdig te ontwikkelen. Bovendien wilden we onderzoeken wat er vandaag de dag journalistiek mogelijk is met AI, zónder in te leveren op zorgvuldigheid en kwaliteit. AI was voor ons geen shortcut, maar een manier om technologie in dienst te stellen van het verhaal. Mits goed ingezet, opent het nieuwe creatieve ruimte voor makers zoals wij."
     },
