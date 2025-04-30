@@ -8,6 +8,7 @@ import helenaFoto from '../assets/Helena_Kuipers-Rietberg(c)OGS.jpg';
 import reinderFoto from '../assets/Reinder de Lange(c)OGS.jpg';
 import fransFoto from '../assets/Frans_Duwaer(c)OGS.png';
 import verzetshelderBanner from '../assets/Untitled design (2).png';
+import { motion, AnimatePresence } from 'framer-motion';
 
 interface StoryModalProps {
   story: Story | null;
@@ -36,22 +37,28 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
   
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto p-0 shadow-2xl border-none" aria-describedby="story-modal-description">
+      <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto p-0 shadow-2xl border border-[#3d3d3d] bg-[#1a1a1a]" aria-describedby="story-modal-description">
         <DialogDescription id="story-modal-description" className="sr-only">
           Verhaal details van {story.title}
         </DialogDescription>
+        
+        {/* Film grain effect for war-time atmosphere */}
+        <div className="absolute inset-0 opacity-30 mix-blend-overlay bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJhIiB4PSIwIiB5PSIwIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjc1IiBzdGl0Y2hUaWxlcz0ic3RpdGNoIi8+PGZlQ29sb3JNYXRyaXggdHlwZT0ic2F0dXJhdGUiIHZhbHVlcz0iMCIvPjwvZmlsdGVyPjxwYXRoIGZpbHRlcj0idXJsKCNhKSIgb3BhY2l0eT0iLjA1IiBkPSJNMCAwaDMwMHYzMDBIMHoiLz48L3N2Zz4=')] pointer-events-none z-50"></div>
+        
+        {/* Paper texture overlay */}
+        <div className="absolute inset-0 opacity-10 mix-blend-overlay bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIj48ZmlsdGVyIGlkPSJhIj48ZmVUdXJidWxlbmNlIGJhc2VGcmVxdWVuY3k9Ii4yIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIiB0eXBlPSJmcmFjdGFsTm9pc2UiLz48ZmVEaWZmdXNlTGlnaHRpbmcgbGlnaHRpbmctY29sb3I9IiNmZmYiIHJlc3VsdD0iZGlmZnVzZSIgc3VyZmFjZVNjYWxlPSIxIj48ZmVEaXN0YW50TGlnaHQgYXppbXV0aD0iNDUiIGVsZXZhdGlvbj0iMzUiLz48L2ZlRGlmZnVzZUxpZ2h0aW5nPjxmZUNvbXBvc2l0ZSBpbj0iZGlmZnVzZSIgaW4yPSJTb3VyY2VHcmFwaGljIiBrMT0iMSIgazI9IjAiIGszPSIwIiBrND0iMCIgb3BlcmF0b3I9ImFyaXRobWV0aWMiIHJlc3VsdD0iY29tcG9zaXRlIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsdGVyPSJ1cmwoI2EpIiBvcGFjaXR5PSIuMSIvPjwvc3ZnPg==')] pointer-events-none z-50"></div>
+        
+        {/* Vintage film scratches and dust effect */}
+        <div className="absolute inset-0 opacity-10 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iNTAwIj48ZmlsdGVyIGlkPSJhIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIuNSIvPjxmZVR1cmJ1bGVuY2UgYmFzZUZyZXF1ZW5jeT0iLjAyIiBudW1PY3RhdmVzPSIyIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIiB0eXBlPSJmcmFjdGFsTm9pc2UiLz48ZmVCbGVuZCBpbjI9IlNvdXJjZUdyYXBoaWMiIG1vZGU9ImxpZ2h0ZW4iLz48L2ZpbHRlcj48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iLjUiIGQ9Ik0wIDBoMjAwTTAgNWgyMDBNMCAxMGgyMDBNMCAxNWgyMDBNMCAyMGgyMDBNMCAyNWgyMDBNMCAzMGgyMDBNMCAzNWgyMDBNMCA0MGgyMDBNMCA0NWgyMDBNMCA1MGgyMDAiIGZpbHRlcj0idXJsKCNhKSIgb3BhY2l0eT0iLjEiIHRyYW5zZm9ybT0icm90YXRlKDkwIDEwMCAyNTApIi8+PC9zdmc+')]  pointer-events-none z-50"></div>
+  
         <button 
           onClick={() => onOpenChange(false)} 
-          className="absolute top-4 right-4 z-20 bg-black/70 text-white rounded-full p-2 hover:bg-[#FF6B00] transition-all duration-300 transform hover:scale-110 shadow-lg"
+          className="absolute top-4 right-4 z-50 bg-[#121212]/80 text-[#e0d9c5] rounded-sm p-2 hover:bg-[#9b3a00] transition-all duration-300 transform hover:scale-110 border border-[#e0d9c5]/20"
         >
           <X size={18} />
         </button>
         
-        {/* Background decorative circles */}
-        <div className="absolute top-[-50px] right-[-50px] w-[150px] h-[150px] rounded-full bg-gradient-to-br from-[#FF6B00]/10 to-transparent blur-2xl pointer-events-none z-0"></div>
-        <div className="absolute bottom-[-30px] left-[-30px] w-[120px] h-[120px] rounded-full bg-gradient-to-tr from-[#FF6B00]/5 to-transparent blur-2xl pointer-events-none z-0"></div>
-        
-        <div className="relative w-full h-auto overflow-hidden group transition-all">
+        <div className="relative w-full h-auto overflow-hidden transition-all">
           <img 
             src={
               story.id === 1 ? samuelFoto : 
@@ -61,40 +68,55 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
               verzetshelderBanner
             }
             alt={story.title}
-            className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
+            className="w-full h-auto object-cover brightness-90 contrast-110 grayscale-[30%] sepia-[15%]"
             style={{aspectRatio: "16/9"}}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent"></div>
           
-          <div className="absolute bottom-0 left-0 w-full p-6 text-white">
-            <DialogTitle className="text-3xl sm:text-4xl font-['Bebas_Neue'] tracking-wide mb-2">
+          {/* Vignette effect */}
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_0%,_rgba(0,0,0,0.7)_80%)] pointer-events-none"></div>
+          
+          {/* Dramatic gradient overlay */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-transparent"></div>
+          
+          {/* Classified/top secret stamp */}
+          <div className="absolute top-5 right-5 rotate-12 z-10 opacity-70">
+            <div className="border-2 border-[#e0d9c5]/40 rounded-sm px-3 py-2">
+              <div className="text-[#e0d9c5] text-center font-['Courier_New'] tracking-wider text-xs font-bold">
+                VERTROUWELIJK
+              </div>
+            </div>
+          </div>
+          
+          <div className="absolute bottom-0 left-0 w-full p-6 text-[#e0d9c5]">
+            <DialogTitle className="text-3xl sm:text-4xl font-['Bebas_Neue'] tracking-wide mb-2 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
               {story.title}
             </DialogTitle>
             
             <div className="flex flex-wrap gap-3">
-              <div className="flex items-center text-sm bg-black/40 backdrop-blur-sm px-3 py-1 rounded-full">
+              <div className="flex items-center text-sm bg-black/50 backdrop-blur-sm px-3 py-1 rounded-sm border border-[#e0d9c5]/20">
                 <Clock className="w-3 h-3 mr-1" />
-                <span>{story.duration}</span>
+                <span className="font-['Courier_New']">{story.duration}</span>
               </div>
               
-              <div className="flex items-center text-sm bg-black/40 backdrop-blur-sm px-3 py-1 rounded-full">
+              <div className="flex items-center text-sm bg-black/50 backdrop-blur-sm px-3 py-1 rounded-sm border border-[#e0d9c5]/20">
                 <Calendar className="w-3 h-3 mr-1" />
-                <span>{story.timeframe}</span>
+                <span className="font-['Courier_New']">{story.timeframe}</span>
               </div>
             </div>
           </div>
         </div>
         
-        <div className="p-6">
+        <div className="p-6 text-[#e0d9c5]">
           {/* Spotify Embed Player */}
           <div className="mb-8">
-            <h3 className="relative text-2xl font-['Bebas_Neue'] text-[#333] mb-4 inline-flex items-center">
+            <h3 className="relative text-2xl font-['Bebas_Neue'] tracking-wide mb-4 inline-flex items-center group">
               <span className="relative z-10">Luister de podcast</span>
-              <div className="absolute left-0 bottom-0 w-full h-2 bg-[#FF6B00]/20 -z-10 translate-y-1"></div>
+              <div className="absolute left-0 bottom-0 w-[30%] h-1.5 bg-[#9b3a00]/30 -z-10 translate-y-1 transition-all group-hover:w-full"></div>
+              <div className="absolute left-0 bottom-0 w-full scale-x-0 h-1.5 bg-[#9b3a00]/50 -z-10 translate-y-1 group-hover:scale-x-100 transition-transform origin-left"></div>
               <Headphones className="ml-2 text-[#FF6B00]" size={20} />
             </h3>
             
-            <div className="bg-white shadow-xl border border-gray-100 rounded-lg overflow-hidden p-5 transition-all duration-300 hover:shadow-2xl hover:border-[#FF6B00]/20">
+            <div className="bg-[#242424] border border-[#3d3d3d] rounded-sm overflow-hidden p-5 transition-all duration-300 hover:bg-[#2a2a2a]">
               <iframe 
                 src={spotifyEpisodeUrl}
                 width="100%" 
@@ -108,48 +130,103 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
             </div>
           </div>
           
-          {/* Story Content */}
-          <div className="prose lg:prose-lg max-w-none">
+          {/* Story Content with Vintage Styling */}
+          <div className="prose lg:prose-lg max-w-none prose-headings:font-['Bebas_Neue'] prose-headings:tracking-wide prose-headings:text-[#e0d9c5] prose-p:text-[#e0d9c5]/90 prose-p:font-light">
             {bio ? (
               <>
-                <h2 className="relative text-2xl font-['Bebas_Neue'] text-[#333] mb-6 inline-block">
+                <h2 className="relative text-2xl mb-6 inline-block">
                   <span className="relative z-10">Het verhaal van {story.title.split('–')[0].trim()}</span>
-                  <div className="absolute left-0 bottom-0 w-[30%] h-2 bg-[#FF6B00]/20 -z-10 translate-y-1"></div>
+                  <div className="absolute left-0 bottom-0 w-[30%] h-1.5 bg-[#9b3a00]/30 -z-10 translate-y-1 transition-all"></div>
                 </h2>
-                <div className="text-gray-700">
-                  <p className="leading-relaxed">{story.description}</p>
-                  <br/>
-                  <hr className="my-6 border-gray-200 border-dashed"/>
-                  <br/>
-                  <h2 className="relative text-2xl font-['Bebas_Neue'] text-[#333] mb-6 inline-block">
-                    <span className="relative z-10">Meer over {story.title.split('–')[0].trim()}</span>
-                    <div className="absolute left-0 bottom-0 w-[30%] h-2 bg-[#FF6B00]/20 -z-10 translate-y-1"></div>
-                  </h2>
-                  <div>
-                    {bio.split('\n\n').map((paragraph, index) => {
-                      // Skip the first paragraph which is the title
-                      if (index === 0) return null;
-                      // Check if it's a header (starts with ##)
-                      if (paragraph.startsWith('##')) {
-                        const headerText = paragraph.replace(/^##\s+/, '');
-                        return <h3 key={index} className="relative text-xl font-['Bebas_Neue'] text-[#333] mt-8 mb-4 inline-block">
-                          <span className="relative z-10">{headerText}</span>
-                          <div className="absolute left-0 bottom-0 w-[20%] h-1.5 bg-[#FF6B00]/15 -z-10 translate-y-1"></div>
-                        </h3>;
-                      }
-                      return <p key={index} className="leading-relaxed mb-4">{paragraph}</p>;
-                    })}
+                
+                {/* Torn paper edge */}
+                <div className="relative">
+                  <div className="absolute -top-4 left-0 right-0 h-4">
+                    <svg width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1000 20" className="fill-[#242424] opacity-90">
+                      <path d="M0,0 Q50,10 100,5 Q150,0 200,10 Q250,20 300,5 Q350,0 400,10 Q450,15 500,5 Q550,0 600,10 Q650,15 700,5 Q750,0 800,10 Q850,15 900,5 Q950,0 1000,10 L1000,0 Z"></path>
+                    </svg>
+                  </div>
+                  
+                  <div className="bg-[#242424] border border-[#3d3d3d] p-6 rounded-sm relative overflow-hidden">
+                    {/* Subtle paper texture */}
+                    <div className="absolute inset-0 opacity-5 mix-blend-overlay bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIj48ZmlsdGVyIGlkPSJhIj48ZmVUdXJidWxlbmNlIGJhc2VGcmVxdWVuY3k9Ii4yIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIiB0eXBlPSJmcmFjdGFsTm9pc2UiLz48ZmVEaWZmdXNlTGlnaHRpbmcgbGlnaHRpbmctY29sb3I9IiNmZmYiIHJlc3VsdD0iZGlmZnVzZSIgc3VyZmFjZVNjYWxlPSIxIj48ZmVEaXN0YW50TGlnaHQgYXppbXV0aD0iNDUiIGVsZXZhdGlvbj0iMzUiLz48L2ZlRGlmZnVzZUxpZ2h0aW5nPjxmZUNvbXBvc2l0ZSBpbj0iZGlmZnVzZSIgaW4yPSJTb3VyY2VHcmFwaGljIiBrMT0iMSIgazI9IjAiIGszPSIwIiBrND0iMCIgb3BlcmF0b3I9ImFyaXRobWV0aWMiIHJlc3VsdD0iY29tcG9zaXRlIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsdGVyPSJ1cmwoI2EpIiBvcGFjaXR5PSIuMSIvPjwvc3ZnPg==')]"></div>
+                    
+                    <p className="leading-relaxed first-letter:text-4xl first-letter:font-bold first-letter:text-[#FF6B00] first-letter:mr-1 first-letter:float-left">{story.description}</p>
+                    
+                    <hr className="my-6 border-[#3d3d3d] border-dashed"/>
+                    
+                    <h2 className="relative text-2xl mb-6 inline-block">
+                      <span className="relative z-10">Meer over {story.title.split('–')[0].trim()}</span>
+                      <div className="absolute left-0 bottom-0 w-[30%] h-1.5 bg-[#9b3a00]/30 -z-10 translate-y-1 transition-all"></div>
+                    </h2>
+                    
+                    {/* Faded type-written content */}
+                    <div>
+                      {bio.split('\n\n').map((paragraph, index) => {
+                        // Skip the first paragraph which is the title
+                        if (index === 0) return null;
+                        // Check if it's a header (starts with ##)
+                        if (paragraph.startsWith('##')) {
+                          const headerText = paragraph.replace(/^##\s+/, '');
+                          return <h3 key={index} className="relative text-xl tracking-wide mt-8 mb-4 inline-block">
+                            <span className="relative z-10">{headerText}</span>
+                            <div className="absolute left-0 bottom-0 w-[20%] h-1 bg-[#9b3a00]/20 -z-10 translate-y-1"></div>
+                          </h3>;
+                        }
+                        
+                        // For normal paragraphs, create a typewriter-like appearance
+                        return (
+                          <p key={index} className="leading-relaxed mb-4 font-['Courier_New'] text-[#e0d9c5]/80">
+                            {paragraph}
+                          </p>
+                        );
+                      })}
+                    </div>
+                    
+                    {/* Stamped "officielle" classification */}
+                    <div className="mt-12 flex justify-end opacity-50">
+                      <div className="border-2 border-[#e0d9c5]/40 rounded-sm px-4 py-2 rotate-[-5deg]">
+                        <div className="text-[#e0d9c5] text-center font-['Courier_New'] tracking-wider text-sm font-bold">
+                          OFFICIELE DOCUMENTEN
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </>
             ) : (
               <div>
-                <h2 className="text-2xl font-['Bebas_Neue'] text-[#333] mb-4">Over {story.title.split(':')[0]}</h2>
-                <p className="text-gray-700 leading-relaxed">{story.description}</p>
+                <h2 className="text-2xl mb-4">Over {story.title.split(':')[0]}</h2>
+                <div className="bg-[#242424] border border-[#3d3d3d] p-6 rounded-sm">
+                  <p className="leading-relaxed font-['Courier_New'] text-[#e0d9c5]/80">{story.description}</p>
+                </div>
               </div>
             )}
           </div>
         </div>
+        
+        {/* Film frame flicker effect */}
+        <div className="absolute inset-0 pointer-events-none z-[60]">
+          <motion.div 
+            className="absolute inset-0 bg-black"
+            animate={{ opacity: [0, 0.02, 0, 0.01, 0] }}
+            transition={{ repeat: Infinity, duration: 10, times: [0, 0.2, 0.3, 0.35, 0.4] }}
+          />
+        </div>
+        
+        {/* Film projection line effects */}
+        <motion.div 
+          className="absolute top-0 bottom-0 w-px bg-white/20 z-[60] pointer-events-none"
+          style={{ left: '30%' }}
+          animate={{ opacity: [0, 0.3, 0] }}
+          transition={{ repeat: Infinity, duration: 8, times: [0, 0.02, 0.04] }}
+        />
+        <motion.div 
+          className="absolute top-0 bottom-0 w-px bg-white/20 z-[60] pointer-events-none"
+          style={{ left: '70%' }}
+          animate={{ opacity: [0, 0.3, 0] }}
+          transition={{ repeat: Infinity, duration: 12, times: [0, 0.02, 0.04] }}
+        />
       </DialogContent>
     </Dialog>
   );

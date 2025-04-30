@@ -35,7 +35,7 @@ const buttonVariants = {
   rest: { scale: 1, boxShadow: "0px 3px 8px rgba(0, 0, 0, 0.15)" },
   hover: { 
     scale: 1.05, 
-    boxShadow: "0px 5px 20px rgba(255, 107, 0, 0.25)",
+    boxShadow: "0px 5px 20px rgba(155, 58, 0, 0.25)",
     y: -2,
     transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] }
   },
@@ -67,15 +67,36 @@ export default function StoryCard({ story }: StoryCardProps) {
   return (
     <motion.div 
       ref={cardRef}
-      className="bg-white rounded-xl shadow-xl overflow-hidden transition-all duration-500 hover:shadow-2xl border border-gray-100 hero-card-glow"
+      className="bg-[#1a1a1a] overflow-hidden transition-all duration-500 border border-[#3d3d3d] relative"
       variants={cardVariants}
       animate={controls}
       whileHover="hover"
       onHoverStart={() => setIsHovered(true)}
       onHoverEnd={() => setIsHovered(false)}
     >
+      {/* Vintage paper/card texture */}
+      <div className="absolute inset-0 opacity-10 mix-blend-overlay bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIj48ZmlsdGVyIGlkPSJhIj48ZmVUdXJidWxlbmNlIGJhc2VGcmVxdWVuY3k9Ii4yIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIiB0eXBlPSJmcmFjdGFsTm9pc2UiLz48ZmVEaWZmdXNlTGlnaHRpbmcgbGlnaHRpbmctY29sb3I9IiNmZmYiIHJlc3VsdD0iZGlmZnVzZSIgc3VyZmFjZVNjYWxlPSIxIj48ZmVEaXN0YW50TGlnaHQgYXppbXV0aD0iNDUiIGVsZXZhdGlvbj0iMzUiLz48L2ZlRGlmZnVzZUxpZ2h0aW5nPjxmZUNvbXBvc2l0ZSBpbj0iZGlmZnVzZSIgaW4yPSJTb3VyY2VHcmFwaGljIiBrMT0iMSIgazI9IjAiIGszPSIwIiBrND0iMCIgb3BlcmF0b3I9ImFyaXRobWV0aWMiIHJlc3VsdD0iY29tcG9zaXRlIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsdGVyPSJ1cmwoI2EpIiBvcGFjaXR5PSIuMSIvPjwvc3ZnPg==')]"></div>
+      
+      {/* Film scratches effect */}
+      <div className="absolute inset-0 opacity-10 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iNTAwIj48ZmlsdGVyIGlkPSJhIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIuNSIvPjxmZVR1cmJ1bGVuY2UgYmFzZUZyZXF1ZW5jeT0iLjAyIiBudW1PY3RhdmVzPSIyIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIiB0eXBlPSJmcmFjdGFsTm9pc2UiLz48ZmVCbGVuZCBpbjI9IlNvdXJjZUdyYXBoaWMiIG1vZGU9ImxpZ2h0ZW4iLz48L2ZpbHRlcj48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iLjUiIGQ9Ik0wIDBoMjAwTTAgNWgyMDBNMCAxMGgyMDBNMCAxNWgyMDBNMCAyMGgyMDBNMCAyNWgyMDBNMCAzMGgyMDBNMCAzNWgyMDBNMCA0MGgyMDBNMCA0NWgyMDBNMCA1MGgyMDAiIGZpbHRlcj0idXJsKCNhKSIgb3BhY2l0eT0iLjEiIHRyYW5zZm9ybT0icm90YXRlKDkwIDEwMCAyNTApIi8+PC9zdmc+')]"></div>
+      
+      {/* Torn paper edge effect on top */}
+      <div className="absolute top-0 left-0 right-0 h-2 z-30">
+        <svg width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1000 20" className="fill-[#1a1a1a] opacity-90">
+          <path d="M0,0 Q50,10 100,5 Q150,0 200,10 Q250,20 300,5 Q350,0 400,10 Q450,15 500,5 Q550,0 600,10 Q650,15 700,5 Q750,0 800,10 Q850,15 900,5 Q950,0 1000,10 L1000,0 Z"></path>
+        </svg>
+      </div>
+      
       <div className="aspect-[4/5] relative overflow-hidden group">
-        <div className="absolute inset-0 bg-gradient-to-b from-[#FF6B00]/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 z-10"></div>
+        {/* Sepia tone overlay for war-time atmosphere */}
+        <div className="absolute inset-0 bg-[#e0d9c5]/10 mix-blend-multiply z-10"></div>
+        
+        {/* Vignette effect */}
+        <div className="absolute inset-0 box-border bg-[radial-gradient(ellipse_at_center,_transparent_0%,_rgba(0,0,0,0.6)_80%)] z-10"></div>
+        
+        {/* Orange highlight on hover */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#9b3a00]/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 z-10"></div>
+        
         <motion.div 
           className="h-full w-full"
           variants={imageVariants}
@@ -89,48 +110,59 @@ export default function StoryCard({ story }: StoryCardProps) {
               story.imageUrl
             } 
             alt={story.title} 
-            className="w-full h-full object-cover object-top"
+            className="w-full h-full object-cover object-top brightness-90 contrast-110 grayscale-[30%] sepia-[15%]"
           />
         </motion.div>
         
+        {/* Film grain overlay */}
+        <div className="absolute inset-0 opacity-20 mix-blend-overlay bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJhIiB4PSIwIiB5PSIwIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjc1IiBzdGl0Y2hUaWxlcz0ic3RpdGNoIi8+PGZlQ29sb3JNYXRyaXggdHlwZT0ic2F0dXJhdGUiIHZhbHVlcz0iMCIvPjwvZmlsdGVyPjxwYXRoIGZpbHRlcj0idXJsKCNhKSIgb3BhY2l0eT0iLjA1IiBkPSJNMCAwaDMwMHYzMDBIMHoiLz48L3N2Zz4=')] z-10"></div>
+        
         {/* Gradient overlay with enhanced visibility */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent z-10"></div>
         
-        {/* We remove the location badge as requested */}
-        
-        {/* Duration badge - moved to top-left since location is removed */}
-        <div className="absolute top-4 left-4 z-10">
-          <div className="flex items-center bg-[#FF6B00] text-white px-3 py-1 rounded-full shadow-md">
-            <Clock className="w-3 h-3 mr-1" />
-            <span className="text-xs font-medium">{story.duration}</span>
-          </div>
+        {/* Duration badge with vintage look */}
+        <div className="absolute top-3 left-3 z-20 flex items-center space-x-1 bg-black/70 backdrop-blur-sm text-[#e0d9c5] text-xs py-1 px-2 rounded-sm border border-[#e0d9c5]/20">
+          <Clock className="w-3 h-3" />
+          <span className="font-['Courier_New']">{story.duration || '30 min'}</span>
         </div>
         
-        {/* Title and subtitle overlay on the image */}
-        <div className="absolute bottom-0 left-0 right-0 p-5 text-white">
-          <h3 className="font-['Bebas_Neue'] text-2xl tracking-wide mb-1 text-shadow-lg">{story.title}</h3>
-          <p className="text-sm text-white/90 line-clamp-2 text-shadow">
-            {story.subtitle}
-          </p>
+        {/* Classified/restricted stamp effect */}
+        <div className="absolute top-3 right-3 rotate-12 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+          <div className="text-[#e0d9c5]/80 border border-[#e0d9c5]/30 px-2 py-1 text-xs font-['Courier_New'] font-bold tracking-wider">
+            VERZET
+          </div>
         </div>
       </div>
       
-      <div className="p-5">
+      <div className="p-5 relative border-t border-[#3d3d3d]">
+        {/* Basic info with vintage styling */}
+        <h3 className="text-xl font-['Bebas_Neue'] tracking-wide text-[#e0d9c5] mb-2">{story.title}</h3>
         
-        {/* Bottom metadata with timeframe */}
-        <div className="flex justify-between items-center">
-          <div className="flex items-center text-[#666] text-sm">
-            <Calendar className="w-4 h-4 mr-1" />
-            <span className="font-medium">{story.timeframe}</span>
-          </div>
-          
-          <div>
-            <span className="text-[#FF6B00] hover:text-[#FF8A3D] flex items-center text-sm font-bold cursor-pointer transition-colors">
-              <span>Luister naar mijn verhaal</span>
-              <Headphones className="w-4 h-4 ml-1" />
-            </span>
-          </div>
+        <div className="flex items-center text-[#e0d9c5]/70 mb-3 text-sm">
+          <Calendar className="w-4 h-4 mr-1 inline" />
+          <span className="font-['Courier_New']">{story.year || "1940-1945"}</span>
         </div>
+        
+        <p className="text-[#e0d9c5]/80 text-sm line-clamp-3 mb-5 font-light">{story.description}</p>
+        
+        {/* Action button with worn, vintage look */}
+        <motion.button 
+          className="mt-2 px-4 py-2 bg-[#9b3a00] text-[#e0d9c5] font-medium flex items-center border border-[#e0d9c5]/20 relative overflow-hidden group"
+          variants={buttonVariants}
+          whileTap="tap"
+          onClick={() => window.location.href = `#story/${story.id}`}
+        >
+          {/* Aged paper texture overlay */}
+          <div className="absolute inset-0 opacity-10 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIj48ZmlsdGVyIGlkPSJhIj48ZmVUdXJidWxlbmNlIGJhc2VGcmVxdWVuY3k9Ii4yIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIiB0eXBlPSJmcmFjdGFsTm9pc2UiLz48ZmVEaWZmdXNlTGlnaHRpbmcgbGlnaHRpbmctY29sb3I9IiNmZmYiIHJlc3VsdD0iZGlmZnVzZSIgc3VyZmFjZVNjYWxlPSIxIj48ZmVEaXN0YW50TGlnaHQgYXppbXV0aD0iNDUiIGVsZXZhdGlvbj0iMzUiLz48L2ZlRGlmZnVzZUxpZ2h0aW5nPjxmZUNvbXBvc2l0ZSBpbj0iZGlmZnVzZSIgaW4yPSJTb3VyY2VHcmFwaGljIiBrMT0iMSIgazI9IjAiIGszPSIwIiBrND0iMCIgb3BlcmF0b3I9ImFyaXRobWV0aWMiIHJlc3VsdD0iY29tcG9zaXRlIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsdGVyPSJ1cmwoI2EpIiBvcGFjaXR5PSIuMSIvPjwvc3ZnPg==')]"></div>
+          
+          {/* Light sweep effect on hover */}
+          <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-all duration-700 ease-in-out"></div>
+          
+          <span className="text-sm tracking-wide inline-flex items-center font-['Bebas_Neue'] relative z-10">
+            Luister naar mijn verhaal
+            <span className="ml-2 transform group-hover:translate-x-1 transition-transform duration-300">→</span>
+          </span>
+        </motion.button>
       </div>
     </motion.div>
   );
