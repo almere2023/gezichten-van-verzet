@@ -121,30 +121,7 @@ export default function Hero() {
                   <span className="block mt-1">die hun leven riskeerden voor vrijheid en rechtvaardigheid.</span>
                 </motion.p>
                 
-                {/* Spotify embed for the complete series */}
-                <motion.div 
-                  className="mt-10 mb-8 mx-auto max-w-xl"
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 1, duration: 0.8 }}
-                >
-                  <div className="backdrop-blur-sm bg-black/40 rounded-xl p-4 shadow-xl">
-                    <h3 className="text-center text-white text-xl font-['Bebas_Neue'] tracking-wide mb-4">
-                      BELUISTER DE VOLLEDIGE SERIE
-                    </h3>
-                    <div className="rounded-lg overflow-hidden shadow-2xl">
-                      <iframe 
-                        src="https://open.spotify.com/embed/show/0RGLvtxwswF1CVQB4INtS3?utm_source=generator" 
-                        width="100%" 
-                        height="152" 
-                        frameBorder="0" 
-                        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
-                        loading="lazy"
-                        className="rounded-lg"
-                      ></iframe>
-                    </div>
-                  </div>
-                </motion.div>
+
                 
                 {/* Call to action button with enhanced animation */}
                 <motion.div 
