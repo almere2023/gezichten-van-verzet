@@ -214,7 +214,7 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
                 {story.id === 1 && (
                   <div className="mt-8 mb-6">
                     <a 
-                      href="https://4en5meialmere.nl/c5-samuel-esmeijerplantsoen/" 
+                      href="https://4en5meialmere.nl/b5-c-samuel-esmeijerstraat/" 
                       target="_blank" 
                       rel="noopener noreferrer" 
                       className="inline-block bg-[#FF6B00] hover:bg-[#9b3a00] text-white font-['Bebas_Neue'] tracking-wide px-6 py-3 rounded-sm transition-all duration-300 transform hover:scale-105 shadow-md"
@@ -240,7 +240,7 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
                 {story.id === 3 && (
                   <div className="mt-8 mb-6">
                     <a 
-                      href="https://4en5meialmere.nl/c1-helena-kuipers-rietbergstraat/" 
+                      href="https://4en5meialmere.nl/b3-b-helena-kuipers-rietbergstraat/" 
                       target="_blank" 
                       rel="noopener noreferrer" 
                       className="inline-block bg-[#FF6B00] hover:bg-[#9b3a00] text-white font-['Bebas_Neue'] tracking-wide px-6 py-3 rounded-sm transition-all duration-300 transform hover:scale-105 shadow-md"
@@ -253,7 +253,7 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
                 {story.id === 4 && (
                   <div className="mt-8 mb-6">
                     <a 
-                      href="https://4en5meialmere.nl/b1-frans-duwaerstraat/" 
+                      href="https://4en5meialmere.nl/b2-d-frans-duwaerstraat/" 
                       target="_blank" 
                       rel="noopener noreferrer" 
                       className="inline-block bg-[#FF6B00] hover:bg-[#9b3a00] text-white font-['Bebas_Neue'] tracking-wide px-6 py-3 rounded-sm transition-all duration-300 transform hover:scale-105 shadow-md"
