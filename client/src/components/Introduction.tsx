@@ -122,7 +122,7 @@ export default function Introduction() {
 
                 {/* Main photo content */}
                 <div className="h-full">
-                  <AnimatePresence mode="wait">
+                  <AnimatePresence initial={false}>
                     {resistanceImages.map((image, index) => (
                       index === activeImageIndex && (
                         <motion.div
@@ -130,8 +130,11 @@ export default function Introduction() {
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
                           exit={{ opacity: 0 }}
-                          transition={{ duration: 1 }}
-                          className="w-full h-full"
+                          transition={{ 
+                            duration: 1.5,
+                            ease: "easeInOut"
+                          }}
+                          className="w-full h-full absolute inset-0"
                         >
                           <img 
                             src={image.src} 
