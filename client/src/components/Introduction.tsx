@@ -97,9 +97,9 @@ export default function Introduction() {
               </div>
             </motion.div>
             
-            {/* Right side - War-themed photo showcase */}
+            {/* Right side - War-themed photo showcase - alleen zichtbaar op tablet en desktop */}
             <motion.div 
-              className="w-full md:w-2/5 relative"
+              className="hidden md:block md:w-2/5 relative min-h-[350px]"
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5, delay: 0.3 }}
@@ -122,7 +122,7 @@ export default function Introduction() {
                 <div className="absolute inset-0 pointer-events-none z-10 opacity-15 mix-blend-overlay bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iNTAwIj48ZmlsdGVyIGlkPSJhIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIuNSIvPjxmZVR1cmJ1bGVuY2UgYmFzZUZyZXF1ZW5jeT0iLjAyIiBudW1PY3RhdmVzPSIyIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIiB0eXBlPSJmcmFjdGFsTm9pc2UiLz48ZmVCbGVuZCBpbjI9IlNvdXJjZUdyYXBoaWMiIG1vZGU9ImxpZ2h0ZW4iLz48L2ZpbHRlcj48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iLjUiIGQ9Ik0wIDBoMjAwTTAgNWgyMDBNMCAxMGgyMDBNMCAxNWgyMDBNMCAyMGgyMDBNMCAyNWgyMDBNMCAzMGgyMDBNMCAzNWgyMDBNMCA0MGgyMDBNMCA0NWgyMDBNMCA1MGgyMDAiIGZpbHRlcj0idXJsKCNhKSIgb3BhY2l0eT0iLjEiIHRyYW5zZm9ybT0icm90YXRlKDkwIDEwMCAyNTApIi8+PC9zdmc+')]"></div>
                 
                 {/* Main photo content */}
-                <div className="h-full relative">
+                <div className="h-full">
                   <AnimatePresence mode="wait">
                     {resistanceImages.map((image, index) => (
                       index === activeImageIndex && (
@@ -132,7 +132,7 @@ export default function Introduction() {
                           animate={{ opacity: 1 }}
                           exit={{ opacity: 0 }}
                           transition={{ duration: 1 }}
-                          className="absolute inset-0 p-1"
+                          className="w-full h-full"
                         >
                           <img 
                             src={image.src} 
