@@ -196,90 +196,83 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
           
           {/* Story Content with Vintage Styling */}
           <div className="prose lg:prose-lg max-w-none prose-headings:font-['Bebas_Neue'] prose-headings:tracking-wide prose-headings:text-[#e0d9c5] prose-p:text-[#e0d9c5] prose-p:font-normal">
-            {bio ? (
-              <>
-                <h2 className="relative text-2xl mb-6 inline-block">
-                  <span className="relative z-10">Het verhaal van {story.title.split('–')[0].trim()}</span>
-                  <div className="absolute left-0 bottom-0 w-[30%] h-1.5 bg-[#9b3a00]/30 -z-10 translate-y-1 transition-all"></div>
-                </h2>
+            
+            <div className="relative">
+              <div className="absolute -top-4 left-0 right-0 h-4">
+                <svg width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1000 20" className="fill-[#242424] opacity-90">
+                  <path d="M0,0 Q50,10 100,5 Q150,0 200,10 Q250,20 300,5 Q350,0 400,10 Q450,15 500,5 Q550,0 600,10 Q650,15 700,5 Q750,0 800,10 Q850,15 900,5 Q950,0 1000,10 L1000,0 Z"></path>
+                </svg>
+              </div>
+              
+              <div className="bg-[#242424] border border-[#3d3d3d] p-6 rounded-sm relative overflow-hidden">
+                {/* Subtle paper texture */}
+                <div className="absolute inset-0 opacity-5 mix-blend-overlay bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIj48ZmlsdGVyIGlkPSJhIj48ZmVUdXJidWxlbmNlIGJhc2VGcmVxdWVuY3k9Ii4yIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIiB0eXBlPSJmcmFjdGFsTm9pc2UiLz48ZmVEaWZmdXNlTGlnaHRpbmcgbGlnaHRpbmctY29sb3I9IiNmZmYiIHJlc3VsdD0iZGlmZnVzZSIgc3VyZmFjZVNjYWxlPSIxIj48ZmVEaXN0YW50TGlnaHQgYXppbXV0aD0iNDUiIGVsZXZhdGlvbj0iMzUiLz48L2ZlRGlmZnVzZUxpZ2h0aW5nPjxmZUNvbXBvc2l0ZSBpbj0iZGlmZnVzZSIgaW4yPSJTb3VyY2VHcmFwaGljIiBrMT0iMSIgazI9IjAiIGszPSIwIiBrND0iMCIgb3BlcmF0b3I9ImFyaXRobWV0aWMiIHJlc3VsdD0iY29tcG9zaXRlIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsdGVyPSJ1cmwoI2EpIiBvcGFjaXR5PSIuMSIvPjwvc3ZnPg==')]"></div>
                 
-                {/* Torn paper edge */}
-                <div className="relative">
-                  <div className="absolute -top-4 left-0 right-0 h-4">
-                    <svg width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1000 20" className="fill-[#242424] opacity-90">
-                      <path d="M0,0 Q50,10 100,5 Q150,0 200,10 Q250,20 300,5 Q350,0 400,10 Q450,15 500,5 Q550,0 600,10 Q650,15 700,5 Q750,0 800,10 Q850,15 900,5 Q950,0 1000,10 L1000,0 Z"></path>
-                    </svg>
+                <p className="leading-relaxed first-letter:text-4xl first-letter:font-bold first-letter:text-[#FF6B00] first-letter:mr-1 first-letter:float-left">{story.description}</p>
+                
+                {/* External links to websites for each resistance fighter */}
+                {story.id === 1 && (
+                  <div className="mt-8 mb-6">
+                    <a 
+                      href="https://4en5meialmere.nl/c5-samuel-esmeijerplantsoen/" 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      className="inline-block bg-[#FF6B00] hover:bg-[#9b3a00] text-white font-['Bebas_Neue'] tracking-wide px-6 py-3 rounded-sm transition-all duration-300 transform hover:scale-105 shadow-md"
+                    >
+                      Lees zijn hele verhaal op de website van het comité 4 en 5 mei Almere
+                    </a>
                   </div>
-                  
-                  <div className="bg-[#242424] border border-[#3d3d3d] p-6 rounded-sm relative overflow-hidden">
-                    {/* Subtle paper texture */}
-                    <div className="absolute inset-0 opacity-5 mix-blend-overlay bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIj48ZmlsdGVyIGlkPSJhIj48ZmVUdXJidWxlbmNlIGJhc2VGcmVxdWVuY3k9Ii4yIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIiB0eXBlPSJmcmFjdGFsTm9pc2UiLz48ZmVEaWZmdXNlTGlnaHRpbmcgbGlnaHRpbmctY29sb3I9IiNmZmYiIHJlc3VsdD0iZGlmZnVzZSIgc3VyZmFjZVNjYWxlPSIxIj48ZmVEaXN0YW50TGlnaHQgYXppbXV0aD0iNDUiIGVsZXZhdGlvbj0iMzUiLz48L2ZlRGlmZnVzZUxpZ2h0aW5nPjxmZUNvbXBvc2l0ZSBpbj0iZGlmZnVzZSIgaW4yPSJTb3VyY2VHcmFwaGljIiBrMT0iMSIgazI9IjAiIGszPSIwIiBrND0iMCIgb3BlcmF0b3I9ImFyaXRobWV0aWMiIHJlc3VsdD0iY29tcG9zaXRlIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsdGVyPSJ1cmwoI2EpIiBvcGFjaXR5PSIuMSIvPjwvc3ZnPg==')]"></div>
-                    
-                    <p className="leading-relaxed first-letter:text-4xl first-letter:font-bold first-letter:text-[#FF6B00] first-letter:mr-1 first-letter:float-left">{story.description}</p>
-                    
-                    <hr className="my-6 border-[#3d3d3d] border-dashed"/>
-                    
-                    <h2 className="relative text-2xl mb-6 inline-block">
-                      <span className="relative z-10">Meer over {story.title.split('–')[0].trim()}</span>
-                      <div className="absolute left-0 bottom-0 w-[30%] h-1.5 bg-[#9b3a00]/30 -z-10 translate-y-1 transition-all"></div>
-                    </h2>
-                    
-                    {/* Faded type-written content */}
-                    <div>
-                      {bio.split('\n\n').map((paragraph, index) => {
-                        // Skip the first paragraph which is the title
-                        if (index === 0) return null;
-                        // Check if it's a header (starts with ##)
-                        if (paragraph.startsWith('##')) {
-                          const headerText = paragraph.replace(/^##\s+/, '');
-                          return <h3 key={index} className="relative text-xl tracking-wide mt-8 mb-4 inline-block">
-                            <span className="relative z-10">{headerText}</span>
-                            <div className="absolute left-0 bottom-0 w-[20%] h-1 bg-[#9b3a00]/20 -z-10 translate-y-1"></div>
-                          </h3>;
-                        }
-                        
-                        // For normal paragraphs, create a typewriter-like appearance
-                        return (
-                          <p key={index} className="leading-relaxed mb-4 font-['Courier_New'] text-[#e0d9c5] text-base">
-                            {paragraph}
-                          </p>
-                        );
-                      })}
-                    </div>
-                    
-                    {/* Link to external website for Reinder de Lange */}
-                    {story.id === 2 && (
-                      <div className="mt-8 mb-6">
-                        <a 
-                          href="https://4en5meialmere.nl/b4-c-kapitein-de-langestraat/" 
-                          target="_blank" 
-                          rel="noopener noreferrer" 
-                          className="inline-block bg-[#FF6B00] hover:bg-[#9b3a00] text-white font-['Bebas_Neue'] tracking-wide px-6 py-3 rounded-sm transition-all duration-300 transform hover:scale-105 shadow-md"
-                        >
-                          Lees zijn hele verhaal op de website van het comité 4 en 5 mei Almere
-                        </a>
-                      </div>
-                    )}
-                    
-                    {/* Stamped "officielle" classification */}
-                    <div className="mt-12 flex justify-end opacity-50">
-                      <div className="border-2 border-[#e0d9c5]/40 rounded-sm px-4 py-2 rotate-[-5deg]">
-                        <div className="text-[#e0d9c5] text-center font-['Courier_New'] tracking-wider text-sm font-bold">
-                          OFFICIELE DOCUMENTEN
-                        </div>
-                      </div>
+                )}
+                
+                {story.id === 2 && (
+                  <div className="mt-8 mb-6">
+                    <a 
+                      href="https://4en5meialmere.nl/b4-c-kapitein-de-langestraat/" 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      className="inline-block bg-[#FF6B00] hover:bg-[#9b3a00] text-white font-['Bebas_Neue'] tracking-wide px-6 py-3 rounded-sm transition-all duration-300 transform hover:scale-105 shadow-md"
+                    >
+                      Lees zijn hele verhaal op de website van het comité 4 en 5 mei Almere
+                    </a>
+                  </div>
+                )}
+                
+                {story.id === 3 && (
+                  <div className="mt-8 mb-6">
+                    <a 
+                      href="https://4en5meialmere.nl/c1-helena-kuipers-rietbergstraat/" 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      className="inline-block bg-[#FF6B00] hover:bg-[#9b3a00] text-white font-['Bebas_Neue'] tracking-wide px-6 py-3 rounded-sm transition-all duration-300 transform hover:scale-105 shadow-md"
+                    >
+                      Lees haar hele verhaal op de website van het comité 4 en 5 mei Almere
+                    </a>
+                  </div>
+                )}
+                
+                {story.id === 4 && (
+                  <div className="mt-8 mb-6">
+                    <a 
+                      href="https://4en5meialmere.nl/b1-frans-duwaerstraat/" 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      className="inline-block bg-[#FF6B00] hover:bg-[#9b3a00] text-white font-['Bebas_Neue'] tracking-wide px-6 py-3 rounded-sm transition-all duration-300 transform hover:scale-105 shadow-md"
+                    >
+                      Lees zijn hele verhaal op de website van het comité 4 en 5 mei Almere
+                    </a>
+                  </div>
+                )}
+                
+                {/* Stamped "officielle" classification */}
+                <div className="mt-12 flex justify-end opacity-50">
+                  <div className="border-2 border-[#e0d9c5]/40 rounded-sm px-4 py-2 rotate-[-5deg]">
+                    <div className="text-[#e0d9c5] text-center font-['Courier_New'] tracking-wider text-sm font-bold">
+                      OFFICIELE DOCUMENTEN
                     </div>
                   </div>
-                </div>
-              </>
-            ) : (
-              <div>
-                <h2 className="text-2xl mb-4">Over {story.title.split(':')[0]}</h2>
-                <div className="bg-[#242424] border border-[#3d3d3d] p-6 rounded-sm">
-                  <p className="leading-relaxed font-['Courier_New'] text-[#e0d9c5] text-base">{story.description}</p>
                 </div>
               </div>
-            )}
+            </div>
           </div>
         </div>
         
