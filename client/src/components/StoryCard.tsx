@@ -65,14 +65,15 @@ export default function StoryCard({ story }: StoryCardProps) {
   return (
     <motion.div 
       ref={cardRef}
-      className="bg-white rounded-xl shadow-xl overflow-hidden transition-all duration-300 hover:shadow-2xl border border-gray-100"
+      className="bg-white rounded-xl shadow-xl overflow-hidden transition-all duration-500 hover:shadow-2xl border border-gray-100 hero-card-glow"
       variants={cardVariants}
       animate={controls}
       whileHover="hover"
       onHoverStart={() => setIsHovered(true)}
       onHoverEnd={() => setIsHovered(false)}
     >
-      <div className="aspect-[4/5] relative overflow-hidden">
+      <div className="aspect-[4/5] relative overflow-hidden group">
+        <div className="absolute inset-0 bg-gradient-to-b from-[#FF6B00]/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 z-10"></div>
         <motion.div 
           className="h-full w-full"
           variants={imageVariants}

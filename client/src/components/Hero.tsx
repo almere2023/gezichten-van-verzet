@@ -89,7 +89,7 @@ export default function Hero() {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.4, duration: 0.8 }}
                     >
-                      <span className="inline-block font-['Bebas_Neue'] text-5xl sm:text-6xl md:text-8xl lg:text-9xl tracking-tight leading-[0.9] text-white">GEZICHTEN VAN</span>
+                      <span className="inline-block font-['Bebas_Neue'] text-5xl sm:text-6xl md:text-8xl lg:text-9xl tracking-tight leading-[0.9] text-white drop-shadow-[0_5px_15px_rgba(255,255,255,0.2)]">GEZICHTEN VAN</span>
                     </motion.div>
                     
                     <motion.div 
@@ -98,15 +98,21 @@ export default function Hero() {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.6, duration: 0.8 }}
                     >
-                      <span className="inline-block font-['Bebas_Neue'] text-5xl sm:text-6xl md:text-8xl lg:text-9xl tracking-tight leading-[0.9] text-[#FF6B00]">VERZET</span>
+                      <span className="inline-block font-['Bebas_Neue'] text-5xl sm:text-6xl md:text-8xl lg:text-9xl tracking-tight leading-[0.9] text-[#FF6B00] drop-shadow-[0_5px_20px_rgba(255,107,0,0.35)]">VERZET</span>
                     </motion.div>
                     
                     <motion.div 
-                      className="w-32 h-1 bg-[#FF6B00] mx-auto rounded-full mt-5"
+                      className="w-32 h-2 bg-gradient-to-r from-[#FF6B00] to-[#FF8A3D] mx-auto rounded-full mt-5 relative overflow-hidden"
                       initial={{ width: 0, opacity: 0 }}
-                      animate={{ width: "8rem", opacity: 1 }}
-                      transition={{ delay: 1.2, duration: 0.8 }}
-                    />
+                      animate={{ width: "10rem", opacity: 1 }}
+                      transition={{ delay: 1.0, duration: 1.2 }}
+                    >
+                      <motion.div
+                        className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/40 to-transparent"
+                        animate={{ x: ['-100%', '100%'] }}
+                        transition={{ repeat: Infinity, duration: 2, ease: "easeInOut", repeatDelay: 0.5 }}
+                      />
+                    </motion.div>
                   </h1>
                 </motion.div>
                 
