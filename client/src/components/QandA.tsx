@@ -24,10 +24,10 @@ export default function QandA() {
         >
           <div className="text-center mb-12">
             <h2 className="font-['Bebas_Neue'] text-3xl md:text-4xl tracking-wide mb-4 text-[#e0d9c5] drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
-              Achter de schermen van Gezichten van Verzet
+              Veelgestelde vragen
             </h2>
             <div className="w-24 h-1 bg-[#9b3a00] mb-3 mx-auto rounded-full" />
-            <div className="text-sm font-['Courier_New'] text-[#e0d9c5]/70 uppercase tracking-wider">Opgetekend in 2023</div>
+            <div className="text-sm font-['Courier_New'] text-[#e0d9c5]/70 uppercase tracking-wider">Gezichten van Verzet</div>
           </div>
 
           {/* War-time document style box */}
