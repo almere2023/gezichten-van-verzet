@@ -109,7 +109,7 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
           </div>
           
           <div className="absolute bottom-0 left-0 w-full p-6 text-[#e0d9c5]">
-            <DialogTitle className="text-3xl sm:text-4xl font-['Bebas_Neue'] tracking-wide mb-2 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
+            <DialogTitle className="text-3xl sm:text-4xl font-['Bebas_Neue'] tracking-wide mb-2 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] text-white">
               {story.title}
             </DialogTitle>
             
