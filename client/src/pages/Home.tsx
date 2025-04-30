@@ -21,7 +21,7 @@ export default function Home() {
   });
 
   return (
-    <main className="flex-grow pt-20"> {/* Added padding for fixed header */}
+    <main className="flex-grow">
       <Hero />
       <Introduction />
       <ResistanceStories stories={stories || []} />

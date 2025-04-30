@@ -191,20 +191,29 @@ export class MemStorage implements IStorage {
     });
     
     // Seed timeline events
+    // Tijdlijn weerstandhelden specifieke events
     this.addTimelineEvent({
-      year: "40",
-      date: "Mei 1940",
-      title: "Begin van de bezetting",
-      description: "Na de capitulatie van Nederland begint de Duitse bezetting. De eerste vormen van verzet ontstaan als reactie.",
+      year: "1893",
+      date: "26 mei 1893",
+      title: "Geboorte van Helena Kuipers-Rietberg",
+      description: "Helena Kuipers-Rietberg, later bekend als \"Tante Riek\", wordt geboren in Winterswijk.",
       position: "left"
     });
     
     this.addTimelineEvent({
-      year: "41",
-      date: "Februari 1941",
-      title: "Februaristaking",
-      description: "De eerste grote verzetsdaad: Amsterdammers staken massaal tegen de Jodenvervolging, een unieke gebeurtenis in bezet Europa.",
+      year: "1896",
+      date: "22 februari 1896",
+      title: "Geboorte van Reinder de Lange",
+      description: "Reinder Gebbienus de Lange wordt geboren in Sleen, Drenthe.",
       position: "right"
+    });
+    
+    this.addTimelineEvent({
+      year: "1911",
+      date: "1 januari 1911",
+      title: "Geboorte van Frans Duwaer",
+      description: "Frans Duwaer wordt geboren in Amsterdam. Hij zou later een cruciale rol spelen bij het vervalsen van persoonsbewijzen.",
+      position: "left"
     });
     
     this.addTimelineEvent({
