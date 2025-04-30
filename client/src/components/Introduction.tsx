@@ -122,12 +122,7 @@ export default function Introduction() {
         </div>
       </div>
       
-      {/* Film frame flicker effect */}
-      <motion.div 
-        className="absolute inset-0 bg-black pointer-events-none z-20"
-        animate={{ opacity: [0, 0.02, 0, 0.01, 0] }}
-        transition={{ repeat: Infinity, duration: 10, times: [0, 0.2, 0.3, 0.35, 0.4] }}
-      />
+      {/* Film frame flicker effect - removed to prevent fade-to-black */}
     </section>
   );
 }
