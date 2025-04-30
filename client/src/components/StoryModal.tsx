@@ -255,11 +255,47 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
                       })}
                     </div>
                     
-                    {/* Link to external website for Reinder de Lange */}
+                    {/* Links to external websites for all heroes */}
+                    {story.id === 1 && (
+                      <div className="mt-8 mb-6">
+                        <a 
+                          href="https://4en5meialmere.nl/b5-c-samuel-esmeijerstraat/" 
+                          target="_blank" 
+                          rel="noopener noreferrer" 
+                          className="inline-block bg-[#FF6B00] hover:bg-[#9b3a00] text-white font-['Bebas_Neue'] tracking-wide px-6 py-3 rounded-sm transition-all duration-300 transform hover:scale-105 shadow-md"
+                        >
+                          Lees zijn hele verhaal op de website van het comité 4 en 5 mei Almere
+                        </a>
+                      </div>
+                    )}
                     {story.id === 2 && (
                       <div className="mt-8 mb-6">
                         <a 
                           href="https://4en5meialmere.nl/b4-c-kapitein-de-langestraat/" 
+                          target="_blank" 
+                          rel="noopener noreferrer" 
+                          className="inline-block bg-[#FF6B00] hover:bg-[#9b3a00] text-white font-['Bebas_Neue'] tracking-wide px-6 py-3 rounded-sm transition-all duration-300 transform hover:scale-105 shadow-md"
+                        >
+                          Lees zijn hele verhaal op de website van het comité 4 en 5 mei Almere
+                        </a>
+                      </div>
+                    )}
+                    {story.id === 3 && (
+                      <div className="mt-8 mb-6">
+                        <a 
+                          href="https://4en5meialmere.nl/b3-b-helena-kuipers-rietbergstraat/" 
+                          target="_blank" 
+                          rel="noopener noreferrer" 
+                          className="inline-block bg-[#FF6B00] hover:bg-[#9b3a00] text-white font-['Bebas_Neue'] tracking-wide px-6 py-3 rounded-sm transition-all duration-300 transform hover:scale-105 shadow-md"
+                        >
+                          Lees haar hele verhaal op de website van het comité 4 en 5 mei Almere
+                        </a>
+                      </div>
+                    )}
+                    {story.id === 4 && (
+                      <div className="mt-8 mb-6">
+                        <a 
+                          href="https://4en5meialmere.nl/b2-d-frans-duwaerstraat/" 
                           target="_blank" 
                           rel="noopener noreferrer" 
                           className="inline-block bg-[#FF6B00] hover:bg-[#9b3a00] text-white font-['Bebas_Neue'] tracking-wide px-6 py-3 rounded-sm transition-all duration-300 transform hover:scale-105 shadow-md"
