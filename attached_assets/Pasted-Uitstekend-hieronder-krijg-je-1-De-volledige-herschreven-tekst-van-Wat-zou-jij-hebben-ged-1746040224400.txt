@@ -1,0 +1,97 @@
+Uitstekend — hieronder krijg je:
+
+1. **De volledige herschreven tekst** van *"Wat zou jij hebben gedaan?"* met meer nuance, historisch verantwoorde reflectie en minder binaire keuzes.
+2. **Een omschrijving in drie alinea’s** van wat jullie precies gaan bouwen qua toepassing (frontend) en hoe het eruitziet met een "oorlogsstijl" CSS-benadering.
+
+---
+
+## 📘 **Wat zou jij hebben gedaan?**  
+*In de schoenen van Samuel Esmeijer (1920–1944)*  
+*Een feitelijk en reflectief keuzeverhaal*
+
+---
+
+### Situatie 1 — Je kiest een beroep  
+Je bent net klaar met je opleiding. Je besluit politieman te worden. Maar het Nederlandse korps staat onder toezicht van de Duitse bezetter en werkt op verschillende plekken mee aan vervolging.
+
+**Wat zou jij doen?**  
+A. Ik zoek ander werk.  
+B. Ik word politieman, maar hou me afzijdig.  
+C. Ik word politieman en probeer te begrijpen hoe het systeem werkt.
+
+**Wat Sam deed:**  
+Sam meldde zich aan als volontair en begon zijn opleiding tot adjunct-inspecteur in Zeist. Hij groeide op in een streng-gereformeerd gezin en had al vóór de oorlog zijn zorgen geuit over het nazisme.
+
+---
+
+### Situatie 2 — Je hoort dat er Joodse gezinnen opgepakt gaan worden  
+Tijdens je werk krijg je informatie over geplande arrestaties. Niemand anders weet dat jij dat weet.
+
+**Wat zou jij doen?**  
+A. Ik zwijg — het is te gevaarlijk.  
+B. Ik speel het via-via door.  
+C. Ik probeer de mensen direct te waarschuwen.
+
+**Wat Sam deed:**  
+Sam gebruikte informatie uit het korps om meerdere Joodse gezinnen te waarschuwen en te helpen. Hij sloot zich aan bij het verzet en gebruikte de schuilnaam ‘Paul’.
+
+---
+
+### Situatie 3 — Je krijgt een bevel van hogerhand  
+Nederlandse agenten moeten in opleiding bij de SS. Je weet: dit is geen gewone training. Weigeren betekent ontslag en mogelijk vervolging.
+
+**Wat zou jij doen?**  
+A. Ik volg het bevel.  
+B. Ik probeer er onderuit te komen.  
+C. Ik weiger.
+
+**Wat Sam deed:**  
+Sam weigerde en kreeg oneervol ontslag. Daarna sloot hij zich volledig aan bij de gewapende tak van het verzet.
+
+---
+
+### Situatie 4 — Je krijgt de leiding over een knokploeg  
+De groep pleegt overvallen op kantoren, gevangenissen en voert soms liquidaties uit van verraders. Je ervaring als politieman is waardevol.
+
+**Wat zou jij doen?**  
+A. Ik help achter de schermen.  
+B. Ik help mee, maar wil geen dodelijke acties.  
+C. Ik neem de leiding, onder strikte voorwaarden.
+
+**Wat Sam deed:**  
+Sam leidde knokploegen in Rotterdam en omliggende regio’s. Hij gaf in oktober 1944 het bevel dat liquidaties alleen mochten met schriftelijke toestemming van het hoofdkwartier. Volgens tijdgenoten worstelde hij zichtbaar met die verantwoordelijkheid.
+
+---
+
+### Situatie 5 — Je hoort dat verzetsleiders zijn gearresteerd  
+Je kameraad Jan van Bijnen wil een verkenning doen bij de Willem III-kazerne in Apeldoorn, waar de leiders worden vastgehouden. Er is geen uitgewerkt plan. Het gebied is zwaar bewaakt.
+
+**Wat zou jij doen?**  
+A. Ik blijf achter.  
+B. Ik wacht op een beter plan.  
+C. Ik ga mee op verkenning.
+
+**Wat Sam deed:**  
+Sam ging mee. Ze werden opgemerkt door een Duitse officier. Sam trok zijn pistool, maar het ketste. Hij werd op de vlucht doodgeschoten. Hij was 23 jaar.
+
+---
+
+### Reflectie  
+De keuzes die Sam Esmeijer maakte waren uitzonderlijk — en gevaarlijk. Niet iedereen kon of durfde zulke stappen te zetten. Vaak speelden ook angst, gezin, geloof en persoonlijke omstandigheden mee.  
+
+Wat roepen deze situaties bij jou op? Wat zou jij doen in tijden van onderdrukking?  
+Deze oefening is bedoeld om stil te staan bij moed, twijfel en verantwoordelijkheid — toen én nu.
+
+---
+
+## 🛠️ Wat bouwen we?
+
+We bouwen een **digitale, verhalende reflectietool** waarin de bezoeker vijf keuzemomenten uit het leven van Samuel Esmeijer voorgeschoteld krijgt. Na elk keuzemoment verschijnt wat Esmeijer in werkelijkheid deed, gebaseerd op historisch bronnenmateriaal. De tool is bedoeld voor educatief gebruik: op scholen, herdenkingssites of tentoonstellingen over de Tweede Wereldoorlog.
+
+De gebruiker krijgt de situaties één voor één te zien, als grote blokken tekst op een scherm. Bij elke situatie verschijnen drie grote knoppen of opties (A, B, C), waarna met een zachte overgang het "Wat deed Sam?"-gedeelte zichtbaar wordt. Er wordt geen score bijgehouden — de ervaring draait om reflectie, niet om goed of fout.
+
+De vormgeving is sober, ingetogen en historisch. We gebruiken kleuren die refereren aan oorlogsjaren: grijsgroen, vaalblauw, vergeeld papier. De typografie is strak en functioneel (bijvoorbeeld monospace of lettertype in dossierstijl). Er kunnen grafische details worden toegevoegd zoals vouwlijnen, papiertextuur of een stempel “GEHEIM”. Geen geluid, geen animaties — rust, ruimte en eerbied zijn leidend.
+
+---
+
+Laat me weten of ik dit wil omzetten in HTML/CSS (statisch), of in React als interactieve pagina met keuzes en overgangen.

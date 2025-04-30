@@ -6,7 +6,7 @@ export default function VerzetswijkSection() {
     <section className="py-20 relative bg-white text-[#333] overflow-hidden">
       {/* Luchtfoto als achtergrond voor het hele blok */}
       <div 
-        className="absolute inset-0 bg-cover bg-center opacity-20"
+        className="absolute inset-0 bg-cover bg-center opacity-30"
         style={{ backgroundImage: `url('/verzetswijk-luchtfoto.jpg')` }}
       ></div>
       

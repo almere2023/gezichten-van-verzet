@@ -9,6 +9,7 @@ import reinderFoto from '../assets/Reinder de Lange(c)OGS.jpg';
 import fransFoto from '../assets/Frans_Duwaer(c)OGS.png';
 import verzetshelderBanner from '../assets/Untitled design (2).png';
 import { motion, AnimatePresence } from 'framer-motion';
+import WhatWouldYouDo from './WhatWouldYouDo';
 
 interface StoryModalProps {
   story: Story | null;
@@ -129,6 +130,9 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
               ></iframe>
             </div>
           </div>
+
+          {/* Interactive 'What would you do?' component - alleen voor Samuel Esmeijer */}
+          {story.id === 1 && <WhatWouldYouDo />}
           
           {/* Story Content with Vintage Styling */}
           <div className="prose lg:prose-lg max-w-none prose-headings:font-['Bebas_Neue'] prose-headings:tracking-wide prose-headings:text-[#e0d9c5] prose-p:text-[#e0d9c5]/90 prose-p:font-light">
