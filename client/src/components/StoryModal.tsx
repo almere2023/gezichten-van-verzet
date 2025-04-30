@@ -64,11 +64,6 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
               </div>
               
               <div className="flex items-center text-sm bg-black/40 backdrop-blur-sm px-3 py-1 rounded-full">
-                <MapPin className="w-3 h-3 mr-1" />
-                <span>{story.location}</span>
-              </div>
-              
-              <div className="flex items-center text-sm bg-black/40 backdrop-blur-sm px-3 py-1 rounded-full">
                 <Calendar className="w-3 h-3 mr-1" />
                 <span>{story.timeframe}</span>
               </div>

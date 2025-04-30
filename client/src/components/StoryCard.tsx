@@ -1,8 +1,11 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, useAnimation, AnimatePresence } from 'framer-motion';
 import { Story } from '@shared/schema';
-import { Calendar, ChevronRight, Play, Headphones, MapPin, Clock } from 'lucide-react';
-import samuelFoto from '../assets/Samuel_Esmeijer(c)OGS.jpg';
+import { Calendar, Headphones, Clock } from 'lucide-react';
+import samuelFoto from '@assets/Samuel_Esmeijer(c)OGS.jpg';
+import helenaFoto from '@assets/Helena_Kuipers-Rietberg(c)OGS.jpg';
+import reinderFoto from '@assets/Reinder de Lange(c)OGS.jpg';
+import fransFoto from '@assets/Frans_Duwaer(c)OGS.png';
 
 interface StoryCardProps {
   story: Story;
@@ -85,17 +88,11 @@ export default function StoryCard({ story }: StoryCardProps) {
         {/* Gradient overlay with enhanced visibility */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
         
-        {/* Location badge with icon and enhanced style */}
+        {/* We remove the location badge as requested */}
+        
+        {/* Duration badge - moved to top-left since location is removed */}
         <div className="absolute top-4 left-4 z-10">
           <div className="flex items-center bg-[#FF6B00] text-white px-3 py-1 rounded-full shadow-md">
-            <MapPin className="w-3 h-3 mr-1" />
-            <span className="text-xs font-medium tracking-wide">{story.location}</span>
-          </div>
-        </div>
-        
-        {/* Duration badge */}
-        <div className="absolute top-4 right-4 z-10">
-          <div className="flex items-center bg-black/60 backdrop-blur-sm text-white px-3 py-1 rounded-full shadow-md">
             <Clock className="w-3 h-3 mr-1" />
             <span className="text-xs font-medium">{story.duration}</span>
           </div>

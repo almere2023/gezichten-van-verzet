@@ -4,6 +4,10 @@ import { Story } from '@shared/schema';
 import StoryCard from './StoryCard';
 import StoryModal from './StoryModal';
 import { ChevronDown } from 'lucide-react';
+import samuelFoto from '@assets/Samuel_Esmeijer(c)OGS.jpg';
+import helenaFoto from '@assets/Helena_Kuipers-Rietberg(c)OGS.jpg';
+import reinderFoto from '@assets/Reinder de Lange(c)OGS.jpg';
+import fransFoto from '@assets/Frans_Duwaer(c)OGS.png';
 
 interface ResistanceStoriesProps {
   stories: Story[];
