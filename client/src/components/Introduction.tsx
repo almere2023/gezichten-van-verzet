@@ -1,5 +1,9 @@
 
 import { motion } from 'framer-motion';
+import samuelImage from "@assets/Samuel_Esmeijer(c)OGS.jpg";
+import reinderdeLangeImage from "@assets/Reinder de Lange(c)OGS.jpg";
+import helenaKuipersImage from "@assets/Helena_Kuipers_Rietberg(c)OGS.jpg";
+import fransDuwaerImage from "@assets/Frans_Duwaer(c)OGS.png";
 
 export default function Introduction() {
 
@@ -18,6 +22,54 @@ export default function Introduction() {
       
       <div className="container mx-auto max-w-6xl relative z-10">
         <div className="max-w-4xl mx-auto">
+          {/* Photo collage of resistance heroes */}
+          <div className="mb-10 relative h-64 md:h-80 overflow-hidden rounded-md shadow-xl border border-[#3d3d3d]">
+            <div className="absolute w-full h-full">
+              <div className="grid grid-cols-4 gap-1 h-full">
+                <div className="relative transform hover:scale-105 transition-transform duration-500 cursor-pointer group overflow-hidden">
+                  <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#121212]/90 z-10"></div>
+                  <img src={samuelImage} alt="Samuel Esmeijer" className="h-full w-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 group-hover:scale-110" />
+                  <div className="absolute bottom-2 left-2 text-xs font-['Courier_New'] text-white/80 z-20 text-shadow">Samuel Esmeijer</div>
+                  <div className="absolute inset-0 bg-[#FF6B00]/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 mix-blend-overlay"></div>
+                </div>
+                <div className="relative transform hover:scale-105 transition-transform duration-500 cursor-pointer group overflow-hidden">
+                  <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#121212]/90 z-10"></div>
+                  <img src={reinderdeLangeImage} alt="Reinder de Lange" className="h-full w-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 group-hover:scale-110" />
+                  <div className="absolute bottom-2 left-2 text-xs font-['Courier_New'] text-white/80 z-20 text-shadow">Reinder de Lange</div>
+                  <div className="absolute inset-0 bg-[#FF6B00]/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 mix-blend-overlay"></div>
+                </div>
+                <div className="relative transform hover:scale-105 transition-transform duration-500 cursor-pointer group overflow-hidden">
+                  <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#121212]/90 z-10"></div>
+                  <img src={helenaKuipersImage} alt="Helena Kuipers-Rietberg" className="h-full w-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 group-hover:scale-110" />
+                  <div className="absolute bottom-2 left-2 text-xs font-['Courier_New'] text-white/80 z-20 text-shadow">Helena Kuipers</div>
+                  <div className="absolute inset-0 bg-[#FF6B00]/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 mix-blend-overlay"></div>
+                </div>
+                <div className="relative transform hover:scale-105 transition-transform duration-500 cursor-pointer group overflow-hidden">
+                  <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#121212]/90 z-10"></div>
+                  <img src={fransDuwaerImage} alt="Frans Duwaer" className="h-full w-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 group-hover:scale-110" />
+                  <div className="absolute bottom-2 left-2 text-xs font-['Courier_New'] text-white/80 z-20 text-shadow">Frans Duwaer</div>
+                  <div className="absolute inset-0 bg-[#FF6B00]/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 mix-blend-overlay"></div>
+                </div>
+              </div>
+            </div>
+            {/* Overlay with aged paper texture */}
+            <div className="absolute inset-0 mix-blend-overlay opacity-15 pointer-events-none" style={{ 
+              backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='500'%3E%3Cfilter id='noise'%3E%3CfeTurbulence baseFrequency='0.65' seed='0'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='500' height='500' filter='url(%23noise)' opacity='0.4'/%3E%3C/svg%3E")` 
+            }}></div>
+            
+            {/* Vintage film strip frame */}
+            <div className="absolute top-0 left-0 w-full h-8 bg-[#101010] flex items-center justify-around">
+              {[...Array(10)].map((_, i) => (
+                <div key={i} className="w-3 h-3 rounded-full border border-[#2d2d2d]"></div>
+              ))}
+            </div>
+            <div className="absolute bottom-0 left-0 w-full h-8 bg-[#101010] flex items-center justify-around">
+              {[...Array(10)].map((_, i) => (
+                <div key={i} className="w-3 h-3 rounded-full border border-[#2d2d2d]"></div>
+              ))}
+            </div>
+          </div>
+          
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -25,7 +77,7 @@ export default function Introduction() {
             transition={{ duration: 0.7 }}
           >
             {/* Typographic header with war-time feel */}
-            <div className="border-l-4 border-[#9b3a00] pl-4 mb-6">
+            <div className="border-l-4 border-[#FF6B00] pl-4 mb-6">
               <h2 className="font-['Bebas_Neue'] text-3xl md:text-4xl tracking-wide mb-2 text-[#e0d9c5] drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
                 De stemmen van verzet en vrijheid
               </h2>
