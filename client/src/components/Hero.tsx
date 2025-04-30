@@ -121,6 +121,31 @@ export default function Hero() {
                   <span className="block mt-1">die hun leven riskeerden voor vrijheid en rechtvaardigheid.</span>
                 </motion.p>
                 
+                {/* Spotify embed for the complete series */}
+                <motion.div 
+                  className="mt-10 mb-8 mx-auto max-w-xl"
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 1, duration: 0.8 }}
+                >
+                  <div className="backdrop-blur-sm bg-black/40 rounded-xl p-4 shadow-xl">
+                    <h3 className="text-center text-white text-xl font-['Bebas_Neue'] tracking-wide mb-4">
+                      BELUISTER DE VOLLEDIGE SERIE
+                    </h3>
+                    <div className="rounded-lg overflow-hidden shadow-2xl">
+                      <iframe 
+                        src="https://open.spotify.com/embed/show/0RGLvtxwswF1CVQB4INtS3?utm_source=generator" 
+                        width="100%" 
+                        height="152" 
+                        frameBorder="0" 
+                        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+                        loading="lazy"
+                        className="rounded-lg"
+                      ></iframe>
+                    </div>
+                  </div>
+                </motion.div>
+                
                 {/* Call to action button with enhanced animation */}
                 <motion.div 
                   className="flex flex-col sm:flex-row justify-center gap-5 mt-10"
@@ -130,7 +155,7 @@ export default function Hero() {
                 >
                   <Link href="#verhalen">
                     <motion.div 
-                      className="group relative overflow-hidden bg-gradient-to-r from-[hsl(var(--memorial-orange-600))] to-[hsl(var(--memorial-orange-500))] text-white font-medium py-5 px-12 rounded-lg text-center block cursor-pointer shadow-xl hover:shadow-2xl transition-all duration-300 border border-orange-400/30"
+                      className="group relative overflow-hidden bg-gradient-to-r from-[#FF6B00] to-[#FF8A3D] text-white font-medium py-5 px-12 rounded-lg text-center block cursor-pointer shadow-xl hover:shadow-2xl transition-all duration-300 border border-orange-400/30"
                       whileHover={{ scale: 1.05, y: -5 }}
                       whileTap={{ scale: 0.98 }}
                     >
@@ -138,14 +163,12 @@ export default function Hero() {
                       <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-all duration-700 ease-in-out"></span>
                       
                       <span className="relative text-xl tracking-wide inline-flex items-center">
-                        Begin met luisteren
+                        Bekijk verhalen
                         <span className="ml-2 transform group-hover:translate-x-1 transition-transform duration-300">→</span>
                       </span>
                     </motion.div>
                   </Link>
                 </motion.div>
-                
-                {/* We verwijderen de '4 Nieuwe Afleveringen' badge */}
               </motion.div>
             )}
           </AnimatePresence>

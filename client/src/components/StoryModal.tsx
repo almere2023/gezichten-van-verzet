@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { X, Clock, MapPin, Calendar } from 'lucide-react';
 import { Story } from '@shared/schema';
 import { samuelEsmeijerBio } from '../data/samuel-esmeijer-bio';
@@ -30,7 +30,10 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
   
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto p-0">
+      <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto p-0" aria-describedby="story-modal-description">
+        <DialogDescription id="story-modal-description" className="sr-only">
+          Verhaal details van {story.title}
+        </DialogDescription>
         <button 
           onClick={() => onOpenChange(false)} 
           className="absolute top-4 right-4 z-20 bg-black/70 text-white rounded-full p-1 hover:bg-black transition-colors"

@@ -110,7 +110,9 @@ export class MemStorage implements IStorage {
   
   async createMemorial(memorial: InsertMemorial & { date: Date }): Promise<Memorial> {
     const id = this.memorialCurrentId++;
-    const newMemorial: Memorial = { ...memorial, id };
+    // Ensure name is either a string or null, not undefined
+    const name = memorial.name === undefined ? null : memorial.name;
+    const newMemorial: Memorial = { ...memorial, id, name };
     this.memorialsMap.set(id, newMemorial);
     return newMemorial;
   }
@@ -346,7 +348,9 @@ export class MemStorage implements IStorage {
   // Helper method for adding a memorial
   private addMemorial(memorialData: Omit<Memorial, 'id'>): void {
     const id = this.memorialCurrentId++;
-    const memorial: Memorial = { ...memorialData, id };
+    // Ensure name is either a string or null, not undefined
+    const name = memorialData.name === undefined ? null : memorialData.name;
+    const memorial: Memorial = { ...memorialData, id, name };
     this.memorialsMap.set(id, memorial);
   }
   
