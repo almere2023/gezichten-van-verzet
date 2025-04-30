@@ -1,0 +1,112 @@
+⚙️ 20 CSS-stijlideeën die WOII uitstralen (zonder olijfgroen)
+Typemachine-effect (animatie)
+
+css
+Kopiëren
+Bewerken
+@keyframes typewriter {
+  from { width: 0 }
+  to { width: 100% }
+}
+.typewriter-text {
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 3px solid black;
+  animation: typewriter 4s steps(40) 1s forwards;
+}
+→ Voor quotes uit dagboeken, orders of krantenkoppen.
+
+Verweerde papierrand (via SVG of clip-path)
+→ Geef elementen een torn paper-look met clip-path of mask-image, zoals van een afgeknipte verzetsflyer.
+
+Zwart-wit met korrel (via filter + grain-overlay)
+→ Voeg een korrelig filter toe met filter: grayscale(100%) + semi-transparante PNG-overlay (film grain).
+
+Rode accenten zoals waarschuwingen of stempels
+→ Denk aan roodwas-stempels of stempelteksten:
+color: #8B0000; font-family: 'Staatliches'; text-transform: uppercase;
+
+Tikkende morsecode-animatie voor details
+→ Kleine dot-animaties om informatie als gecodeerde tekst te tonen.
+
+Gebruikte fonts
+
+Bebas Neue of Oswald: voor koppen met autoriteit
+
+Special Elite: typewriter
+
+UnifrakturCook: Duits schrift
+
+Cinzel: klassiek/formeel (voor herdenkingsstijl)
+
+IM Fell English SC: oud-drukwerk
+
+Papiertextuur als achtergrond
+→ Gebruik een herhalend background-image met oud papier of kaartmateriaal.
+
+Oude militaire kaarten in de layout
+→ Bijvoorbeeld als section background, half-transparant over tekst gelegd.
+
+Afscherm-effect (lichtflitsen bij bombardementen)
+→ Gebruik keyframes om witflitsen of 'interference' in beeld te brengen.
+
+Kader met tekst als censuurlabel
+
+css
+Kopiëren
+Bewerken
+.censored {
+  border: 3px solid red;
+  background-color: #000;
+  color: #fff;
+  font-family: monospace;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  padding: 4px;
+}
+Layout: kolommen als oude kranten
+→ Gebruik CSS grid of flexbox voor een krant- of rapportage-indeling.
+
+Gloeiende alarmlicht-animatie (rood)
+
+css
+Kopiëren
+Bewerken
+@keyframes blink {
+  0% { background-color: #300; }
+  50% { background-color: #f00; }
+  100% { background-color: #300; }
+}
+.alarm {
+  animation: blink 1s infinite;
+}
+Metaalachtige knoppen of UI (stalen look)
+→ Gebruik linear-gradient, box-shadow en border om staal of metaal na te bootsen.
+
+Vernietigde tekst (gescheurd of verschroeid effect)
+→ Maak gebruik van letter-spreiding, onregelmatigheid (rotate, transform), of combineer met JS voor random verdwijning.
+
+Audio-interactie
+→ Voeg CSS-gestuurde interacties toe die radio-interferentie of morse simuleren met geluid (via JS gecombineerd).
+
+Propaganda/posterachtige headlines
+→ Dikke fonts in diagonale positionering met heldere kleuren: zwart, wit, rood.
+
+Fotolijsten met witte randen en scheve positionering
+→ Alsof foto's met plakband op een muur hangen.
+
+Doorstrepingen / gecensureerde tekst
+
+css
+Kopiëren
+Bewerken
+.censorship {
+  text-decoration: line-through;
+  color: #333;
+  background-color: #000;
+}
+Veldpost-sjablonen (formulieren met gestippelde lijnen)
+→ Gebruik border-bottom: 1px dotted #000; voor invulvelden.
+
+Witte kaarten met bloedvlekken of vlekken-effect
+→ Plaats PNG-overlays of gebruik mix-blend-mode: multiply; met subtiele rode tinten.

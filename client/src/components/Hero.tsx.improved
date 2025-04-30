@@ -1,0 +1,222 @@
+import { Link } from 'wouter';
+import { motion, AnimatePresence } from 'framer-motion';
+import { useState, useEffect } from 'react';
+import verzetswijkImage from '@assets/Verzetswijk_achterzijde.png';
+
+export default function Hero() {
+  const [isVisible, setIsVisible] = useState(false);
+  
+  useEffect(() => {
+    setIsVisible(true);
+  }, []);
+
+  return (
+    <section className="relative text-white overflow-hidden h-screen">
+      {/* Base dark background */}
+      <div className="absolute inset-0 bg-black z-0"></div>
+      
+      {/* Film grain effect for vintage look */}
+      <div className="absolute inset-0 z-[1] opacity-30 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJhIiB4PSIwIiB5PSIwIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjc1IiBzdGl0Y2hUaWxlcz0ic3RpdGNoIi8+PGZlQ29sb3JNYXRyaXggdHlwZT0ic2F0dXJhdGUiIHZhbHVlcz0iMCIvPjwvZmlsdGVyPjxwYXRoIGZpbHRlcj0idXJsKCNhKSIgb3BhY2l0eT0iLjA1IiBkPSJNMCAwaDMwMHYzMDBIMHoiLz48L3N2Zz4=')]"></div>
+      
+      {/* Full-screen background with dramatic effect */}
+      <motion.div 
+        className="absolute inset-0 w-full h-full z-[2]"
+        initial={{ scale: 1.2, opacity: 0 }}
+        animate={{ scale: 1.0, opacity: 1 }}
+        transition={{ duration: 2, ease: "easeOut" }}
+      >
+        <img 
+          src={verzetswijkImage}
+          alt="Gezichten van Verzet - Verzetsheldenportret"
+          className="w-full h-full object-cover brightness-90 contrast-110 grayscale"
+        />
+        
+        {/* Dramatic lighting overlay with better readability */}
+        <motion.div 
+          className="absolute inset-0 bg-gradient-to-r from-black via-[rgba(0,0,0,0.85)] to-transparent"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 0.85 }}
+          transition={{ duration: 2 }}
+        ></motion.div>
+        
+        {/* Additional vignette for cinematic look */}
+        <div className="absolute inset-0 box-border bg-[radial-gradient(ellipse_at_center,_transparent_0%,_rgba(0,0,0,0.6)_80%)]"></div>
+      </motion.div>
+      
+      {/* Cinematic light beams */}
+      <motion.div 
+        className="absolute inset-0 z-[3] pointer-events-none opacity-30"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 0.3 }}
+        transition={{ delay: 1, duration: 2 }}
+      >
+        <div className="absolute top-0 left-1/4 w-[600px] h-[80vh] bg-gradient-to-b from-blue-500/10 via-blue-500/5 to-transparent skew-x-12 transform -rotate-12 blur-2xl"></div>
+        <div className="absolute top-0 right-1/4 w-[500px] h-[90vh] bg-gradient-to-b from-orange-500/10 via-orange-500/5 to-transparent skew-x-12 transform rotate-12 blur-2xl"></div>
+      </motion.div>
+
+      {/* Content container */}
+      <div className="container max-w-6xl h-full mx-auto px-6 md:px-8 lg:px-12 flex items-center justify-center relative z-[5]">
+        <div className="w-full md:w-4/5 lg:w-4/5 text-center">
+          <AnimatePresence>
+            {isVisible && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 1 }}
+              >
+                {/* Vintage stamp using new suggestion */}
+                <motion.div
+                  className="absolute right-0 top-0 md:right-20 md:top-20 rotate-12 opacity-70"
+                  initial={{ opacity: 0, scale: 0.8, rotate: 20 }}
+                  animate={{ opacity: 0.7, scale: 1, rotate: 12 }}
+                  transition={{ delay: 1.2, duration: 0.8 }}
+                >
+                  <div className="border-4 border-[#8B0000]/70 bg-white/5 rounded-md p-3 relative">
+                    <div className="text-[#e0d9c5] text-center">
+                      <div className="text-sm font-['Special_Elite'] tracking-wide font-bold">1940-1945</div>
+                      <div className="text-xs my-1 border-t border-b border-[#8B0000]/50 py-1 px-2 font-['Staatliches'] text-[#8B0000]">BEZET NEDERLAND</div>
+                    </div>
+                  </div>
+                </motion.div>
+                
+                {/* Cinematic title with staggered reveal */}
+                <motion.div 
+                  className="overflow-hidden mb-10"
+                  initial={{ y: 50 }}
+                  animate={{ y: 0 }}
+                  transition={{ delay: 0.3, duration: 1 }}
+                >
+                  <h1 className="px-4 text-center">
+                    <motion.div
+                      className="mb-3 inline-block"
+                      initial={{ opacity: 0, y: 100 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.4, duration: 0.8 }}
+                    >
+                      <span className="inline-block font-['Bebas_Neue'] text-5xl sm:text-6xl md:text-8xl lg:text-9xl tracking-tight leading-[0.9] text-white drop-shadow-[0_5px_15px_rgba(255,255,255,0.2)]">GEZICHTEN VAN</span>
+                    </motion.div>
+                    
+                    <motion.div 
+                      className="block mt-0"
+                      initial={{ opacity: 0, y: 100 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.6, duration: 0.8 }}
+                    >
+                      <span className="inline-block font-['Bebas_Neue'] text-5xl sm:text-6xl md:text-8xl lg:text-9xl tracking-tight leading-[0.9] text-[#8B0000] drop-shadow-[0_5px_20px_rgba(139,0,0,0.35)]">VERZET</span>
+                    </motion.div>
+                    
+                    <motion.div 
+                      className="w-32 h-2 bg-gradient-to-r from-[#8B0000] to-[#FF6B00] mx-auto rounded-full mt-5 relative overflow-hidden"
+                      initial={{ width: 0, opacity: 0 }}
+                      animate={{ width: "10rem", opacity: 1 }}
+                      transition={{ delay: 1.0, duration: 1.2 }}
+                    >
+                      <motion.div
+                        className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/40 to-transparent"
+                        animate={{ x: ['-100%', '100%'] }}
+                        transition={{ repeat: Infinity, duration: 2, ease: "easeInOut", repeatDelay: 0.5 }}
+                      />
+                    </motion.div>
+                  </h1>
+                </motion.div>
+                
+                {/* Verweerde papierrand en tikkende morsecode-animatie */}
+                <motion.div 
+                  className="relative max-w-xl mx-auto mb-8 overflow-hidden"
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.8, duration: 0.8 }}
+                >
+                  {/* Verweerde papier textuur */}
+                  <div className="absolute inset-0 -m-4 bg-[#e0d9c5]/5 rounded-sm z-[-1] border border-[#e0d9c5]/10"></div>
+                  
+                  {/* Typemachine effect */}
+                  <div className="font-['Special_Elite'] text-lg sm:text-xl md:text-2xl text-white/90 leading-relaxed py-4 overflow-hidden whitespace-nowrap border-r-4 border-white/80 typewriter-text">
+                    Een podcast over moedige Nederlandse verzetsstrijders 
+                  </div>
+                </motion.div>
+                
+                {/* Quote met censuur-effect */}
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 1, delay: 1.5 }}
+                  className="mb-8 pt-4 max-w-xl mx-auto"
+                >
+                  <div className="censored inline-block px-6 py-2 border-2 border-[#8B0000] bg-black/30 text-white/80 font-['Courier'] text-sm md:text-base uppercase tracking-wider">
+                    In tijden van onderdrukking is stilte geen optie
+                  </div>
+                </motion.div>
+                
+                {/* Call to action button with enhanced animation */}
+                <motion.div 
+                  className="flex flex-col sm:flex-row justify-center gap-5 mt-10"
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 1, duration: 0.8 }}
+                >
+                  <Link href="#verhalen">
+                    <motion.div 
+                      className="group relative overflow-hidden bg-[#8B0000] text-white font-medium py-5 px-12 rounded-sm text-center block cursor-pointer shadow-xl hover:shadow-2xl transition-all duration-300 border border-white/20"
+                      whileHover={{ scale: 1.05, y: -5 }}
+                      whileTap={{ scale: 0.98 }}
+                    >
+                      {/* Aged paper texture overlay */}
+                      <div className="absolute inset-0 opacity-10 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIj48ZmlsdGVyIGlkPSJhIj48ZmVUdXJidWxlbmNlIGJhc2VGcmVxdWVuY3k9Ii4yIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIiB0eXBlPSJmcmFjdGFsTm9pc2UiLz48ZmVEaWZmdXNlTGlnaHRpbmcgbGlnaHRpbmctY29sb3I9IiNmZmYiIHJlc3VsdD0iZGlmZnVzZSIgc3VyZmFjZVNjYWxlPSIxIj48ZmVEaXN0YW50TGlnaHQgYXppbXV0aD0iNDUiIGVsZXZhdGlvbj0iMzUiLz48L2ZlRGlmZnVzZUxpZ2h0aW5nPjxmZUNvbXBvc2l0ZSBpbj0iZGlmZnVzZSIgaW4yPSJTb3VyY2VHcmFwaGljIiBrMT0iMSIgazI9IjAiIGszPSIwIiBrND0iMCIgb3BlcmF0b3I9ImFyaXRobWV0aWMiIHJlc3VsdD0iY29tcG9zaXRlIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsdGVyPSJ1cmwoI2EpIiBvcGFjaXR5PSIuMSIvPjwvc3ZnPg==')]"></div>
+                      
+                      {/* Button hover effect - light sweep */}
+                      <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-all duration-700 ease-in-out"></span>
+                      
+                      {/* Tikkende morsecode-animatie */}
+                      <span className="absolute top-0 left-0 w-1 h-1 bg-white/80 rounded-full animate-morse"></span>
+                      
+                      <span className="relative text-xl tracking-wide inline-flex items-center font-['Staatliches']">
+                        BEKIJK VERHALEN
+                        <span className="ml-2 transform group-hover:translate-x-1 transition-transform duration-300">→</span>
+                      </span>
+                    </motion.div>
+                  </Link>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      </div>
+      
+      {/* Enhanced scroll indicator met scherpere stijl */}
+      <motion.div 
+        className="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex flex-col items-center z-10"
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 2, duration: 1 }}
+      >
+        <span className="text-white/90 text-sm font-['Special_Elite'] mb-2 tracking-wide">SCROLL NAAR BENEDEN</span>
+        <motion.div 
+          className="w-8 h-16 border-2 border-white/50 rounded-full flex justify-center p-2"
+          animate={{ y: [0, 10, 0] }}
+          transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
+        >
+          <motion.div 
+            className="w-2 h-3 bg-white/90 rounded-full"
+            animate={{ y: [0, 8, 0] }}
+            transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
+          />
+        </motion.div>
+      </motion.div>
+      
+      {/* Film frame flicker effect - met lagere z-index */}
+      <motion.div 
+        className="absolute inset-0 bg-black pointer-events-none z-[5]"
+        animate={{ opacity: [0, 0.02, 0, 0.01, 0] }}
+        transition={{ repeat: Infinity, duration: 10, times: [0, 0.2, 0.3, 0.35, 0.4] }}
+      />
+      
+      {/* Afscherm-effect (lichtflitsen bij bombardementen) */}
+      <motion.div 
+        className="absolute inset-0 bg-white pointer-events-none z-[4] opacity-0"
+        animate={{ opacity: [0, 0.05, 0, 0.02, 0] }}
+        transition={{ repeat: Infinity, duration: 15, times: [0, 0.01, 0.011, 0.012, 0.02], delay: 5 }}
+      />
+    </section>
+  );
+}
