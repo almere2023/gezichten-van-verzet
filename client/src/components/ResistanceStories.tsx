@@ -140,7 +140,7 @@ export default function ResistanceStories({ stories }: ResistanceStoriesProps) {
                 {infiniteStories.map((story, index) => (
                   <div 
                     key={`${story.id}-${index}`} 
-                    className="flex-[0_0_85%] min-w-0 pl-4 first:pl-0"
+                    className="flex-[0_0_90%] min-w-0 pl-4 first:pl-0 py-4"
                     onClick={() => {
                       setSelectedStory(story);
                       setModalOpen(true);
