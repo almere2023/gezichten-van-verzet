@@ -31,10 +31,24 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
   
   if (!story) return null;
   
-  // URL voor de Spotify embed (algemene serie show)
-  const spotifyShowUrl = "https://open.spotify.com/embed/show/0RGLvtxwswF1CVQB4INtS3?utm_source=generator";
-  // We gebruiken nu alleen de show URL ipv episodes
-  const spotifyEpisodeUrl = spotifyShowUrl;
+  // URLs voor specifieke Spotify episodess
+  let spotifyEpisodeUrl;
+  if (story.id === 1) {
+    // Samuel Esmeijer episode
+    spotifyEpisodeUrl = "https://open.spotify.com/embed/episode/3vPzQ62KpLWkzNLPynHYkq?utm_source=generator";
+  } else if (story.id === 2) {
+    // Reinder de Lange episode
+    spotifyEpisodeUrl = "https://open.spotify.com/embed/episode/0EQGFUu6cQJaHPeVscBhrq?utm_source=generator";
+  } else if (story.id === 3) {
+    // Helena Kuipers-Rietberg episode
+    spotifyEpisodeUrl = "https://open.spotify.com/embed/episode/68V2HhGfTjHdNK9KwQAQPi?utm_source=generator";
+  } else if (story.id === 4) {
+    // Frans Duwaer episode
+    spotifyEpisodeUrl = "https://open.spotify.com/embed/episode/1nLkWLJuge2hEdSLiKj6Md?utm_source=generator";
+  } else {
+    // Fallback naar de algemene show
+    spotifyEpisodeUrl = "https://open.spotify.com/embed/show/0RGLvtxwswF1CVQB4INtS3?utm_source=generator";
+  }
   
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -117,17 +131,36 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
               <Headphones className="ml-2 text-[#FF6B00]" size={20} />
             </h3>
             
-            <div className="bg-[#242424] border border-[#3d3d3d] rounded-sm overflow-hidden p-5 transition-all duration-300 hover:bg-[#2a2a2a]">
-              <iframe 
-                src={spotifyEpisodeUrl}
-                width="100%" 
-                height="152" 
-                frameBorder="0" 
-                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
-                loading="lazy"
-                title="Gezichten van Verzet Podcast"
-                className="rounded-md w-full"
-              ></iframe>
+            <div className="bg-[#1a1a1a] border border-[#3d3d3d] rounded-sm overflow-hidden p-5 transition-all duration-300 hover:shadow-[0_0_20px_rgba(155,58,0,0.15)]">
+              <div className="relative">
+                {/* Decoratieve elementen voor de player */}
+                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#1a1a1a] via-[#FF6B00]/30 to-[#1a1a1a]"></div>
+                <div className="absolute -left-5 top-0 bottom-0 w-1 bg-gradient-to-b from-[#1a1a1a] via-[#FF6B00]/30 to-[#1a1a1a]"></div>
+                
+                <iframe 
+                  src={spotifyEpisodeUrl}
+                  width="100%" 
+                  height="180" 
+                  frameBorder="0" 
+                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+                  loading="lazy"
+                  title="Gezichten van Verzet Podcast"
+                  className="rounded-none w-full"
+                  style={{ colorScheme: 'dark' }}
+                ></iframe>
+              </div>
+              
+              {/* URL backup link voor als iframe niet werkt */}
+              <div className="mt-2 text-center">
+                <a 
+                  href={spotifyEpisodeUrl.replace('/embed/', '/').split('?')[0]}
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="text-xs font-['Courier_New'] text-[#FF6B00] hover:text-[#e0d9c5] transition-colors duration-300"
+                >
+                  Luister direct op Spotify als de player niet laadt
+                </a>
+              </div>
             </div>
           </div>
 

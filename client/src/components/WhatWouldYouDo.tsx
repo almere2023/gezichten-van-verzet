@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight, Check, HelpCircle, Award, FileBadge2, BookOpen, ArrowRightCircle } from 'lucide-react';
 
 // Typen voor het keuze verhaal
 type Choice = {
@@ -106,13 +106,36 @@ export default function WhatWouldYouDo() {
   const situation = situations[currentSituation];
 
   return (
-    <div className="mt-10 mb-10">
+    <div className="mt-10 mb-14">
       <div className="relative">
         {/* Title with styling that matches the story modal */}
-        <h2 className="relative text-2xl sm:text-3xl font-['Bebas_Neue'] tracking-wide mb-6 inline-block border-b border-[#9b3a00]/50 pb-1">
-          <span className="relative z-10">Wat zou jij hebben gedaan?</span>
-          <div className="absolute left-0 bottom-0 w-[30%] h-1.5 bg-[#9b3a00]/30 -z-10 translate-y-1 transition-all"></div>
-        </h2>
+        <div className="flex justify-between items-end mb-6">
+          <div className="relative">
+            <div className="flex items-center">
+              <FileBadge2 className="text-[#FF6B00] mr-2" size={24} />
+              <h2 className="relative text-2xl sm:text-3xl font-['Bebas_Neue'] tracking-wide inline-block">
+                <span className="relative z-10">Wat zou jij hebben gedaan?</span>
+              </h2>
+            </div>
+            <div className="absolute -bottom-2 left-0 w-full h-0.5 bg-[#FF6B00]/30"></div>
+          </div>
+          
+          {/* Voortgangsindicator */}
+          {!completed && (
+            <div className="hidden sm:flex items-center space-x-1">
+              {situations.map((s, index) => (
+                <div 
+                  key={s.id} 
+                  className={`w-2 h-2 rounded-full ${currentSituation === index 
+                    ? 'bg-[#FF6B00]' 
+                    : index < currentSituation 
+                      ? 'bg-[#9b3a00]/70' 
+                      : 'bg-[#3d3d3d]'}`}
+                />
+              ))}
+            </div>
+          )}
+        </div>
         
         {/* Classified stamp styling */}
         <div className="absolute -top-4 right-5 rotate-12 z-10 hidden md:block">
@@ -124,59 +147,82 @@ export default function WhatWouldYouDo() {
         </div>
       </div>
 
-      <div className="bg-[#242424] border border-[#3d3d3d] rounded-sm overflow-hidden transition-all duration-300 hover:bg-[#2a2a2a] p-0">
+      <div className="bg-[#242424] border border-[#3d3d3d] rounded-sm overflow-hidden transition-all duration-300 hover:shadow-[0_0_20px_rgba(155,58,0,0.15)] p-0 relative">
+        {/* Decoratieve elementen */}
+        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#242424] via-[#FF6B00]/30 to-[#242424]"></div>
+        <div className="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-[#242424] via-[#FF6B00]/30 to-[#242424]"></div>
+        
         {/* Paper texture overlay */}
         <div className="absolute inset-0 opacity-5 mix-blend-overlay bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIj48ZmlsdGVyIGlkPSJhIj48ZmVUdXJidWxlbmNlIGJhc2VGcmVxdWVuY3k9Ii4yIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIiB0eXBlPSJmcmFjdGFsTm9pc2UiLz48ZmVEaWZmdXNlTGlnaHRpbmcgbGlnaHRpbmctY29sb3I9IiNmZmYiIHJlc3VsdD0iZGlmZnVzZSIgc3VyZmFjZVNjYWxlPSIxIj48ZmVEaXN0YW50TGlnaHQgYXppbXV0aD0iNDUiIGVsZXZhdGlvbj0iMzUiLz48L2ZlRGlmZnVzZUxpZ2h0aW5nPjxmZUNvbXBvc2l0ZSBpbj0iZGlmZnVzZSIgaW4yPSJTb3VyY2VHcmFwaGljIiBrMT0iMSIgazI9IjAiIGszPSIwIiBrND0iMCIgb3BlcmF0b3I9ImFyaXRobWV0aWMiIHJlc3VsdD0iY29tcG9zaXRlIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsdGVyPSJ1cmwoI2EpIiBvcGFjaXR5PSIuMSIvPjwvc3ZnPg==')]"></div>
         
         {!completed ? (
-          <div className="p-6">
-            {/* Situatieblok met oorlogsthema */}
-            <div className="mb-6">
-              <h3 className="text-[#FF6B00] font-['Bebas_Neue'] text-xl mb-2 flex items-center relative group">
-                <div className="mr-3 text-sm px-1.5 py-0.5 border border-[#FF6B00]/30 font-mono">
-                  {situation.id}/5
+          <div className="p-8">
+            {/* Situatieblok met verbeterd oorlogsthema */}
+            <div className="mb-8">
+              <div className="flex items-center mb-4">
+                <div className="h-10 w-10 flex items-center justify-center bg-[#1a1a1a] border border-[#FF6B00]/50 text-[#FF6B00] font-['Bebas_Neue'] text-lg mr-3">
+                  {situation.id}
                 </div>
-                <span>{situation.title}</span>
-                <div className="absolute left-0 bottom-0 w-full scale-x-0 h-0.5 bg-[#FF6B00]/30 -z-10 translate-y-1 group-hover:scale-x-100 transition-transform origin-left"></div>
-              </h3>
-              <p className="text-[#e0d9c5]/90 font-['Courier_New'] leading-relaxed">
-                {situation.description}
-              </p>
+                <h3 className="text-[#FF6B00] font-['Bebas_Neue'] text-xl flex-1 relative group">
+                  <span>{situation.title}</span>
+                  <div className="absolute left-0 bottom-0 w-[50%] h-0.5 bg-[#9b3a00]/20"></div>
+                </h3>
+              </div>
+              
+              <div className="relative">
+                <div className="absolute top-0 left-0 w-1 h-full bg-[#3d3d3d]"></div>
+                <p className="text-[#e0d9c5]/90 font-['Courier_New'] leading-relaxed pl-6">
+                  {situation.description}
+                </p>
+              </div>
             </div>
 
-            {/* Keuzes tonen */}
+            {/* Keuzes met verbeterde styling */}
             <div className="my-8">
-              <h4 className="text-[#e0d9c5] font-['Bebas_Neue'] mb-4 tracking-wide text-lg border-b border-[#3d3d3d] pb-2">
-                Wat zou jij doen?
-              </h4>
+              <div className="flex items-center mb-4">
+                <HelpCircle className="h-4 w-4 text-[#FF6B00] mr-2" />
+                <h4 className="text-[#e0d9c5] font-['Bebas_Neue'] tracking-wide text-lg">
+                  Wat zou jij doen?
+                </h4>
+              </div>
 
               <div className="space-y-3">
                 {situation.choices.map((choice) => (
-                  <button
+                  <motion.button
                     key={choice.id}
                     onClick={() => handleChoiceSelect(choice.id)}
                     disabled={showResponse}
-                    className={`w-full text-left p-4 border transition-all duration-300 hover:border-[#9b3a00] font-['Courier_New'] flex items-center group
+                    whileHover={{ scale: 1.005, transition: { duration: 0.2 } }}
+                    className={`w-full text-left p-5 border transition-all duration-300 font-['Courier_New'] flex items-center group rounded-sm relative overflow-hidden
                       ${selectedChoice === choice.id 
-                        ? 'bg-[#9b3a00]/20 border-[#9b3a00] text-[#e0d9c5]' 
-                        : 'border-[#3d3d3d] text-[#e0d9c5]/80 hover:bg-[#2d2d2d]'}
-                      ${showResponse && selectedChoice !== choice.id ? 'opacity-50' : ''}
+                        ? 'bg-[#1a1a1a] border-[#FF6B00] text-[#e0d9c5]' 
+                        : 'border-[#3d3d3d] text-[#e0d9c5]/80 hover:bg-[#1a1a1a] hover:border-[#FF6B00]/50'}
+                      ${showResponse && selectedChoice !== choice.id ? 'opacity-40' : ''}
                     `}
                   >
-                    <div className={`w-6 h-6 flex items-center justify-center mr-3 text-xs border transition-all
+                    {/* Decoratieve achtergrond voor geselecteerde keuze */}
+                    {selectedChoice === choice.id && (
+                      <div className="absolute inset-0 bg-[#FF6B00]/5 pointer-events-none"></div>
+                    )}
+                    
+                    <div className={`min-w-8 h-8 flex items-center justify-center mr-4 text-sm border-2 transition-all font-['Bebas_Neue']
                       ${selectedChoice === choice.id 
-                        ? 'border-[#9b3a00] bg-[#9b3a00]/30 text-[#FF6B00]' 
-                        : 'border-[#3d3d3d] group-hover:border-[#9b3a00]/50'}
+                        ? 'border-[#FF6B00] bg-[#FF6B00]/20 text-[#FF6B00]' 
+                        : 'border-[#3d3d3d] group-hover:border-[#FF6B00]/50 group-hover:text-[#FF6B00]'}
                     `}>
                       {choice.id.slice(-1)}
                     </div>
-                    {choice.text}
-                  </button>
+                    <span className="flex-1">{choice.text}</span>
+                    
+                    {selectedChoice === choice.id && (
+                      <Check className="h-5 w-5 text-[#FF6B00] ml-2" />
+                    )}
+                  </motion.button>
                 ))}
               </div>
             </div>
 
-            {/* Sam's reactie tonen na een keuze */}
+            {/* Sam's reactie met verbeterde styling */}
             <AnimatePresence>
               {showResponse && (
                 <motion.div
@@ -184,45 +230,74 @@ export default function WhatWouldYouDo() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 20 }}
                   transition={{ duration: 0.5 }}
-                  className="my-8 border-l-4 border-[#FF6B00] pl-4 py-2 bg-[#1a1a1a]"
+                  className="mt-10 mb-4 relative"
                 >
-                  <h4 className="text-[#e0d9c5] font-['Bebas_Neue'] mb-3 tracking-wide flex items-center">
-                    <span className="text-[#FF6B00] mr-2">→</span>
-                    Wat Sam deed:
-                  </h4>
-                  <p className="text-[#e0d9c5]/90 font-['Courier_New'] leading-relaxed">
-                    {situation.samResponse}
-                  </p>
+                  {/* Decoratieve lijn tussen de keuze en het antwoord */}
+                  <div className="absolute top-0 left-1/2 -translate-x-1/2 w-16 h-8 border-l-2 border-b-2 border-[#3d3d3d]"></div>
+                  
+                  <div className="bg-[#1a1a1a] border border-[#3d3d3d] p-6 rounded-sm mt-8">
+                    <div className="flex items-center mb-3">
+                      <Award className="text-[#FF6B00] mr-2" size={20} />
+                      <h4 className="text-[#e0d9c5] font-['Bebas_Neue'] tracking-wide text-lg flex-1">
+                        Wat Samuel deed:
+                      </h4>
+                    </div>
+                    
+                    <div className="relative pl-6 mb-6">
+                      <div className="absolute top-0 left-0 w-1 h-full bg-[#FF6B00]/50"></div>
+                      <p className="text-[#e0d9c5]/90 font-['Courier_New'] leading-relaxed">
+                        {situation.samResponse}
+                      </p>
+                    </div>
 
-                  <button 
-                    onClick={handleNext}
-                    className="mt-4 flex items-center text-[#FF6B00] text-sm font-['Courier_New'] group transition-all duration-300 hover:text-[#e0d9c5]"
-                  >
-                    <span>{currentSituation === situations.length - 1 ? 'Afronden' : 'Volgende situatie'}</span>
-                    <ChevronRight className="w-4 h-4 ml-1 transition-transform group-hover:translate-x-1" />
-                  </button>
+                    <div className="flex justify-end">
+                      <motion.button 
+                        onClick={handleNext}
+                        whileHover={{ scale: 1.05 }}
+                        className="flex items-center text-[#e0d9c5] bg-[#9b3a00]/20 border border-[#FF6B00]/50 py-2 px-4 rounded-sm group transition-colors duration-300 hover:bg-[#9b3a00]/40"
+                      >
+                        <span className="text-sm font-['Courier_New']">
+                          {currentSituation === situations.length - 1 ? 'Afronden' : 'Volgende situatie'}
+                        </span>
+                        <ArrowRightCircle className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
+                      </motion.button>
+                    </div>
+                  </div>
                 </motion.div>
               )}
             </AnimatePresence>
           </div>
         ) : (
-          <div className="p-6">
-            <h3 className="text-[#FF6B00] font-['Bebas_Neue'] text-xl mb-4">Reflectie</h3>
-            <p className="text-[#e0d9c5]/90 font-['Courier_New'] leading-relaxed mb-4">
-              De keuzes die Sam Esmeijer maakte waren uitzonderlijk — en gevaarlijk. Niet iedereen kon of durfde zulke stappen te zetten. Vaak speelden ook angst, gezin, geloof en persoonlijke omstandigheden mee.
-            </p>
-            <p className="text-[#e0d9c5]/90 font-['Courier_New'] leading-relaxed mb-6">
-              Wat roepen deze situaties bij jou op? Wat zou jij doen in tijden van onderdrukking?
-              Deze oefening is bedoeld om stil te staan bij moed, twijfel en verantwoordelijkheid — toen én nu.
-            </p>
+          <div className="p-8">
+            <div className="flex items-center mb-4">
+              <BookOpen className="text-[#FF6B00] mr-2" size={20} />
+              <h3 className="text-[#FF6B00] font-['Bebas_Neue'] text-xl relative">
+                <span>Reflectie</span>
+                <div className="absolute left-0 bottom-0 w-[50%] h-0.5 bg-[#9b3a00]/20"></div>
+              </h3>
+            </div>
             
-            <button 
-              onClick={handleReset}
-              className="mt-2 flex items-center text-[#FF6B00] text-sm font-['Courier_New'] group transition-all duration-300 hover:text-[#e0d9c5]"
-            >
-              <span>Opnieuw beginnen</span>
-              <ChevronRight className="w-4 h-4 ml-1 transition-transform group-hover:translate-x-1" />
-            </button>
+            <div className="relative pl-6 mb-6">
+              <div className="absolute top-0 left-0 w-1 h-full bg-[#3d3d3d]"></div>
+              <p className="text-[#e0d9c5]/90 font-['Courier_New'] leading-relaxed mb-4">
+                De keuzes die Sam Esmeijer maakte waren uitzonderlijk — en gevaarlijk. Niet iedereen kon of durfde zulke stappen te zetten. Vaak speelden ook angst, gezin, geloof en persoonlijke omstandigheden mee.
+              </p>
+              <p className="text-[#e0d9c5]/90 font-['Courier_New'] leading-relaxed mb-4">
+                Wat roepen deze situaties bij jou op? Wat zou jij doen in tijden van onderdrukking?
+                Deze oefening is bedoeld om stil te staan bij moed, twijfel en verantwoordelijkheid — toen én nu.
+              </p>
+            </div>
+            
+            <div className="flex justify-end">
+              <motion.button 
+                onClick={handleReset}
+                whileHover={{ scale: 1.05 }}
+                className="flex items-center text-[#e0d9c5] bg-[#9b3a00]/20 border border-[#FF6B00]/50 py-2 px-4 rounded-sm group transition-colors duration-300 hover:bg-[#9b3a00]/40"
+              >
+                <span className="text-sm font-['Courier_New']">Opnieuw beginnen</span>
+                <ArrowRightCircle className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
+              </motion.button>
+            </div>
           </div>
         )}
       </div>
