@@ -28,7 +28,7 @@
     blink 1s ease-in-out infinite;
 }
 
-/* Film flicker animation */
+/* Film flicker animation - Disabled due to issues with fading 
 @keyframes filmFlicker {
   0%, 100% { opacity: 0; }
   10%, 90% { opacity: 0.01; }
@@ -36,9 +36,11 @@
   30%, 50%, 70% { opacity: 0.02; }
   40%, 60% { opacity: 0.01; }
 }
+*/
 
 .film-flicker {
-  animation: filmFlicker 10s infinite;
+  /* animation: filmFlicker 10s infinite; */
+  opacity: 0 !important;
   pointer-events: none;
 }
 
