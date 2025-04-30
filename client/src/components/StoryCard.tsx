@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { motion, useAnimation, AnimatePresence } from 'framer-motion';
 import { Story } from '@shared/schema';
 import { Calendar, ChevronRight, Play, Headphones, MapPin, Clock } from 'lucide-react';
+import samuelFoto from '../assets/Samuel_Esmeijer(c)OGS.jpg';
 
 interface StoryCardProps {
   story: Story;
@@ -75,7 +76,7 @@ export default function StoryCard({ story }: StoryCardProps) {
           variants={imageVariants}
         >
           <img 
-            src={story.imageUrl} 
+            src={story.id === 1 ? samuelFoto : story.imageUrl} 
             alt={story.title} 
             className="w-full h-full object-cover object-top"
           />

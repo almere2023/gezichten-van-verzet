@@ -3,6 +3,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { X, Clock, MapPin, Calendar } from 'lucide-react';
 import { Story } from '@shared/schema';
 import { samuelEsmeijerBio } from '../data/samuel-esmeijer-bio';
+import samuelFoto from '../assets/Samuel_Esmeijer(c)OGS.jpg';
 
 interface StoryModalProps {
   story: Story | null;
@@ -43,7 +44,7 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
         
         <div className="relative h-60 sm:h-80 overflow-hidden">
           <img 
-            src={story.imageUrl}
+            src={story.id === 1 ? samuelFoto : story.imageUrl}
             alt={story.title}
             className="w-full h-full object-cover object-top"
           />
