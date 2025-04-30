@@ -2,9 +2,6 @@ import { useState, useEffect } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { X, Clock, MapPin, Calendar } from 'lucide-react';
 import { Story } from '@shared/schema';
-import ReactMarkdown from 'react-markdown';
-import { motion } from 'framer-motion';
-import AudioPlayer from './AudioPlayer';
 import { samuelEsmeijerBio } from '../data/samuel-esmeijer-bio';
 
 interface StoryModalProps {
@@ -26,6 +23,10 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
   }, [story]);
   
   if (!story) return null;
+  
+  // URL voor de Spotify embed (algemene serie als er geen specifieke episode is)
+  const spotifyShowUrl = "https://open.spotify.com/embed/show/0RGLvtxwswF1CVQB4INtS3";
+  const spotifyEpisodeUrl = `https://open.spotify.com/embed/episode/${story.spotifyEmbedId}`;
   
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -70,22 +71,47 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
         </div>
         
         <div className="p-6">
-          {/* Audio Player */}
-          {story.audioFile && (
-            <div className="mb-8">
-              <AudioPlayer 
-                src={story.audioFile} 
-                title={story.title} 
-              />
+          {/* Spotify Embed */}
+          <div className="mb-8">
+            <h3 className="text-2xl font-['Bebas_Neue'] text-[#333] mb-4">Luister de podcast</h3>
+            <div className="aspect-auto w-full rounded-lg overflow-hidden">
+              <iframe 
+                src={spotifyEpisodeUrl}
+                width="100%" 
+                height="152" 
+                frameBorder="0" 
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+                loading="lazy"
+                className="rounded-lg shadow-md w-full"
+              ></iframe>
             </div>
-          )}
+          </div>
           
           {/* Story Content */}
-          <div className="prose prose-lg max-w-none">
+          <div className="prose lg:prose-lg max-w-none">
             {bio ? (
-              <ReactMarkdown className="prose prose-headings:font-['Bebas_Neue'] prose-headings:text-[#333] prose-h2:text-2xl prose-h2:mt-6 prose-p:text-gray-700 prose-p:leading-relaxed">
-                {bio}
-              </ReactMarkdown>
+              <>
+                <h2 className="text-2xl font-['Bebas_Neue'] text-[#333] mb-4">Het verhaal van Samuel Esmeijer</h2>
+                <div className="text-gray-700">
+                  <p className="leading-relaxed">{story.description}</p>
+                  <br/>
+                  <hr className="my-6 border-gray-200"/>
+                  <br/>
+                  <h2 className="text-2xl font-['Bebas_Neue'] text-[#333] mb-4">Meer over Samuel Esmeijer</h2>
+                  <div>
+                    {bio.split('\n\n').map((paragraph, index) => {
+                      // Skip the first paragraph which is the title
+                      if (index === 0) return null;
+                      // Check if it's a header (starts with ##)
+                      if (paragraph.startsWith('##')) {
+                        const headerText = paragraph.replace(/^##\s+/, '');
+                        return <h3 key={index} className="text-xl font-['Bebas_Neue'] text-[#333] mt-6 mb-3">{headerText}</h3>;
+                      }
+                      return <p key={index} className="leading-relaxed mb-4">{paragraph}</p>;
+                    })}
+                  </div>
+                </div>
+              </>
             ) : (
               <div>
                 <h2 className="text-2xl font-['Bebas_Neue'] text-[#333] mb-4">Over {story.title.split(':')[0]}</h2>

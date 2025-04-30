@@ -1,7 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, useAnimation, AnimatePresence } from 'framer-motion';
 import { Story } from '@shared/schema';
-import { Link } from 'wouter';
 import { Calendar, ChevronRight, Play, Headphones, MapPin, Clock } from 'lucide-react';
 
 interface StoryCardProps {
@@ -109,52 +108,50 @@ export default function StoryCard({ story }: StoryCardProps) {
       
       <div className="p-5">
         {/* Spotify player preview with enhanced styling */}
-        <Link href={`/verhaal/${story.id}`}>
+        <motion.div 
+          className="bg-gradient-to-r from-[#FF6B00] to-[#FF8A3D] rounded-lg p-4 mb-4 flex items-center gap-3 cursor-pointer relative overflow-hidden"
+          variants={buttonVariants}
+          whileTap="tap"
+        >
+          {/* Background effect */}
+          <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cGF0dGVybiBpZD0iZ3JpZCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJNIDQwIDAgTCAwIDAgMCA0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLW9wYWNpdHk9IjAuMSIgc3Ryb2tlLXdpZHRoPSIxIi8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2dyaWQpIiAvPjwvc3ZnPg==')] opacity-20" />
+          
+          {/* Light sweep effect on hover */}
           <motion.div 
-            className="bg-gradient-to-r from-[#FF6B00] to-[#FF8A3D] rounded-lg p-4 mb-4 flex items-center gap-3 cursor-pointer relative overflow-hidden"
-            variants={buttonVariants}
-            whileTap="tap"
-          >
-            {/* Background effect */}
-            <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cGF0dGVybiBpZD0iZ3JpZCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJNIDQwIDAgTCAwIDAgMCA0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLW9wYWNpdHk9IjAuMSIgc3Ryb2tlLXdpZHRoPSIxIi8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2dyaWQpIiAvPjwvc3ZnPg==')] opacity-20" />
-            
-            {/* Light sweep effect on hover */}
-            <motion.div 
-              className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full"
-              animate={isHovered ? { x: ['100%', '-100%'] } : { x: '-100%' }}
-              transition={{ duration: 1.5, ease: "easeInOut" }}
-            />
-            
-            {/* Play button with enhanced styling */}
-            <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center mr-2 flex-shrink-0 shadow-lg">
-              <Headphones className="w-6 h-6 text-[#FF6B00]" />
-            </div>
-            
-            <div className="flex-grow text-white">
-              <div className="text-sm font-bold">{`Aflevering ${story.id}`}</div>
-              <div className="text-xs font-medium">Beluister het verhaal</div>
-            </div>
-            
-            {/* Arrow indicator for action */}
-            <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0">
-              <ChevronRight className="w-5 h-5 text-white" />
-            </div>
-          </motion.div>
-        </Link>
+            className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full"
+            animate={isHovered ? { x: ['100%', '-100%'] } : { x: '-100%' }}
+            transition={{ duration: 1.5, ease: "easeInOut" }}
+          />
+          
+          {/* Play button with enhanced styling */}
+          <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center mr-2 flex-shrink-0 shadow-lg">
+            <Headphones className="w-6 h-6 text-[#FF6B00]" />
+          </div>
+          
+          <div className="flex-grow text-white">
+            <div className="text-sm font-bold">{`Aflevering ${story.id}`}</div>
+            <div className="text-xs font-medium">Beluister het verhaal</div>
+          </div>
+          
+          {/* Arrow indicator for action */}
+          <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0">
+            <ChevronRight className="w-5 h-5 text-white" />
+          </div>
+        </motion.div>
         
         {/* Bottom metadata with timeframe */}
         <div className="flex justify-between items-center">
-          <div className="flex items-center text-[hsl(var(--memorial-grey-500))] text-sm">
+          <div className="flex items-center text-[#666] text-sm">
             <Calendar className="w-4 h-4 mr-1" />
             <span className="font-medium">{story.timeframe}</span>
           </div>
           
-          <Link href={`/verhaal/${story.id}`}>
+          <div>
             <span className="text-[#FF6B00] hover:text-[#FF8A3D] flex items-center text-sm font-bold cursor-pointer transition-colors">
               <span>Meer lezen</span>
               <ChevronRight className="w-4 h-4 ml-1" />
             </span>
-          </Link>
+          </div>
         </div>
       </div>
     </motion.div>

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Story } from '@shared/schema';
 import StoryCard from './StoryCard';
+import StoryModal from './StoryModal';
 import { ChevronDown } from 'lucide-react';
 
 interface ResistanceStoriesProps {
@@ -10,6 +11,8 @@ interface ResistanceStoriesProps {
 
 export default function ResistanceStories({ stories }: ResistanceStoriesProps) {
   const [showAll, setShowAll] = useState(true);
+  const [selectedStory, setSelectedStory] = useState<Story | null>(null);
+  const [modalOpen, setModalOpen] = useState(false);
   
   // Display all stories by default
   const displayedStories = stories;
@@ -75,10 +78,24 @@ export default function ResistanceStories({ stories }: ResistanceStoriesProps) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
             >
-              <StoryCard story={story} />
+              <div 
+                onClick={() => {
+                  setSelectedStory(story);
+                  setModalOpen(true);
+                }}
+              >
+                <StoryCard story={story} />
+              </div>
             </motion.div>
           ))}
         </motion.div>
+        
+        {/* Story Modal */}
+        <StoryModal 
+          story={selectedStory} 
+          open={modalOpen} 
+          onOpenChange={setModalOpen} 
+        />
         
         {/* Bottom decorative element */}
         <div className="mt-20 text-center">
