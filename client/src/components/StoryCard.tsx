@@ -67,7 +67,7 @@ export default function StoryCard({ story }: StoryCardProps) {
   return (
     <motion.div 
       ref={cardRef}
-      className="bg-[#1a1a1a] overflow-hidden transition-all duration-500 border border-[#3d3d3d] relative rounded-lg py-4 h-full flex flex-col"
+      className="bg-[#1a1a1a] overflow-hidden transition-all duration-500 border border-[#3d3d3d] relative rounded-lg py-4 h-full flex flex-col shadow-[0_4px_12px_rgba(0,0,0,0.25)]"
       variants={cardVariants}
       animate={controls}
       whileHover="hover"
