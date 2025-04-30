@@ -48,8 +48,10 @@ export default function VerzetswijkSection() {
               </div>
               
               <div className="font-['Courier_New'] leading-relaxed text-[#e0d9c5]/90 space-y-4 relative z-10">
+                <p className="typewriter mb-4 max-w-[90%]">
+                  In januari 1992 ontvangt de gemeente Almere een brief van het Rijksinstituut voor Oorlogsdocumentatie.
+                </p>
                 <p>
-                  In januari 1992 ontvangt de gemeente Almere een brief van het Rijksinstituut voor Oorlogsdocumentatie (RIOD, het huidige NIOD). 
                   In die brief staan dertig namen van verzetsmensen naar wie een straat naar zou kunnen worden vernoemd in de nog te bouwen Verzetswijk.
                 </p>
                 
@@ -76,7 +78,7 @@ export default function VerzetswijkSection() {
             
             {/* Vintage factbox */}
             <div className="bg-[#ff6b00]/10 border-2 border-dashed border-[#ff6b00]/40 p-4 relative">
-              <h3 className="font-['Bebas_Neue'] text-xl mb-2 text-[#e0d9c5] tracking-wide">Wist u dat?</h3>
+              <h3 className="font-['Bebas_Neue'] text-xl mb-2 text-[#e0d9c5] tracking-wide newspaper-headline">Wist u dat?</h3>
               <p className="text-[#e0d9c5]/90 font-['Courier_New'] text-sm leading-relaxed">
                 De langste straat in de Verzetswijk is de Kapitein de Langestraat - een frivoliteit van de leden van de Naamgevingscommissie. 
                 Ook de ligging van de Oltman Thomsenstraat is geen toeval. De straat ligt parallel aan het spoor en Oltman Thomsen zat in het spoorwegverzet.
@@ -129,8 +131,10 @@ export default function VerzetswijkSection() {
                 of waar de andere namen voor staan. Dit op nadrukkelijk verzoek van de Almeerse politiek en de Naamgevingscommissie."
               </p>
               <div className="flex justify-end mt-2">
-                <div className="w-16 h-16 rounded-full border-2 border-[#ff6b00]/40 flex items-center justify-center rotate-12 opacity-60">
-                  <span className="text-[#ff6b00] text-xs font-['Courier_New']">ARCHIEF</span>
+                <div className="radio-waves">
+                  <div className="w-16 h-16 rounded-full border-2 border-[#ff6b00]/40 flex items-center justify-center rotate-12 opacity-60">
+                    <span className="text-[#ff6b00] text-xs font-['Courier_New']">ARCHIEF</span>
+                  </div>
                 </div>
               </div>
             </div>

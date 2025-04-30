@@ -5,6 +5,142 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Typewriter effect */
+@keyframes typewriter {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes blink {
+  0% { opacity: 0; }
+  50% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.typewriter {
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid #ff6b00;
+  margin: 0 auto;
+  animation: 
+    typewriter 3.5s steps(40, end) 1s 1 normal both,
+    blink 1s ease-in-out infinite;
+}
+
+/* Film flicker animation */
+@keyframes filmFlicker {
+  0%, 100% { opacity: 0; }
+  10%, 90% { opacity: 0.01; }
+  20%, 80% { opacity: 0; }
+  30%, 50%, 70% { opacity: 0.02; }
+  40%, 60% { opacity: 0.01; }
+}
+
+.film-flicker {
+  animation: filmFlicker 10s infinite;
+  pointer-events: none;
+}
+
+/* Morse code animation */
+@keyframes morse {
+  0%, 100% { opacity: 1; }
+  25% { opacity: 0; }
+  50% { opacity: 1; }
+  75% { opacity: 0; }
+}
+
+.animate-morse {
+  animation: morse 2s infinite;
+}
+
+/* Radio waves animation */
+@keyframes radioWave {
+  0% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+.radio-waves {
+  position: relative;
+}
+
+.radio-waves::before,
+.radio-waves::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #ff6b00;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.radio-waves::before {
+  animation: radioWave 2s infinite linear;
+}
+
+.radio-waves::after {
+  animation: radioWave 2s infinite linear 0.5s;
+}
+
+/* Old paper texture */
+.old-paper {
+  background-color: #f2e8c9;
+  background-image: 
+    repeating-linear-gradient(120deg, rgba(255,255,255, 0.1), rgba(255,255,255, 0.1) 1px, transparent 1px, transparent 60px),
+    repeating-linear-gradient(60deg, rgba(255,255,255, 0.1), rgba(255,255,255, 0.1) 1px, transparent 1px, transparent 60px),
+    linear-gradient(60deg, rgba(0,0,0,0.03) 25%, transparent 25%, transparent 75%, rgba(0,0,0,0.03) 75%, rgba(0,0,0,0.03)),
+    linear-gradient(120deg, rgba(0,0,0,0.03) 25%, transparent 25%, transparent 75%, rgba(0,0,0,0.03) 75%, rgba(0,0,0,0.03));
+  background-size: 70px 120px;
+}
+
+/* Stamp effect */
+.stamp {
+  position: relative;
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  transform: rotate(-5deg);
+}
+
+.stamp::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border: 2px dashed #ff6b00;
+  opacity: 0.7;
+}
+
+/* Old newspaper style */
+.newspaper-headline {
+  font-family: 'Bebas Neue', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.newspaper-headline::after {
+  content: '';
+  display: block;
+  height: 1px;
+  background: #e0d9c5;
+  opacity: 0.5;
+  margin-top: 0.5rem;
+}
+
 /* Text shadow utilities with enhanced depth */
 .text-shadow {
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
