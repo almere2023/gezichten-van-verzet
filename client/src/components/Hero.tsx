@@ -66,8 +66,8 @@ export default function Hero() {
       </motion.div>
 
       {/* Content container */}
-      <div className="container max-w-6xl h-full mx-auto px-6 md:px-8 lg:px-12 flex items-center relative z-[5]">
-        <div className="w-full md:w-3/5 lg:w-3/5">
+      <div className="container max-w-6xl h-full mx-auto px-6 md:px-8 lg:px-12 flex items-center justify-center relative z-[5]">
+        <div className="w-full md:w-4/5 lg:w-4/5 text-center">
           <AnimatePresence>
             {isVisible && (
               <motion.div
@@ -77,12 +77,12 @@ export default function Hero() {
               >
                 {/* Cinematic title with staggered reveal */}
                 <motion.div 
-                  className="overflow-hidden mb-8"
+                  className="overflow-hidden mb-10"
                   initial={{ y: 50 }}
                   animate={{ y: 0 }}
                   transition={{ delay: 0.3, duration: 1 }}
                 >
-                  <h1 className="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[0.9] text-shadow-lg">
+                  <h1 className="font-sans text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[0.9] text-shadow-lg">
                     <motion.span 
                       className="block relative inline-block mb-3"
                       initial={{ opacity: 0, y: 100 }}
@@ -91,7 +91,7 @@ export default function Hero() {
                     >
                       <span className="bg-gradient-to-r from-white via-white to-orange-200 text-transparent bg-clip-text">Gezichten</span>
                       <motion.span 
-                        className="absolute -bottom-2 md:-bottom-3 left-0 h-[3px] md:h-[6px] bg-gradient-to-r from-[hsl(var(--memorial-orange-500))] to-[hsl(var(--memorial-orange-400))]" 
+                        className="absolute -bottom-2 md:-bottom-3 left-0 right-0 mx-auto h-[3px] md:h-[6px] bg-gradient-to-r from-[hsl(var(--memorial-orange-500))] to-[hsl(var(--memorial-orange-400))]" 
                         initial={{ width: 0 }}
                         animate={{ width: "100%" }}
                         transition={{ delay: 1.2, duration: 1 }}
@@ -105,7 +105,7 @@ export default function Hero() {
                     >
                       <span className="bg-gradient-to-r from-white via-white to-orange-200 text-transparent bg-clip-text">van Verzet</span>
                       <motion.span 
-                        className="absolute -bottom-2 md:-bottom-3 left-0 h-[3px] md:h-[6px] bg-gradient-to-r from-[hsl(var(--memorial-orange-500))] to-[hsl(var(--memorial-orange-400))]" 
+                        className="absolute -bottom-2 md:-bottom-3 left-0 right-0 mx-auto h-[3px] md:h-[6px] bg-gradient-to-r from-[hsl(var(--memorial-orange-500))] to-[hsl(var(--memorial-orange-400))]" 
                         initial={{ width: 0 }}
                         animate={{ width: "100%" }}
                         transition={{ delay: 1.4, duration: 1 }}
@@ -116,7 +116,7 @@ export default function Hero() {
                 
                 {/* Tagline with improved readability */}
                 <motion.p 
-                  className="text-xl sm:text-2xl md:text-3xl max-w-2xl mb-10 text-white font-light tracking-wide leading-relaxed text-shadow drop-shadow-xl"
+                  className="text-xl sm:text-2xl md:text-3xl max-w-2xl mx-auto mb-10 text-white font-light tracking-wide leading-relaxed text-shadow drop-shadow-xl"
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.8, duration: 0.8 }}
@@ -127,7 +127,7 @@ export default function Hero() {
                 
                 {/* Call to action button with enhanced animation */}
                 <motion.div 
-                  className="flex flex-col sm:flex-row gap-5 mt-10"
+                  className="flex flex-col sm:flex-row justify-center gap-5 mt-10"
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 1, duration: 0.8 }}
