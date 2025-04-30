@@ -22,21 +22,12 @@ export default function QandA() {
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
         >
-          <div className="text-center mb-12 relative">
-            {/* Propaganda style headline using the new classes */}
-            <div className="mb-10 flex flex-col items-center">
-              <h2 className="propaganda-headline propaganda-headline--black -rotate-3 mb-3">
-                VRAGEN &amp; ANTWOORDEN
-              </h2>
-              <h2 className="propaganda-headline propaganda-headline--large propaganda-headline--orange mb-2">
-                ACHTER DE SCHERMEN
-              </h2>
-              <h2 className="propaganda-headline propaganda-headline--white text-xl rotate-3 ml-6">
-                VAN GEZICHTEN VAN VERZET
-              </h2>
-              
-              <div className="mt-6 text-sm font-['Courier_New'] text-[#e0d9c5]/70 uppercase tracking-wider">Opgetekend in 2023</div>
-            </div>
+          <div className="text-center mb-12">
+            <h2 className="font-['Bebas_Neue'] text-3xl md:text-4xl tracking-wide mb-4 text-[#e0d9c5] drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
+              Achter de schermen van Gezichten van Verzet
+            </h2>
+            <div className="w-24 h-1 bg-[#9b3a00] mb-3 mx-auto rounded-full" />
+            <div className="text-sm font-['Courier_New'] text-[#e0d9c5]/70 uppercase tracking-wider">Opgetekend in 2023</div>
           </div>
 
           {/* War-time document style box */}
