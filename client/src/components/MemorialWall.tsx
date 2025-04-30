@@ -87,19 +87,29 @@ export default function MemorialWall({ memorials }: MemorialWallProps) {
   };
 
   return (
-    <section id="herdenking" className="py-12 md:py-16 px-4 bg-[hsl(var(--memorial-blue-900))] text-white">
-      <div className="container mx-auto">
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <h2 className="font-serif text-2xl md:text-3xl font-bold mb-3">Digitale Herinneringsmuur</h2>
-          <p className="text-[hsl(var(--memorial-grey-100))]">
+    <section id="herdenking" className="py-16 md:py-24 px-4 bg-gradient-to-b from-[hsl(var(--memorial-blue-950))] to-[hsl(var(--memorial-blue-900))] text-white relative overflow-hidden">
+      {/* Decoratieve elementen voor achtergrond */}
+      <div className="absolute top-0 left-0 w-full h-full opacity-10 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJhIiB4PSIwIiB5PSIwIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjc1IiBzdGl0Y2hUaWxlcz0ic3RpdGNoIi8+PGZlQ29sb3JNYXRyaXggdHlwZT0ic2F0dXJhdGUiIHZhbHVlcz0iMCIvPjwvZmlsdGVyPjxwYXRoIGZpbHRlcj0idXJsKCNhKSIgb3BhY2l0eT0iLjA1IiBkPSJNMCAwaDMwMHYzMDBIMHoiLz48L3N2Zz4=')]"></div>
+      <div className="absolute top-10 right-10 w-40 h-40 rounded-full bg-[#FF6B00]/5 blur-3xl"></div>
+      <div className="absolute bottom-10 left-10 w-40 h-40 rounded-full bg-[#FF6B00]/5 blur-3xl"></div>
+      
+      <div className="container mx-auto relative z-10">
+        <div className="text-center max-w-2xl mx-auto mb-16">
+          <h2 className="font-['Bebas_Neue'] text-3xl md:text-5xl tracking-wide mb-4 text-shadow-lg">Digitale Herinneringsmuur</h2>
+          <div className="w-24 h-1 bg-[#FF6B00] mx-auto mb-6 rounded-full"></div>
+          <p className="text-lg text-[hsl(var(--memorial-grey-100))] leading-relaxed">
             Plaats een digitale kaars of laat een bericht achter om de herinnering aan de verzetsstrijders levend te houden en je eigen gedachten te delen.
           </p>
         </div>
         
-        <div className="bg-[hsl(var(--memorial-blue-800))] rounded-lg shadow-lg p-6 md:p-8 max-w-4xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="bg-gradient-to-br from-[hsl(var(--memorial-blue-800))] to-[hsl(var(--memorial-blue-900))] rounded-xl shadow-2xl p-8 md:p-10 max-w-4xl mx-auto border border-[hsl(var(--memorial-blue-700))]">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
             <div>
-              <h3 className="font-serif text-xl font-bold mb-4">Plaats een herinnering</h3>
+              <h3 className="relative font-['Bebas_Neue'] text-2xl tracking-wide mb-5 inline-flex items-center group">
+                <span className="relative z-10">Plaats een herinnering</span>
+                <div className="absolute left-0 bottom-0 w-[30%] h-1.5 bg-[#FF6B00]/30 -z-10 translate-y-1 transition-all group-hover:w-full"></div>
+                <div className="absolute left-0 bottom-0 w-full scale-x-0 h-1.5 bg-[#FF6B00]/50 -z-10 translate-y-1 group-hover:scale-x-100 transition-transform origin-left"></div>
+              </h3>
               <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
                   <FormField
@@ -160,8 +170,12 @@ export default function MemorialWall({ memorials }: MemorialWallProps) {
             </div>
             
             <div>
-              <h3 className="font-serif text-xl font-bold mb-4">Recente herinneringen</h3>
-              <div className="space-y-4 max-h-[300px] overflow-y-auto pr-2">
+              <h3 className="relative font-['Bebas_Neue'] text-2xl tracking-wide mb-5 inline-flex items-center group">
+                <span className="relative z-10">Recente herinneringen</span>
+                <div className="absolute left-0 bottom-0 w-[30%] h-1.5 bg-[#FF6B00]/30 -z-10 translate-y-1 transition-all group-hover:w-full"></div>
+                <div className="absolute left-0 bottom-0 w-full scale-x-0 h-1.5 bg-[#FF6B00]/50 -z-10 translate-y-1 group-hover:scale-x-100 transition-transform origin-left"></div>
+              </h3>
+              <div className="space-y-4 max-h-[300px] overflow-y-auto custom-scrollbar pr-2">
                 <AnimatePresence>
                   {memorials
                     .filter(m => !m.isCandle)
