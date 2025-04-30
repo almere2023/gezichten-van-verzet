@@ -25,28 +25,71 @@ export default function ResistanceStories({ stories }: ResistanceStoriesProps) {
   };
 
   return (
-    <section id="verhalen" className="py-12 md:py-16 px-4 bg-[hsl(var(--memorial-grey-100))]">
-      <div className="container mx-auto">
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <h2 className="section-title">Verzetsverhalen</h2>
-          <p className="section-description">
+    <section id="verhalen" className="py-16 md:py-24 px-4 bg-gradient-to-b from-[#f8f8f8] to-white relative">
+      {/* Decorative elements for the section */}
+      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#FF6B00] to-transparent opacity-30"></div>
+      <div className="absolute -top-6 left-1/2 transform -translate-x-1/2 bg-white w-12 h-12 rounded-full border-4 border-[#FF6B00]/30 z-10"></div>
+      
+      <div className="container mx-auto max-w-7xl">
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <motion.h2 
+            className="font-['Bebas_Neue'] text-4xl md:text-5xl lg:text-6xl mb-5 tracking-wide text-[#333] relative inline-block"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+          >
+            <span className="inline-block">Verzetshelden</span>
+            <motion.div 
+              className="absolute -bottom-2 left-0 h-1 bg-[#FF6B00]" 
+              initial={{ width: 0 }}
+              whileInView={{ width: "100%" }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.5 }}
+            />
+          </motion.h2>
+          <motion.p 
+            className="text-[#555] text-lg md:text-xl max-w-3xl mx-auto font-light leading-relaxed"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, delay: 0.2 }}
+          >
             Ontdek de persoonlijke verhalen van moed en verzet tijdens de bezetting. 
             Elk verhaal brengt een uniek perspectief op de gebeurtenissen tijdens de Tweede Wereldoorlog.
-          </p>
+          </motion.p>
         </div>
         
+        {/* Grid with enhanced styling */}
         <motion.div 
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8"
           variants={container}
           initial="hidden"
-          animate="show"
+          whileInView="show"
+          viewport={{ once: true, margin: "-100px" }}
         >
-          {displayedStories.map((story) => (
-            <StoryCard key={story.id} story={story} />
+          {displayedStories.map((story, index) => (
+            <motion.div
+              key={story.id}
+              initial={{ opacity: 0, y: 50 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+            >
+              <StoryCard story={story} />
+            </motion.div>
           ))}
         </motion.div>
         
-        {/* Toon alle verhalen standaard */}
+        {/* Bottom decorative element */}
+        <div className="mt-20 text-center">
+          <motion.div 
+            className="inline-block h-1 w-20 bg-gradient-to-r from-[#FF6B00]/30 via-[#FF6B00] to-[#FF6B00]/30 rounded-full"
+            initial={{ width: 0 }}
+            whileInView={{ width: 80 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          />
+        </div>
       </div>
     </section>
   );
