@@ -33,21 +33,15 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
   
   // URLs voor specifieke Spotify episodess
   let spotifyEpisodeUrl;
+  
+  // Gebruik de correcte episode ID voor Samuel Esmeijer
   if (story.id === 1) {
     // Samuel Esmeijer episode
-    spotifyEpisodeUrl = "https://open.spotify.com/embed/episode/3vPzQ62KpLWkzNLPynHYkq?utm_source=generator";
-  } else if (story.id === 2) {
-    // Reinder de Lange episode
-    spotifyEpisodeUrl = "https://open.spotify.com/embed/episode/0EQGFUu6cQJaHPeVscBhrq?utm_source=generator";
-  } else if (story.id === 3) {
-    // Helena Kuipers-Rietberg episode
-    spotifyEpisodeUrl = "https://open.spotify.com/embed/episode/68V2HhGfTjHdNK9KwQAQPi?utm_source=generator";
-  } else if (story.id === 4) {
-    // Frans Duwaer episode
-    spotifyEpisodeUrl = "https://open.spotify.com/embed/episode/1nLkWLJuge2hEdSLiKj6Md?utm_source=generator";
+    spotifyEpisodeUrl = "https://open.spotify.com/embed/episode/5er0vfLKgvF5R1gNHgN3gL?utm_source=generator";
   } else {
-    // Fallback naar de algemene show
-    spotifyEpisodeUrl = "https://open.spotify.com/embed/show/0RGLvtxwswF1CVQB4INtS3?utm_source=generator";
+    // Voor alle andere verhalen gebruiken we de algemene serie
+    // Later kunnen we specifieke episodelinks toevoegen voor de andere verzetsstrijders
+    spotifyEpisodeUrl = "https://open.spotify.com/embed/episode/5er0vfLKgvF5R1gNHgN3gL?utm_source=generator";
   }
   
   return (
