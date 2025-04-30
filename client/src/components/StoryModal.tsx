@@ -4,8 +4,6 @@ import { X, Clock, MapPin, Calendar, Headphones } from 'lucide-react';
 import { Story } from '@shared/schema';
 import { samuelEsmeijerBio } from '../data/samuel-esmeijer-bio';
 import { reinderDeLangeBio } from '../data/reinder-de-lange-bio';
-import { helenaKuipersBio } from '../data/helena-kuipers-bio';
-import { fransDuwaerBio } from '../data/frans-duwaer-bio';
 import samuelFoto from '../assets/Samuel_Esmeijer(c)OGS.jpg';
 import helenaFoto from '../assets/Helena_Kuipers-Rietberg(c)OGS.jpg';
 import reinderFoto from '../assets/Reinder de Lange(c)OGS.jpg';
@@ -32,12 +30,6 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
           break;
         case 2:
           setBio(reinderDeLangeBio);
-          break;
-        case 3:
-          setBio(helenaKuipersBio);
-          break;
-        case 4:
-          setBio(fransDuwaerBio);
           break;
         default:
           setBio('');
@@ -224,49 +216,42 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
                     <div className="absolute inset-0 opacity-5 mix-blend-overlay bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIj48ZmlsdGVyIGlkPSJhIj48ZmVUdXJidWxlbmNlIGJhc2VGcmVxdWVuY3k9Ii4yIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIiB0eXBlPSJmcmFjdGFsTm9pc2UiLz48ZmVEaWZmdXNlTGlnaHRpbmcgbGlnaHRpbmctY29sb3I9IiNmZmYiIHJlc3VsdD0iZGlmZnVzZSIgc3VyZmFjZVNjYWxlPSIxIj48ZmVEaXN0YW50TGlnaHQgYXppbXV0aD0iNDUiIGVsZXZhdGlvbj0iMzUiLz48L2ZlRGlmZnVzZUxpZ2h0aW5nPjxmZUNvbXBvc2l0ZSBpbj0iZGlmZnVzZSIgaW4yPSJTb3VyY2VHcmFwaGljIiBrMT0iMSIgazI9IjAiIGszPSIwIiBrND0iMCIgb3BlcmF0b3I9ImFyaXRobWV0aWMiIHJlc3VsdD0iY29tcG9zaXRlIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsdGVyPSJ1cmwoI2EpIiBvcGFjaXR5PSIuMSIvPjwvc3ZnPg==')]"></div>
                     
                     <p className="leading-relaxed first-letter:text-4xl first-letter:font-bold first-letter:text-[#FF6B00] first-letter:mr-1 first-letter:float-left">{story.description}</p>
+                    
+                    <hr className="my-6 border-[#3d3d3d] border-dashed"/>
+                    
+                    <h2 className="relative text-2xl mb-6 inline-block">
+                      <span className="relative z-10">Meer over {story.title.split('–')[0].trim()}</span>
+                      <div className="absolute left-0 bottom-0 w-[30%] h-1.5 bg-[#9b3a00]/30 -z-10 translate-y-1 transition-all"></div>
+                    </h2>
+                    
+                    {/* Faded type-written content */}
+                    <div>
+                      {bio.split('\n\n').map((paragraph, index) => {
+                        // Skip the first paragraph which is the title
+                        if (index === 0) return null;
+                        // Check if it's a header (starts with ##)
+                        if (paragraph.startsWith('##')) {
+                          const headerText = paragraph.replace(/^##\s+/, '');
+                          return <h3 key={index} className="relative text-xl tracking-wide mt-8 mb-4 inline-block">
+                            <span className="relative z-10">{headerText}</span>
+                            <div className="absolute left-0 bottom-0 w-[20%] h-1 bg-[#9b3a00]/20 -z-10 translate-y-1"></div>
+                          </h3>;
+                        }
+                        
+                        // For normal paragraphs, create a typewriter-like appearance
+                        return (
+                          <p key={index} className="leading-relaxed mb-4 font-['Courier_New'] text-[#e0d9c5] text-base">
+                            {paragraph}
+                          </p>
+                        );
+                      })}
                     </div>
                     
-                    {/* Links to external websites for all heroes */}
-                    {story.id === 1 && (
-                      <div className="mt-8 mb-6">
-                        <a 
-                          href="https://4en5meialmere.nl/b5-c-samuel-esmeijerstraat/" 
-                          target="_blank" 
-                          rel="noopener noreferrer" 
-                          className="inline-block bg-[#FF6B00] hover:bg-[#9b3a00] text-white font-['Bebas_Neue'] tracking-wide px-6 py-3 rounded-sm transition-all duration-300 transform hover:scale-105 shadow-md"
-                        >
-                          Lees zijn hele verhaal op de website van het comité 4 en 5 mei Almere
-                        </a>
-                      </div>
-                    )}
+                    {/* Link to external website for Reinder de Lange */}
                     {story.id === 2 && (
                       <div className="mt-8 mb-6">
                         <a 
                           href="https://4en5meialmere.nl/b4-c-kapitein-de-langestraat/" 
-                          target="_blank" 
-                          rel="noopener noreferrer" 
-                          className="inline-block bg-[#FF6B00] hover:bg-[#9b3a00] text-white font-['Bebas_Neue'] tracking-wide px-6 py-3 rounded-sm transition-all duration-300 transform hover:scale-105 shadow-md"
-                        >
-                          Lees zijn hele verhaal op de website van het comité 4 en 5 mei Almere
-                        </a>
-                      </div>
-                    )}
-                    {story.id === 3 && (
-                      <div className="mt-8 mb-6">
-                        <a 
-                          href="https://4en5meialmere.nl/b3-b-helena-kuipers-rietbergstraat/" 
-                          target="_blank" 
-                          rel="noopener noreferrer" 
-                          className="inline-block bg-[#FF6B00] hover:bg-[#9b3a00] text-white font-['Bebas_Neue'] tracking-wide px-6 py-3 rounded-sm transition-all duration-300 transform hover:scale-105 shadow-md"
-                        >
-                          Lees haar hele verhaal op de website van het comité 4 en 5 mei Almere
-                        </a>
-                      </div>
-                    )}
-                    {story.id === 4 && (
-                      <div className="mt-8 mb-6">
-                        <a 
-                          href="https://4en5meialmere.nl/b2-d-frans-duwaerstraat/" 
                           target="_blank" 
                           rel="noopener noreferrer" 
                           className="inline-block bg-[#FF6B00] hover:bg-[#9b3a00] text-white font-['Bebas_Neue'] tracking-wide px-6 py-3 rounded-sm transition-all duration-300 transform hover:scale-105 shadow-md"
