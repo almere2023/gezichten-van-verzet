@@ -3,7 +3,6 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { X, Clock, MapPin, Calendar } from 'lucide-react';
 import { Story } from '@shared/schema';
 import { samuelEsmeijerBio } from '../data/samuel-esmeijer-bio';
-import AudioPlayer from './AudioPlayer';
 
 interface StoryModalProps {
   story: Story | null;
@@ -46,7 +45,7 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
           <img 
             src={story.imageUrl}
             alt={story.title}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover object-top"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent"></div>
           
@@ -75,27 +74,21 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
         </div>
         
         <div className="p-6">
-          {/* Audio Player Component */}
+          {/* Spotify Embed Player */}
           <div className="mb-8">
             <h3 className="text-2xl font-['Bebas_Neue'] text-[#333] mb-4">Luister de podcast</h3>
             
-            {story.audioFile ? (
-              // Eigen AudioPlayer component gebruiken indien beschikbaar
-              <AudioPlayer src={story.audioFile} title={story.title} />
-            ) : (
-              // Spotify embed als fallback
-              <div className="aspect-auto w-full rounded-lg overflow-hidden">
-                <iframe 
-                  src={spotifyEpisodeUrl}
-                  width="100%" 
-                  height="152" 
-                  frameBorder="0" 
-                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
-                  loading="lazy"
-                  className="rounded-lg shadow-md w-full"
-                ></iframe>
-              </div>
-            )}
+            <div className="aspect-auto w-full rounded-lg overflow-hidden">
+              <iframe 
+                src={spotifyEpisodeUrl}
+                width="100%" 
+                height="152" 
+                frameBorder="0" 
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+                loading="lazy"
+                className="rounded-lg shadow-md w-full"
+              ></iframe>
+            </div>
           </div>
           
           {/* Story Content */}

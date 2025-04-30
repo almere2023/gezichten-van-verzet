@@ -69,7 +69,7 @@ export default function StoryCard({ story }: StoryCardProps) {
       onHoverStart={() => setIsHovered(true)}
       onHoverEnd={() => setIsHovered(false)}
     >
-      <div className="aspect-[4/3] relative overflow-hidden">
+      <div className="aspect-[4/5] relative overflow-hidden">
         <motion.div 
           className="h-full w-full"
           variants={imageVariants}
@@ -77,7 +77,7 @@ export default function StoryCard({ story }: StoryCardProps) {
           <img 
             src={story.imageUrl} 
             alt={story.title} 
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover object-top"
           />
         </motion.div>
         
