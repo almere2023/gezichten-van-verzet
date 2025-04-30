@@ -3,6 +3,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { X, Clock, MapPin, Calendar, Headphones } from 'lucide-react';
 import { Story } from '@shared/schema';
 import { samuelEsmeijerBio } from '../data/samuel-esmeijer-bio';
+import { reinderDeLangeBio } from '../data/reinder-de-lange-bio';
 import samuelFoto from '../assets/Samuel_Esmeijer(c)OGS.jpg';
 import helenaFoto from '../assets/Helena_Kuipers-Rietberg(c)OGS.jpg';
 import reinderFoto from '../assets/Reinder de Lange(c)OGS.jpg';
@@ -21,9 +22,18 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
   const [bio, setBio] = useState<string>('');
   
   useEffect(() => {
-    // For now only Samuel Esmeijer has content
-    if (story && story.id === 1) {
-      setBio(samuelEsmeijerBio);
+    // Laad de juiste biografie op basis van het verhaal ID
+    if (story) {
+      switch (story.id) {
+        case 1:
+          setBio(samuelEsmeijerBio);
+          break;
+        case 2:
+          setBio(reinderDeLangeBio);
+          break;
+        default:
+          setBio('');
+      }
     } else {
       setBio('');
     }
@@ -34,13 +44,15 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
   // URLs voor specifieke Spotify episodess
   let spotifyEpisodeUrl;
   
-  // Gebruik de correcte episode ID voor Samuel Esmeijer
+  // Gebruik de correcte episode ID voor elke verzetsheld
   if (story.id === 1) {
     // Samuel Esmeijer episode
     spotifyEpisodeUrl = "https://open.spotify.com/embed/episode/5er0vfLKgvF5R1gNHgN3gL?utm_source=generator";
+  } else if (story.id === 2) {
+    // Reinder 'Bies' de Lange episode
+    spotifyEpisodeUrl = "https://open.spotify.com/embed/episode/6c3CAo3VBADkswX15ctrue?utm_source=generator";
   } else {
-    // Voor alle andere verhalen gebruiken we de algemene serie
-    // Later kunnen we specifieke episodelinks toevoegen voor de andere verzetsstrijders
+    // Voor alle andere verhalen gebruiken we voorlopig Samuel's episode
     spotifyEpisodeUrl = "https://open.spotify.com/embed/episode/5er0vfLKgvF5R1gNHgN3gL?utm_source=generator";
   }
   

@@ -134,15 +134,15 @@ export class MemStorage implements IStorage {
     });
     
     this.addStory({
-      title: "Reinder de Lange: Verzetsstrijder in Friesland",
-      subtitle: "Als politieman koos Reinder de Lange ervoor om tijdens de bezetting levens te redden in plaats van orders op te volgen.",
-      description: "Reinder de Lange (1896-1945) was een Nederlandse politieman en verzetsstrijder in Friesland tijdens de Tweede Wereldoorlog. Als hoofdinspecteur van politie in Leeuwarden gebruikte hij zijn positie om mensen te waarschuwen voor razzia's en deportaties. Hij hielp joden en anderen die vervolgd werden door de nazi's bij het vinden van onderduikadressen en het verkrijgen van vervalste documenten. De Lange werd in 1944 gearresteerd en naar verschillende concentratiekampen gedeporteerd. Hij overleed in maart 1945 in het concentratiekamp Bergen-Belsen, kort voor de bevrijding.",
-      spotifyUrl: "https://open.spotify.com/episode/1ezdL2LcfszVeIyHFB1MWZ",
-      spotifyEmbedId: "1ezdL2LcfszVeIyHFB1MWZ",
+      title: "Reinder 'Bies' de Lange – Kapitein in het verzet",
+      subtitle: "Als kapitein bij de Generale Staf KNIL leidde Reinder 'Bies' de Lange het verzet in Nederlands-Indië",
+      description: "Reinder Gebbienus ('Biennus' of 'Bies') de Lange (1896-1943) was een Nederlandse kapitein en verzetsstrijder in Nederlands-Indië tijdens de Tweede Wereldoorlog. Onder de schuilnaam 'De Graaf' leidde hij de 'Groep de Lange' in Bandoeng, waar hij sabotage, wapendiefstal en communicatie met de geallieerden coördineerde. Na verraad werd hij op 27 augustus 1942 gearresteerd en op 12 april 1943 geëxecuteerd in Batavia-Antjol. Voor zijn moed werd hij postuum onderscheiden met de Militaire Willems-Orde, het Verzetsherdenkingskruis en de Verzetsster Oost-Azië.",
+      spotifyUrl: "https://open.spotify.com/episode/6c3CAo3VBADkswX15ctrue",
+      spotifyEmbedId: "6c3CAo3VBADkswX15ctrue",
       audioFile: "",
-      duration: "38 minuten",
-      location: "Leeuwarden",
-      timeframe: "1940-1945",
+      duration: "9:37 minuten",
+      location: "Nederlands-Indië",
+      timeframe: "1942-1943",
       imageUrl: "/Reinder de Lange(c)OGS.jpg"
     });
     
@@ -181,8 +181,8 @@ export class MemStorage implements IStorage {
     });
     
     this.addLocation({
-      name: "Leeuwarden",
-      posX: 180,
+      name: "Bandoeng",
+      posX: 300,
       posY: 80,
       storyId: 2
     });
