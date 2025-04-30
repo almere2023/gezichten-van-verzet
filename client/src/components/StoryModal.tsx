@@ -42,11 +42,12 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
           <X size={20} />
         </button>
         
-        <div className="relative h-60 sm:h-80 overflow-hidden">
+        <div className="relative w-full h-auto overflow-hidden">
           <img 
-            src={story.id === 1 ? samuelFoto : story.imageUrl}
+            src="/verzetshelder-banner.png"
             alt={story.title}
-            className="w-full h-full object-cover object-top"
+            className="w-full h-auto object-cover"
+            style={{aspectRatio: "16/9"}}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent"></div>
           
