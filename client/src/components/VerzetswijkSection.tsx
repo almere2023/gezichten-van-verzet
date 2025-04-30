@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import verzetswijk from '../assets/verzetswijk-luchtfoto.jpg';
 
+// Importeren van oud papier textuur als achtergrond
 export default function VerzetswijkSection() {
   return (
     <section className="py-16 relative bg-[#121212] text-[#e0d9c5] overflow-hidden">
@@ -41,8 +42,8 @@ export default function VerzetswijkSection() {
               {/* Classification stamp */}
               <div className="absolute top-3 right-3 rotate-12 z-20 opacity-70">
                 <div className="border-2 border-[#ff6b00]/40 bg-[#121212] rounded-sm px-3 py-2">
-                  <div className="text-[#e0d9c5] text-center font-['Courier_New'] tracking-wider text-xs font-bold">
-                    1992-1995
+                  <div className="stamp text-[#e0d9c5] text-center font-['Courier_New'] tracking-wider text-xs font-bold">
+                    1940-1945
                   </div>
                 </div>
               </div>
@@ -125,7 +126,12 @@ export default function VerzetswijkSection() {
             
             {/* Archived document style annotation */}
             <div className="mt-6 bg-[#1a1a1a] p-4 border border-[#3d3d3d] max-w-md mx-auto relative">
-              <div className="absolute -top-3 left-4 px-2 bg-[#121212] text-[#ff6b00] text-xs font-['Courier_New'] uppercase tracking-wider">Geclassificeerd</div>
+              <div className="absolute -top-3 left-4 px-2 bg-[#121212] text-[#ff6b00] text-xs font-['Courier_New'] uppercase tracking-wider shadow-md">
+                <span className="relative">
+                  <span className="absolute -top-8 -right-8 rotate-[-20deg] border-2 border-[#ff6b00] text-[#ff6b00] px-1 py-0 text-[10px] font-bold opacity-80">VERBODEN</span>
+                  Geclassificeerd
+                </span>
+              </div>
               <p className="text-[#e0d9c5]/80 text-sm font-['Courier_New'] leading-relaxed">
                 "Als enige wijk in Almere krijgt de Verzetswijk bijschriften bij de namen, zodat men weet wat de persoon voor het verzet heeft betekend 
                 of waar de andere namen voor staan. Dit op nadrukkelijk verzoek van de Almeerse politiek en de Naamgevingscommissie."
