@@ -56,7 +56,7 @@ export default function QandA() {
                 <AccordionTrigger className="text-xl font-['Bebas_Neue'] text-[#e0d9c5] tracking-wide px-6 py-4 hover:text-[#FF6B00]">
                   Wat is Gezichten van Verzet?
                 </AccordionTrigger>
-                <AccordionContent className="text-[#e0d9c5]/90 leading-relaxed font-['Courier_New'] px-6 pb-6">
+                <AccordionContent className="text-[#e0d9c5] text-base leading-relaxed font-['Courier_New'] px-6 pb-6">
                   Gezichten van Verzet is een verhalende podcastserie van 1Almere over de levens van vier verzetsmensen 
                   naar wie straten zijn vernoemd in de Verzetswijk van Almere. De afleveringen zijn gebaseerd op het 
                   boek Gezichten van Verzetswijk Almere en vertellen hun verhalen in de ik-vorm, met gebruik van AI-stemmen.
@@ -67,7 +67,7 @@ export default function QandA() {
                 <AccordionTrigger className="text-xl font-['Bebas_Neue'] text-[#e0d9c5] tracking-wide px-6 py-4 hover:text-[#FF6B00]">
                   Waarom wilde 1Almere deze serie maken?
                 </AccordionTrigger>
-                <AccordionContent className="text-[#e0d9c5]/90 leading-relaxed font-['Courier_New'] px-6 pb-6">
+                <AccordionContent className="text-[#e0d9c5] text-base leading-relaxed font-['Courier_New'] px-6 pb-6">
                   Toen we begonnen met Gezichten van Verzet, wilden we méér doen dan herdenken. We wilden de verhalen van 
                   deze vier mensen opnieuw voelbaar maken: niet als standbeeld of straatnaambord, maar als mens van vlees 
                   en bloed. De oorlog ligt tachtig jaar achter ons, en juist daarom is het belangrijk om de morele keuzes, 
@@ -80,7 +80,7 @@ export default function QandA() {
                 <AccordionTrigger className="text-xl font-['Bebas_Neue'] text-[#e0d9c5] tracking-wide px-6 py-4 hover:text-[#FF6B00]">
                   Waarom is er gekozen voor AI in plaats van een traditionele aanpak?
                 </AccordionTrigger>
-                <AccordionContent className="text-[#e0d9c5]/90 leading-relaxed font-['Courier_New'] px-6 pb-6">
+                <AccordionContent className="text-[#e0d9c5] text-base leading-relaxed font-['Courier_New'] px-6 pb-6">
                   We wilden die verhalen van toen vertellen met de middelen van nu. We wilden laten zien wat er vandaag de 
                   dag technisch mogelijk is. Bij 1Almere zien we AI niet als vervanging van journalistiek, maar als een 
                   gereedschap om journalistieke producties te verrijken, te versnellen of om nieuwe vertelvormen te verkennen. 
@@ -93,7 +93,7 @@ export default function QandA() {
                 <AccordionTrigger className="text-xl font-['Bebas_Neue'] text-[#e0d9c5] tracking-wide px-6 py-4 hover:text-[#FF6B00]">
                   Waarom klinkt Helena Kuipers-Rietberg als een man?
                 </AccordionTrigger>
-                <AccordionContent className="text-[#e0d9c5]/90 leading-relaxed font-['Courier_New'] px-6 pb-6">
+                <AccordionContent className="text-[#e0d9c5] text-base leading-relaxed font-['Courier_New'] px-6 pb-6">
                   Daarnaast kozen we voor een verhalende vorm in de ik-vorm. Zo krijg je als luisteraar de indruk dat je 
                   naast iemand staat. De keuze voor een AI-stem was technisch én inhoudelijk: neutraal, ingetogen en betrouwbaar. 
                   De AI-stem vergde veel nabewerking: uitspraken van jaartallen, plaatsnamen, of Duitse woorden klopten vaak niet. 
@@ -106,7 +106,7 @@ export default function QandA() {
                 <AccordionTrigger className="text-xl font-['Bebas_Neue'] text-[#e0d9c5] tracking-wide px-6 py-4 hover:text-[#FF6B00]">
                   Hoe hebben jullie het sounddesign aangepakt?
                 </AccordionTrigger>
-                <AccordionContent className="text-[#e0d9c5]/90 leading-relaxed font-['Courier_New'] px-6 pb-6">
+                <AccordionContent className="text-[#e0d9c5] text-base leading-relaxed font-['Courier_New'] px-6 pb-6">
                   We vroegen ChatGPT ook om mee te denken over het sounddesign. Hierbij plaatsten we de tekst in scènes en vroegen 
                   aan de AI om suggesties voor muziek en geluidseffecten. Ook bij geluidseffecten hebben we opgelet dat ze 
                   historisch kloppen. In 1940 had de Nederlandse politie nog geen sirenes. Die hoor je bij ons dan ook niet. 
@@ -119,7 +119,7 @@ export default function QandA() {
                 <AccordionTrigger className="text-xl font-['Bebas_Neue'] text-[#e0d9c5] tracking-wide px-6 py-4 hover:text-[#FF6B00]">
                   Hoe zijn de scripts tot stand gekomen?
                 </AccordionTrigger>
-                <AccordionContent className="text-[#e0d9c5]/90 leading-relaxed font-['Courier_New'] px-6 pb-6">
+                <AccordionContent className="text-[#e0d9c5] text-base leading-relaxed font-['Courier_New'] px-6 pb-6">
                   De scripts zijn volledig gebaseerd op het boek Gezichten van Verzetswijk Almere. Maar dat zorgde ook voor 
                   een dilemma. In ChatGPT maakten we een prompt die een eerste versie van het script uitschreef, maar dit 
                   ging niet zonder slag of stoot. Soms waren feiten net niet juist, of werd een detail uit het boek verkeerd 
@@ -132,7 +132,7 @@ export default function QandA() {
                 <AccordionTrigger className="text-xl font-['Bebas_Neue'] text-[#e0d9c5] tracking-wide px-6 py-4 hover:text-[#FF6B00]">
                   Waarom zijn familieleden niet betrokken?
                 </AccordionTrigger>
-                <AccordionContent className="text-[#e0d9c5]/90 leading-relaxed font-['Courier_New'] px-6 pb-6">
+                <AccordionContent className="text-[#e0d9c5] text-base leading-relaxed font-['Courier_New'] px-6 pb-6">
                   Voor deze serie zijn familieleden niet actief benaderd. De verhalen zijn gebaseerd op het boek Gezichten 
                   van Verzetswijk Almere, dat ook zelf zorgvuldig is samengesteld. Omdat het gaat om mensen die een grote 
                   rol speelden in het collectieve geheugen van ons land, is ervoor gekozen om hun verhalen journalistiek 
@@ -145,7 +145,7 @@ export default function QandA() {
                 <AccordionTrigger className="text-xl font-['Bebas_Neue'] text-[#e0d9c5] tracking-wide px-6 py-4 hover:text-[#FF6B00]">
                   Wat wil 1Almere dat luisteraars meenemen uit deze serie?
                 </AccordionTrigger>
-                <AccordionContent className="text-[#e0d9c5]/90 leading-relaxed font-['Courier_New'] px-6 pb-6">
+                <AccordionContent className="text-[#e0d9c5] text-base leading-relaxed font-['Courier_New'] px-6 pb-6">
                   Sommige afleveringen raken aan moeilijke onderwerpen: liquidaties, angst, foute keuzes. We wilden dat niet 
                   uit de weg gaan. Geen heldenverering, geen zwart-wit, maar juist de grijze zones van het verzet tonen. 
                   Juist dat maakt deze verhalen nog altijd relevant. Wat we hopen dat je als luisteraar meeneemt? Misschien dit: 

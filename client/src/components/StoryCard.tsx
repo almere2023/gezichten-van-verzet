@@ -136,14 +136,14 @@ export default function StoryCard({ story }: StoryCardProps) {
       
       <div className="p-5 relative border-t border-[#3d3d3d]">
         {/* Basic info with vintage styling */}
-        <h3 className="text-xl font-['Bebas_Neue'] tracking-wide text-[#e0d9c5] mb-2">{story.title}</h3>
+        <h3 className="text-2xl font-['Bebas_Neue'] tracking-wide text-[#e0d9c5] mb-2">{story.title}</h3>
         
-        <div className="flex items-center text-[#e0d9c5]/70 mb-3 text-sm">
+        <div className="flex items-center text-[#e0d9c5] mb-3">
           <Calendar className="w-4 h-4 mr-1 inline" />
-          <span className="font-['Courier_New']">{story.year || "1940-1945"}</span>
+          <span className="font-['Courier_New'] text-base">{story.timeframe || "1940-1945"}</span>
         </div>
         
-        <p className="text-[#e0d9c5]/80 text-sm line-clamp-3 mb-5 font-light">{story.description}</p>
+        <p className="text-[#e0d9c5] text-base line-clamp-3 mb-5 font-normal">{story.description}</p>
         
         {/* Action button with worn, vintage look */}
         <motion.button 
@@ -158,7 +158,7 @@ export default function StoryCard({ story }: StoryCardProps) {
           {/* Light sweep effect on hover */}
           <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-all duration-700 ease-in-out"></div>
           
-          <span className="text-sm tracking-wide inline-flex items-center font-['Bebas_Neue'] relative z-10">
+          <span className="text-base tracking-wide inline-flex items-center font-['Bebas_Neue'] relative z-10">
             Luister naar mijn verhaal
             <span className="ml-2 transform group-hover:translate-x-1 transition-transform duration-300">→</span>
           </span>
