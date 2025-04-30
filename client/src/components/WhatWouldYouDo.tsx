@@ -176,8 +176,8 @@ export default function WhatWouldYouDo({ heroId = 1 }: WhatWouldYouDoProps) {
           <div className="relative">
             <div className="flex items-center">
               <FileBadge2 className="text-[#FF6B00] mr-2 hidden sm:block" size={24} />
-              <h2 className="relative text-xl sm:text-2xl font-['Bebas_Neue'] tracking-wide inline-block">
-                <span className="relative z-10">Wat zou jij hebben gedaan?</span>
+              <h2 className="relative text-xl sm:text-2xl font-['Bebas_Neue'] tracking-wide inline-block text-white">
+                <span className="relative z-10 text-white">Wat zou jij hebben gedaan?</span>
               </h2>
             </div>
           </div>
@@ -231,7 +231,7 @@ export default function WhatWouldYouDo({ heroId = 1 }: WhatWouldYouDoProps) {
                 <div className="h-8 w-8 sm:h-10 sm:w-10 flex items-center justify-center bg-[#1a1a1a] border border-[#FF6B00]/50 text-[#FF6B00] font-['Bebas_Neue'] text-lg mr-3">
                   {situation.id}
                 </div>
-                <h3 className="text-[#FF6B00] font-['Bebas_Neue'] text-lg sm:text-xl flex-1 relative group">
+                <h3 className="text-[#ffffff] font-['Bebas_Neue'] text-lg sm:text-xl flex-1 relative group">
                   <span>{situation.title}</span>
                   <div className="absolute left-0 bottom-0 w-[50%] h-0.5 bg-[#9b3a00]/20"></div>
                 </h3>
