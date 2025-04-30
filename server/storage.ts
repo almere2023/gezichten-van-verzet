@@ -123,7 +123,7 @@ export class MemStorage implements IStorage {
     this.addStory({
       title: "Samuel Esmeijer – Politieagent die zich keerde tegen het systeem",
       subtitle: "",
-      description: "Samuel Esmeijer (1919-1944) was een Nederlandse politieagent die zich bij het verzet aansloot. Hij weigerde zich bij de SS te voegen en kreeg oneervol ontslag. Als verzetsstrijder gebruikte hij de schuilnaam 'Paul' en werd leider van meerdere knokploegen in Rotterdam en Zuid-Holland. Hij coördineerde overvallen op distributiekantoren, gevangenissen en leidde de bevrijding van Joodse onderduikers. In november 1944 werd hij tijdens een verkenning bij de Willem III-kazerne in Apeldoorn neergeschoten door een Duitse officier.",
+      description: "",
       spotifyUrl: "https://open.spotify.com/episode/5er0vfLKgvF5R1gNHgN3gL",
       spotifyEmbedId: "5er0vfLKgvF5R1gNHgN3gL",
       audioFile: "/attached_assets/Gezichten van Verzet Samuel Esmeijer .MP3",
@@ -136,7 +136,7 @@ export class MemStorage implements IStorage {
     this.addStory({
       title: "Reinder 'Bies' de Lange – Kapitein in het verzet",
       subtitle: "Als kapitein bij de Generale Staf KNIL leidde Reinder 'Bies' de Lange het verzet in Nederlands-Indië",
-      description: "Reinder Gebbienus ('Biennus' of 'Bies') de Lange (1896-1943) was een Nederlandse kapitein en verzetsstrijder in Nederlands-Indië tijdens de Tweede Wereldoorlog. Onder de schuilnaam 'De Graaf' leidde hij de 'Groep de Lange' in Bandoeng, waar hij sabotage, wapendiefstal en communicatie met de geallieerden coördineerde. Na verraad werd hij op 27 augustus 1942 gearresteerd en op 12 april 1943 geëxecuteerd in Batavia-Antjol. Voor zijn moed werd hij postuum onderscheiden met de Militaire Willems-Orde, het Verzetsherdenkingskruis en de Verzetsster Oost-Azië.",
+      description: "",
       spotifyUrl: "https://open.spotify.com/episode/6c3CAo3VBADkswX15ctrue",
       spotifyEmbedId: "6c3CAo3VBADkswX15ctrue",
       audioFile: "",
@@ -149,7 +149,7 @@ export class MemStorage implements IStorage {
     this.addStory({
       title: "Helena Kuipers-Rietberg: Moeder van het verzet",
       subtitle: "Helena Kuipers-Rietberg was een van de oprichters van de Landelijke Organisatie voor Hulp aan Onderduikers (LO).",
-      description: "Helena Kuipers-Rietberg (1893-1944), ook bekend als 'Tante Riek', was een Nederlandse verzetsstrijdster tijdens de Tweede Wereldoorlog. Ze was een van de oprichters van de Landelijke Organisatie voor Hulp aan Onderduikers (LO), een van de grootste verzetsorganisaties in Nederland tijdens de oorlog. De LO hielp joden, verzetsstrijders en anderen die moesten onderduiken om aan de nazi's te ontsnappen. Helena werd in 1944 gearresteerd en naar het concentratiekamp Ravensbrück gedeporteerd, waar ze later dat jaar stierf. Haar bijdrage aan het verzet en haar moed worden tot op de dag van vandaag herdacht.",
+      description: "",
       spotifyUrl: "https://open.spotify.com/episode/1ezdL2LcfszVeIyHFB1MWZ",
       spotifyEmbedId: "1ezdL2LcfszVeIyHFB1MWZ",
       audioFile: "",
@@ -162,7 +162,7 @@ export class MemStorage implements IStorage {
     this.addStory({
       title: "Frans Duwaer: Meestervervalser voor het verzet",
       subtitle: "Frans Duwaer gebruikte zijn drukkerij om duizenden vervalste documenten te produceren die levens redden tijdens de bezetting.",
-      description: "Frans Duwaer (1911-1944) was een Nederlandse drukker en verzetsstrijder tijdens de Tweede Wereldoorlog. Hij gebruikte zijn drukkerij in Amsterdam om duizenden vervalste identiteitsbewijzen, stempels, en andere documenten te produceren die cruciaal waren voor het redden van levens. Naar schatting heeft zijn werk bijgedragen aan de redding van 66.000 mensen. Duwaer werd in 1944 verraden, gearresteerd en later door de nazi's geëxecuteerd. Zijn vakmanschap en moed waren van onschatbare waarde voor het Nederlandse verzet.",
+      description: "",
       spotifyUrl: "https://open.spotify.com/episode/1ezdL2LcfszVeIyHFB1MWZ",
       spotifyEmbedId: "1ezdL2LcfszVeIyHFB1MWZ",
       audioFile: "",
