@@ -247,6 +247,20 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
                       })}
                     </div>
                     
+                    {/* Link to external website for Reinder de Lange */}
+                    {story.id === 2 && (
+                      <div className="mt-8 mb-6">
+                        <a 
+                          href="https://4en5meialmere.nl/b4-c-kapitein-de-langestraat/" 
+                          target="_blank" 
+                          rel="noopener noreferrer" 
+                          className="inline-block bg-[#FF6B00] hover:bg-[#9b3a00] text-white font-['Bebas_Neue'] tracking-wide px-6 py-3 rounded-sm transition-all duration-300 transform hover:scale-105 shadow-md"
+                        >
+                          Lees zijn hele verhaal op de website van het comité 4 en 5 mei Almere
+                        </a>
+                      </div>
+                    )}
+                    
                     {/* Stamped "officielle" classification */}
                     <div className="mt-12 flex justify-end opacity-50">
                       <div className="border-2 border-[#e0d9c5]/40 rounded-sm px-4 py-2 rotate-[-5deg]">
