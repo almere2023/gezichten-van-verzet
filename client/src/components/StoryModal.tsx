@@ -75,8 +75,8 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
           {/* Vignette effect */}
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_0%,_rgba(0,0,0,0.7)_80%)] pointer-events-none"></div>
           
-          {/* Dramatic gradient overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-transparent"></div>
+          {/* Dramatic gradient overlay - aangepast om fade-to-black probleem te voorkomen */}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#121212]/90 via-[#121212]/50 to-transparent"></div>
           
           {/* Classified/top secret stamp */}
           <div className="absolute top-5 right-5 rotate-12 z-10 opacity-70">
@@ -205,14 +205,7 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
           </div>
         </div>
         
-        {/* Film frame flicker effect */}
-        <div className="absolute inset-0 pointer-events-none z-[60]">
-          <motion.div 
-            className="absolute inset-0 bg-black"
-            animate={{ opacity: [0, 0.02, 0, 0.01, 0] }}
-            transition={{ repeat: Infinity, duration: 10, times: [0, 0.2, 0.3, 0.35, 0.4] }}
-          />
-        </div>
+        {/* Film frame flicker effect verwijderd om fade-to-black probleem op te lossen */}
         
         {/* Film projection line effects */}
         <motion.div 
