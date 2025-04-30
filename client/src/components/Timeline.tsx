@@ -575,43 +575,78 @@ export default function Timeline({ events }: TimelineProps) {
   );
 
   return (
-    <section id="tijdlijn" className="py-16 px-4 bg-[hsl(var(--memorial-grey-50))]">
-      <div className="container mx-auto">
-        <h2 className="text-2xl md:text-3xl font-serif font-bold text-center mb-6">Tijdlijn van Verzet</h2>
-        <p className="text-center text-[hsl(var(--memorial-blue-800))] max-w-2xl mx-auto mb-8">
-          Volg de belangrijke momenten in de levens van vier verzetshelden. Selecteer een persoon om hun individuele tijdlijn te bekijken, of bekijk de complete chronologie.
-        </p>
+    <section id="tijdlijn" className="py-16 md:py-24 px-4 bg-gradient-to-b from-[hsl(var(--memorial-grey-100))] to-[hsl(var(--memorial-grey-50))] relative overflow-hidden">
+      {/* Decoratieve achtergrond elementen */}
+      <div className="absolute top-0 left-0 w-full h-full opacity-5 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJhIiB4PSIwIiB5PSIwIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjc1IiBzdGl0Y2hUaWxlcz0ic3RpdGNoIi8+PGZlQ29sb3JNYXRyaXggdHlwZT0ic2F0dXJhdGUiIHZhbHVlcz0iMCIvPjwvZmlsdGVyPjxwYXRoIGZpbHRlcj0idXJsKCNhKSIgb3BhY2l0eT0iLjA1IiBkPSJNMCAwaDMwMHYzMDBIMHoiLz48L3N2Zz4=')]"></div>
+      <div className="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-[hsl(var(--memorial-orange-500))] opacity-5 blur-3xl"></div>
+      <div className="absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-[hsl(var(--memorial-blue-500))] opacity-5 blur-3xl"></div>
+      
+      <div className="container mx-auto relative z-10">
+        <motion.div 
+          className="text-center max-w-2xl mx-auto mb-12"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+        >
+          <h2 className="font-['Bebas_Neue'] text-3xl md:text-5xl tracking-wide mb-4 text-[hsl(var(--memorial-blue-900))] drop-shadow-sm">Tijdlijn van Verzet</h2>
+          <div className="w-24 h-1 bg-[#FF6B00] mx-auto mb-6 rounded-full"></div>
+          <p className="text-lg text-[hsl(var(--memorial-blue-700))] leading-relaxed">
+            Volg de belangrijke momenten in de levens van vier verzetshelden. Selecteer een persoon om hun individuele tijdlijn te bekijken, of bekijk de complete chronologie.
+          </p>
+        </motion.div>
         
-        <HeroSelector />
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+        >
+          <HeroSelector />
+        </motion.div>
         
-        <div className="flex justify-center my-8">
+        <motion.div 
+          className="flex justify-center my-8"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+        >
           <div className="flex gap-2">
-            <button 
+            <motion.button 
               onClick={() => navigateTo('start')}
-              className="py-1 px-2 rounded text-sm bg-[hsl(var(--memorial-blue-900))] text-white hover:bg-[hsl(var(--memorial-blue-700))] transition-colors"
+              className="py-2 px-4 rounded text-sm bg-gradient-to-br from-[hsl(var(--memorial-blue-800))] to-[hsl(var(--memorial-blue-900))] text-white hover:from-[hsl(var(--memorial-blue-700))] hover:to-[hsl(var(--memorial-blue-800))] transition-colors shadow-md"
+              whileHover={{ y: -2, boxShadow: "0 4px 8px rgba(0,0,0,0.15)" }}
+              whileTap={{ y: 0, boxShadow: "0 2px 4px rgba(0,0,0,0.1)" }}
             >
               Begin
-            </button>
-            <button 
+            </motion.button>
+            <motion.button 
               onClick={() => navigateTo('middle')}
-              className="py-1 px-2 rounded text-sm bg-[hsl(var(--memorial-blue-900))] text-white hover:bg-[hsl(var(--memorial-blue-700))] transition-colors"
+              className="py-2 px-4 rounded text-sm bg-gradient-to-br from-[hsl(var(--memorial-blue-800))] to-[hsl(var(--memorial-blue-900))] text-white hover:from-[hsl(var(--memorial-blue-700))] hover:to-[hsl(var(--memorial-blue-800))] transition-colors shadow-md"
+              whileHover={{ y: -2, boxShadow: "0 4px 8px rgba(0,0,0,0.15)" }}
+              whileTap={{ y: 0, boxShadow: "0 2px 4px rgba(0,0,0,0.1)" }}
             >
               Midden
-            </button>
-            <button 
+            </motion.button>
+            <motion.button 
               onClick={() => navigateTo('end')}
-              className="py-1 px-2 rounded text-sm bg-[hsl(var(--memorial-blue-900))] text-white hover:bg-[hsl(var(--memorial-blue-700))] transition-colors"
+              className="py-2 px-4 rounded text-sm bg-gradient-to-br from-[hsl(var(--memorial-blue-800))] to-[hsl(var(--memorial-blue-900))] text-white hover:from-[hsl(var(--memorial-blue-700))] hover:to-[hsl(var(--memorial-blue-800))] transition-colors shadow-md"
+              whileHover={{ y: -2, boxShadow: "0 4px 8px rgba(0,0,0,0.15)" }}
+              whileTap={{ y: 0, boxShadow: "0 2px 4px rgba(0,0,0,0.1)" }}
             >
               Einde
-            </button>
+            </motion.button>
           </div>
-        </div>
+        </motion.div>
         
-        <div 
+        <motion.div 
           ref={timelineRef}
           className="relative max-h-[600px] overflow-y-auto pr-2 timeline-container"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.4 }}
         >
-          <div className="absolute top-0 bottom-0 left-1/2 w-0.5 bg-[hsl(var(--memorial-blue-900))] transform -translate-x-1/2"></div>
+          {/* Glow effect op de centrale lijn */}
+          <div className="absolute top-0 bottom-0 left-1/2 w-0.5 bg-gradient-to-b from-[hsl(var(--memorial-blue-600))] via-[hsl(var(--memorial-blue-500))] to-[hsl(var(--memorial-blue-600))] transform -translate-x-1/2 shadow-lg"></div>
           
           <div className="relative">
             {filteredEvents.map((event: any, index) => {
@@ -622,17 +657,23 @@ export default function Timeline({ events }: TimelineProps) {
                 <motion.div 
                   key={event.id}
                   id={`event-${event.id}`}
-                  className={`mb-8 flex justify-${isLeft ? 'start' : 'end'} relative timeline-item`}
+                  className={`mb-12 flex justify-${isLeft ? 'start' : 'end'} relative timeline-item`}
                   initial={{ opacity: 0, x: isLeft ? -50 : 50 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.5, delay: index * 0.05 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, margin: "-100px" }}
+                  transition={{ duration: 0.6, delay: index * 0.05 }}
                 >
                   {!isLeft && <div className="w-1/2"></div>}
                   
-                  <div className={`absolute top-4 left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full z-10`} style={{ backgroundColor: eventColor }}></div>
+                  {/* Animated pulse marker for timeline point */}
+                  <div className="absolute top-4 left-1/2 transform -translate-x-1/2 z-10">
+                    <div className="w-4 h-4 rounded-full" style={{ backgroundColor: eventColor }}></div>
+                    <div className="absolute inset-0 w-4 h-4 rounded-full animate-ping" 
+                      style={{ backgroundColor: eventColor, opacity: activeEvent === event.id ? 0.6 : 0.3 }}></div>
+                  </div>
                   
-                  <div 
-                    className={`w-5/12 p-4 rounded-lg shadow-md ${
+                  <motion.div 
+                    className={`w-5/12 p-4 rounded-lg shadow-md transition-all duration-300 ${
                       activeEvent === event.id 
                         ? 'ring-2 ring-offset-2 timeline-item-active' 
                         : 'hover:shadow-lg'
@@ -641,14 +682,21 @@ export default function Timeline({ events }: TimelineProps) {
                       backgroundColor: activeEvent === event.id 
                         ? eventColor 
                         : 'white',
-                      borderLeft: `4px solid ${eventColor}`
+                      borderLeft: `4px solid ${eventColor}`,
+                      boxShadow: activeEvent === event.id ? '0 10px 25px rgba(0,0,0,0.2)' : '0 4px 6px rgba(0,0,0,0.05)'
                     }}
                     onClick={() => setActiveEvent(activeEvent === event.id ? null : event.id)}
+                    whileHover={{ y: -5, boxShadow: "0 10px 25px rgba(0,0,0,0.1)" }}
+                    whileTap={{ y: 0, scale: 0.98 }}
                   >
                     <div className="flex items-center mb-2">
                       <div 
-                        className="rounded-full w-8 h-8 flex items-center justify-center mr-2 text-sm font-medium"
-                        style={{ backgroundColor: eventColor, color: 'white' }}
+                        className="rounded-full w-10 h-10 flex items-center justify-center mr-2 text-sm font-bold shadow-inner"
+                        style={{ 
+                          backgroundColor: eventColor, 
+                          color: 'white',
+                          textShadow: '0 1px 2px rgba(0,0,0,0.2)'
+                        }}
                       >
                         {event.year}
                       </div>
@@ -681,16 +729,18 @@ export default function Timeline({ events }: TimelineProps) {
                           const hero = getHeroById(heroId);
                           if (!hero) return null;
                           return (
-                            <div 
+                            <motion.div 
                               key={heroId}
-                              className="inline-flex items-center rounded-full px-2 py-1 text-xs"
+                              className="inline-flex items-center rounded-full px-2 py-1 text-xs font-medium shadow-sm"
                               style={{ 
                                 backgroundColor: activeEvent === event.id ? 'rgba(255,255,255,0.2)' : hero.color,
-                                color: activeEvent === event.id ? 'white' : 'white'
+                                color: 'white',
+                                textShadow: '0 1px 2px rgba(0,0,0,0.1)'
                               }}
+                              whileHover={{ scale: 1.05 }}
                             >
                               {hero.name.split(' ')[0]}
-                            </div>
+                            </motion.div>
                           );
                         })}
                       </div>
@@ -701,19 +751,21 @@ export default function Timeline({ events }: TimelineProps) {
                         href={event.spotifyLink} 
                         target="_blank" 
                         rel="noopener noreferrer"
-                        className={`mt-2 inline-flex items-center text-xs font-medium ${
+                        className={`mt-3 text-xs inline-flex items-center ${
                           activeEvent === event.id ? 'text-white hover:text-white/90' : 'text-[hsl(var(--memorial-orange-500))] hover:text-[hsl(var(--memorial-orange-600))]'
-                        }`}
+                        } font-medium transition-colors`}
+                        onClick={(e) => e.stopPropagation()}
                       >
-                        Luister de podcast <ExternalLink className="w-3 h-3 ml-1" />
+                        Luister op Spotify
+                        <ExternalLink className="w-3 h-3 ml-1" />
                       </a>
                     )}
-                  </div>
+                  </motion.div>
                 </motion.div>
               );
             })}
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
