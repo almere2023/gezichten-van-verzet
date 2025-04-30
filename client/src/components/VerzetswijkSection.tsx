@@ -47,7 +47,7 @@ export default function VerzetswijkSection() {
               <div className="absolute inset-0 opacity-5 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMTAiIGN5PSIxMCIgcj0iMSIgZmlsbD0iIzAwMCIvPjwvc3ZnPg==')] rounded-xl pointer-events-none"></div>
               
               <div className="font-sans leading-relaxed text-gray-700 space-y-6 relative z-10">
-                <p className="text-lg">
+                <p className="text-lg font-medium">
                   In januari 1992 ontvangt de gemeente Almere een brief van het Rijksinstituut voor Oorlogsdocumentatie (RIOD, het huidige NIOD).
                   In die brief staan dertig namen van verzetsmensen naar wie een straat zou kunnen worden vernoemd in de nog te bouwen Verzetswijk.
                 </p>
@@ -57,12 +57,12 @@ export default function VerzetswijkSection() {
                   <p className="italic text-gray-700 font-medium">De Verzetswijk heeft 27 straten, vier paden, een park en het Nationaal verzetsmonument met de naam Het Bos der Onverzettelijken.</p>
                 </div>
                 
-                <p>
+                <p className="text-base font-medium">
                   Een wijk met straatnamen van verzetsstrijders die nooit in Almere zijn geweest, omdat de stad simpelweg tijdens de Tweede Wereldoorlog 
                   niet bestond; het was nog water in die tijd. En toch is er een wijk, een bos en een park dat herinnert aan die periode.
                 </p>
                 
-                <p>
+                <p className="text-base font-medium">
                   Uiteindelijk zijn vijftien van de voorgestelde namen gebruikt, met een focus op dragers van het Verzetskruis 1940-1945 - 
                   de hoogste Nederlandse onderscheiding voor verzetsmensen, toegekend aan overleden verzetsstrijders.
                 </p>
@@ -75,7 +75,7 @@ export default function VerzetswijkSection() {
                 <span className="relative z-10">Wist u dat?</span>
                 <div className="w-2 h-2 rounded-full bg-[#ff6b00] ml-2"></div>
               </h3>
-              <p className="text-gray-700 font-sans leading-relaxed">
+              <p className="text-gray-700 font-sans leading-relaxed text-base font-medium">
                 De langste straat in de Verzetswijk is de Kapitein de Langestraat - een frivoliteit van de leden van de Naamgevingscommissie. 
                 Ook de ligging van de Oltman Thomsenstraat is geen toeval. De straat ligt parallel aan het spoor en Oltman Thomsen zat in het spoorwegverzet.
               </p>
@@ -121,7 +121,7 @@ export default function VerzetswijkSection() {
               {/* Verbeterde tekstopmaak met quotes */}
               <div className="pt-4 relative">
                 <span className="absolute -left-1 -top-1 text-5xl text-[#ff6b00]/20 font-serif">"</span>
-                <p className="text-gray-700 text-sm font-sans leading-relaxed pl-5 relative z-10">
+                <p className="text-gray-700 text-base font-sans leading-relaxed pl-5 relative z-10">
                   Als enige wijk in Almere krijgt de Verzetswijk bijschriften bij de namen, zodat men weet wat de persoon voor het verzet heeft betekend 
                   of waar de andere namen voor staan. Dit op nadrukkelijk verzoek van de Almeerse politiek en de Naamgevingscommissie.
                 </p>

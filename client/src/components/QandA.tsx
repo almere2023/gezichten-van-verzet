@@ -166,7 +166,7 @@ export default function QandA() {
             </div>
             
             <h3 className="font-['Bebas_Neue'] text-2xl mb-4 text-[#e0d9c5] tracking-wide relative z-10 pl-4 border-l-4 border-[#9b3a00]">Colofon</h3>
-            <p className="text-[#e0d9c5]/80 leading-relaxed mb-4 font-['Courier_New']">
+            <p className="text-[#e0d9c5] text-base leading-relaxed mb-4 font-['Courier_New']">
               Gezichten van Verzet is een podcastserie van 1Almere. Het project is inhoudelijk ontwikkeld en geproduceerd 
               door Vincent Smit, die ook hoofdredacteur is van 1Almere. De teksten zijn geschreven op basis van het boek 
               Gezichten van Verzetswijk Almere, in samenspraak met de auteurs Marco Penninkhof en Richard Schuurman. 
