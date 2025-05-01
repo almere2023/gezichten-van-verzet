@@ -114,10 +114,15 @@ export default function ResistanceStories({ stories }: ResistanceStoriesProps) {
               transition={{ duration: 0.8, delay: 0.5 }}
             />
           </motion.h2>
-          <p className="text-[#555] text-lg md:text-xl max-w-3xl mx-auto font-light leading-relaxed">
+          <motion.p 
+            className="text-[#555] text-lg md:text-xl max-w-3xl mx-auto font-light leading-relaxed"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.7, delay: 0.2 }}
+          >
             Ontdek de persoonlijke verhalen van moed en verzet tijdens de bezetting. 
             Elk verhaal brengt een uniek perspectief op de gebeurtenissen tijdens de Tweede Wereldoorlog.
-          </p>
+          </motion.p>
         </div>
         
         {/* Mobile carousel view */}
@@ -176,18 +181,12 @@ export default function ResistanceStories({ stories }: ResistanceStoriesProps) {
           </div>
         ) : (
           /* Desktop grid view */
-          <motion.div 
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 auto-rows-fr"
-            variants={container}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, margin: "-100px" }}
-          >
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 auto-rows-fr">
             {stories.map((story, index) => (
               <motion.div
                 key={story.id}
-                initial={{ opacity: 0, y: 50 }}
-                animate={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
               >
                 <div 
@@ -200,7 +199,7 @@ export default function ResistanceStories({ stories }: ResistanceStoriesProps) {
                 </div>
               </motion.div>
             ))}
-          </motion.div>
+          </div>
         )}
         
         {/* Story Modal */}
