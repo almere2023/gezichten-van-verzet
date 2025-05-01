@@ -6,10 +6,25 @@ import almereLogoImg from '../assets/1almere-logo.png';
 
 export default function Hero() {
   const [isVisible, setIsVisible] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   
   useEffect(() => {
     setIsVisible(true);
+    
+    // Detect mobile devices
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    
+    // Check on initial load
+    checkMobile();
+    
+    // Add resize listener
+    window.addEventListener('resize', checkMobile);
+    
+    // Clean up
+    return () => window.removeEventListener('resize', checkMobile);
   }, []);
   
   // Setup parallax scrolling effect with layoutEffect false to prevent hydration warnings
@@ -19,10 +34,10 @@ export default function Hero() {
     layoutEffect: false
   });
   
-  // Transform values for parallax elements
-  const backgroundY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
-  const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "60%"]);
-  const opacityHeader = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
+  // Transform values for parallax elements - disable on mobile
+  const backgroundY = useTransform(scrollYProgress, [0, 1], isMobile ? ["0%", "0%"] : ["0%", "30%"]);
+  const contentY = useTransform(scrollYProgress, [0, 1], isMobile ? ["0%", "0%"] : ["0%", "60%"]);
+  const opacityHeader = useTransform(scrollYProgress, [0, 0.6], [1, isMobile ? 0.7 : 0]);
 
   return (
     <section ref={sectionRef} className="relative text-white overflow-hidden h-screen">
