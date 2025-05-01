@@ -114,16 +114,10 @@ export default function ResistanceStories({ stories }: ResistanceStoriesProps) {
               transition={{ duration: 0.8, delay: 0.5 }}
             />
           </motion.h2>
-          <motion.p 
-            className="text-[#555] text-lg md:text-xl max-w-3xl mx-auto font-light leading-relaxed"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-          >
+          <p className="text-[#555] text-lg md:text-xl max-w-3xl mx-auto font-light leading-relaxed">
             Ontdek de persoonlijke verhalen van moed en verzet tijdens de bezetting. 
             Elk verhaal brengt een uniek perspectief op de gebeurtenissen tijdens de Tweede Wereldoorlog.
-          </motion.p>
+          </p>
         </div>
         
         {/* Mobile carousel view */}
