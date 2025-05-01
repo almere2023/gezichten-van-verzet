@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
-import { X, Clock, MapPin, Calendar, Headphones } from 'lucide-react';
+import { X, Clock, MapPin, Calendar, Headphones, BookOpen, Award, FileText } from 'lucide-react';
 import { Story } from '@shared/schema';
 import { samuelEsmeijerBio } from '../data/samuel-esmeijer-bio';
 import { reinderDeLangeBio } from '../data/reinder-de-lange-bio';
@@ -180,7 +180,7 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
                 whileTap={{ scale: 0.95 }}
                 className="relative px-6 py-3 font-['Bebas_Neue'] text-xl flex items-center group border-b-2 border-transparent"
               >
-                <FileBadge2 className="mr-2 text-[#FF6B00] transition-transform group-hover:rotate-12" size={18} />
+                <FileText className="mr-2 text-[#FF6B00] transition-transform group-hover:rotate-12" size={18} />
                 <span className="relative text-white opacity-70 group-hover:opacity-100 transition-opacity">
                   Dilemma's
                   <span className="absolute inset-0 bg-gradient-to-r from-transparent via-[#FF6B00]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></span>
@@ -337,7 +337,7 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
                     className="flex items-center text-xs font-['Courier_New'] text-[#FF6B00] hover:text-[#e0d9c5] transition-colors duration-300 group"
                   >
                     <span>Luister op Spotify</span>
-                    <ExternalLink className="ml-1 w-3 h-3 transition-transform group-hover:translate-x-1" />
+                    <X className="ml-1 w-3 h-3 transition-transform group-hover:translate-x-1" />
                   </a>
                 </div>
               </div>
