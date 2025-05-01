@@ -133,216 +133,186 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
           </div>
         </div>
         
-        <div className="p-6 text-[#e0d9c5] relative">
-          {/* Dynamic Background Pattern - animated subtle grid */}
-          <div className="absolute inset-0 opacity-5 pointer-events-none">
-            <motion.div 
-              className="w-full h-full bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+PGRlZnM+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTSAwIDEwIEwgNDAgMTAgTSAxMCAwIEwgMTAgNDAgTSAwIDIwIEwgNDAgMjAgTSAyMCAwIEwgMjAgNDAgTSAwIDMwIEwgNDAgMzAgTSAzMCAwIEwgMzAgNDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgb3BhY2l0eT0iMC4xIiBzdHJva2Utd2lkdGg9IjEiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JpZCkiLz48L3N2Zz4=')]"
-              animate={{ 
-                backgroundPosition: ['0px 0px', '40px 40px'],
-              }}
-              transition={{ 
-                repeat: Infinity, 
-                duration: 60,
-                ease: "linear"
-              }}
+        <div className="p-6 text-white relative">
+          {/* War-time paper background texture */}
+          <div className="absolute inset-0 opacity-10 pointer-events-none">
+            <div 
+              className="w-full h-full bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIj48ZmlsdGVyIGlkPSJhIj48ZmVUdXJidWxlbmNlIGJhc2VGcmVxdWVuY3k9Ii40IiBzdGl0Y2hUaWxlcz0ic3RpdGNoIiB0eXBlPSJmcmFjdGFsTm9pc2UiLz48ZmVEaWZmdXNlTGlnaHRpbmcgbGlnaHRpbmctY29sb3I9IiNmZmYiIHJlc3VsdD0iZGlmZnVzZSIgc3VyZmFjZVNjYWxlPSIxIj48ZmVEaXN0YW50TGlnaHQgYXppbXV0aD0iNDUiIGVsZXZhdGlvbj0iMzUiLz48L2ZlRGlmZnVzZUxpZ2h0aW5nPjxmZUNvbXBvc2l0ZSBpbj0iZGlmZnVzZSIgaW4yPSJTb3VyY2VHcmFwaGljIiBrMT0iMSIgazI9IjAiIGszPSIwIiBrND0iMCIgb3BlcmF0b3I9ImFyaXRobWV0aWMiIHJlc3VsdD0iY29tcG9zaXRlIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsdGVyPSJ1cmwoI2EpIiBvcGFjaXR5PSIuMiIvPjwvc3ZnPg==')]"
             />
           </div>
 
-          {/* Nav tabs for modal content - new interactive navigation */}
-          <div className="relative mb-8 border-b border-[#3d3d3d]">
-            <motion.div 
-              className="flex flex-wrap space-x-1"
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.4 }}
-            >
-              <motion.button 
-                whileHover={{ 
-                  backgroundColor: "rgba(255, 107, 0, 0.2)",
-                  transition: { duration: 0.2 }
-                }}
-                whileTap={{ scale: 0.95 }}
-                className="relative px-6 py-3 font-['Bebas_Neue'] text-xl flex items-center group border-b-2 border-[#FF6B00]"
-              >
-                <Headphones className="mr-2 text-[#FF6B00] transition-transform group-hover:rotate-12" size={18} />
-                <span className="relative text-white">
-                  Podcast
-                  <span className="absolute inset-0 bg-gradient-to-r from-transparent via-[#FF6B00]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></span>
-                </span>
-              </motion.button>
-              
-              <motion.button 
-                whileHover={{ 
-                  backgroundColor: "rgba(255, 107, 0, 0.2)",
-                  transition: { duration: 0.2 }
-                }}
-                whileTap={{ scale: 0.95 }}
-                className="relative px-6 py-3 font-['Bebas_Neue'] text-xl flex items-center group border-b-2 border-transparent"
-              >
-                <FileText className="mr-2 text-[#FF6B00] transition-transform group-hover:rotate-12" size={18} />
-                <span className="relative text-white opacity-70 group-hover:opacity-100 transition-opacity">
-                  Dilemma's
-                  <span className="absolute inset-0 bg-gradient-to-r from-transparent via-[#FF6B00]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></span>
-                </span>
-              </motion.button>
-              
-              <motion.button 
-                whileHover={{ 
-                  backgroundColor: "rgba(255, 107, 0, 0.2)",
-                  transition: { duration: 0.2 }
-                }}
-                whileTap={{ scale: 0.95 }}
-                className="relative px-6 py-3 font-['Bebas_Neue'] text-xl flex items-center group border-b-2 border-transparent"
-              >
-                <BookOpen className="mr-2 text-[#FF6B00] transition-transform group-hover:rotate-12" size={18} />
-                <span className="relative text-white opacity-70 group-hover:opacity-100 transition-opacity">
-                  Meer Info
-                  <span className="absolute inset-0 bg-gradient-to-r from-transparent via-[#FF6B00]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></span>
-                </span>
-              </motion.button>
-            </motion.div>
+          {/* Worn paper effect with stains */}
+          <div className="absolute inset-0 opacity-15 mix-blend-overlay pointer-events-none">
+            <div className="absolute top-[10%] left-[20%] w-32 h-32 rounded-full opacity-15 bg-[#5c3520] blur-xl"></div>
+            <div className="absolute bottom-[15%] right-[15%] w-40 h-40 rounded-full opacity-15 bg-[#5c3520] blur-xl"></div>
           </div>
-          
-          {/* Spotify Embed Player - with enhanced styling and animations */}
-          <motion.div 
-            className="mb-12"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          >
-            <div className="flex items-center justify-between mb-6">
-              <motion.h3 
-                initial={{ x: -10, opacity: 0 }}
-                animate={{ x: 0, opacity: 1 }}
-                transition={{ duration: 0.4, delay: 0.3 }}
-                className="relative text-2xl md:text-3xl font-['Bebas_Neue'] tracking-wide inline-flex items-center group"
-              >
-                <motion.span 
-                  className="relative z-10 text-white"
-                  animate={{ 
-                    textShadow: ['0 0 0px rgba(255,107,0,0)', '0 0 10px rgba(255,107,0,0.5)', '0 0 0px rgba(255,107,0,0)'] 
-                  }}
-                  transition={{ duration: 4, repeat: Infinity, repeatType: "reverse" }}
-                >
-                  Luister De Podcast
-                </motion.span>
-                <div className="absolute left-0 bottom-0 w-[30%] h-1.5 bg-[#9b3a00]/30 -z-10 translate-y-1 transition-all group-hover:w-full"></div>
-                <div className="absolute left-0 bottom-0 w-full scale-x-0 h-1.5 bg-[#9b3a00]/50 -z-10 translate-y-1 group-hover:scale-x-100 transition-transform origin-left"></div>
-                <Headphones className="ml-2 text-[#FF6B00]" size={24} />
-              </motion.h3>
-              
-              <motion.div 
-                initial={{ scale: 0.8, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ duration: 0.4, delay: 0.5 }}
-                className="hidden sm:flex items-center space-x-2"
-              >
-                <span className="text-[#e0d9c5]/60 text-sm font-['Courier_New']">Gemaakt door 1Almere</span>
-                <div className="w-2 h-2 rounded-full bg-[#FF6B00] animate-pulse"></div>
-              </motion.div>
+
+          {/* Old typewriter dented letters effect */}
+          <div className="absolute inset-0 opacity-5 mix-blend-overlay pointer-events-none">
+            <div 
+              className="w-full h-full" 
+              style={{
+                backgroundImage: 'repeating-linear-gradient(0deg, #000, #000 1px, transparent 1px, transparent 5px)',
+                backgroundSize: '100% 5px',
+              }}
+            ></div>
+          </div>
+
+          {/* Nav tabs for modal content - with war-time styling */}
+          <div className="relative mb-8">
+            {/* Vintage ink stamp marking above tabs */}
+            <div className="absolute -top-10 left-12 rotate-[-8deg] opacity-40 z-10">
+              <div className="border-[1px] border-[#FF6B00]/70 px-2 py-[2px] rounded-sm">
+                <div className="font-['Courier_New'] tracking-wider text-[10px] font-bold text-[#FF6B00]/80">
+                  GEHEIME DOCUMENTEN
+                </div>
+              </div>
             </div>
             
-            <motion.div 
-              className="relative bg-[#1a1a1a] border border-[#3d3d3d] rounded-sm overflow-hidden p-6 transition-all duration-300"
-              whileHover={{ boxShadow: "0 0 30px rgba(155,58,0,0.2)" }}
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.4 }}
-            >
-              {/* Animated wave decoration */}
-              <div className="absolute top-0 left-0 right-0 h-1 overflow-hidden">
-                <motion.div 
-                  className="h-full bg-gradient-to-r from-[#1a1a1a] via-[#FF6B00] to-[#1a1a1a]"
-                  animate={{ 
-                    x: ['-100%', '100%'],
-                  }}
-                  transition={{ 
-                    repeat: Infinity, 
-                    duration: 3,
-                    ease: "easeInOut"
-                  }}
-                />
+            {/* Tab bar with authentic border styling */}
+            <div className="border-b-2 border-[#3d3d3d] relative">
+              {/* Side staples effect */}
+              <div className="absolute -left-2 top-1/2 transform -translate-y-1/2 w-4 h-16 flex flex-col justify-around">
+                <div className="h-2 w-2 rounded-full bg-[#777] shadow-inner"></div>
+                <div className="h-2 w-2 rounded-full bg-[#777] shadow-inner"></div>
               </div>
               
-              {/* Decorative tech effect - vertical scanning line */}
-              <motion.div 
-                className="absolute top-12 bottom-12 w-[1px] bg-gradient-to-b from-transparent via-[#FF6B00]/70 to-transparent z-10 pointer-events-none"
-                animate={{ 
-                  left: ['0%', '100%', '0%'],
-                  opacity: [0, 1, 0]
-                }}
-                transition={{ 
-                  repeat: Infinity, 
-                  duration: 8,
-                  times: [0, 0.5, 1],
-                  ease: "easeInOut" 
-                }}
-              />
-
-              <div className="relative">
-                {/* Spotify player with enhanced frame */}
-                <div className="rounded-sm overflow-hidden border border-[#3d3d3d]">
-                  <div className="bg-[#121212] p-[1px] relative">
-                    {/* Subtle scan lines effect */}
-                    <div className="absolute inset-0 overflow-hidden opacity-10 mix-blend-overlay pointer-events-none">
-                      <div 
-                        className="w-full h-full" 
-                        style={{
-                          backgroundImage: 'repeating-linear-gradient(0deg, #fff, #fff 1px, transparent 1px, transparent 2px)',
-                          backgroundSize: '100% 2px',
-                        }}
-                      ></div>
-                    </div>
-                    
-                    {/* Enhanced iframe with glitch protection */}
-                    <iframe 
-                      src={spotifyEpisodeUrl}
-                      width="100%" 
-                      height="152" 
-                      frameBorder="0" 
-                      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
-                      loading="lazy"
-                      title="Gezichten van Verzet Podcast"
-                      className="rounded-none w-full z-10 relative"
-                      style={{
-                        colorScheme: 'dark',
-                        border: 'none',
-                        backgroundColor: '#121212',
-                        display: 'block',
-                      }}
-                    ></iframe>
-                  </div>
-                </div>
+              <div className="flex flex-wrap">
+                <button
+                  className="relative px-5 py-2 font-['Courier_New'] text-base flex items-center group border-b-2 border-[#FF6B00] font-bold bg-black/10 rounded-t-sm"
+                >
+                  <Headphones className="mr-2 text-[#FF6B00]" size={16} />
+                  <span className="relative text-white">
+                    PODCAST
+                  </span>
+                </button>
                 
-                {/* Vintage radio-like controls - purely decorative */}
-                <div className="mt-4 flex justify-between items-center">
-                  <div className="flex space-x-2">
-                    <motion.div 
-                      whileHover={{ scale: 1.2 }}
-                      whileTap={{ scale: 0.9 }}
-                      className="w-3 h-3 rounded-full bg-[#FF6B00]"
-                    />
-                    <motion.div 
-                      whileHover={{ scale: 1.2 }}
-                      whileTap={{ scale: 0.9 }}
-                      className="w-3 h-3 rounded-full bg-[#3d3d3d]"
-                    />
-                  </div>
-                  
-                  <a 
-                    href={spotifyEpisodeUrl.replace('/embed/', '/').split('?')[0]}
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="flex items-center text-xs font-['Courier_New'] text-[#FF6B00] hover:text-[#e0d9c5] transition-colors duration-300 group"
-                  >
-                    <span>Luister op Spotify</span>
-                    <X className="ml-1 w-3 h-3 transition-transform group-hover:translate-x-1" />
-                  </a>
+                <button
+                  className="relative px-5 py-2 font-['Courier_New'] text-base flex items-center group border-b-2 border-transparent hover:bg-[#1a1a1a]/60"
+                >
+                  <FileText className="mr-2 text-[#FF6B00]/70" size={16} />
+                  <span className="relative text-white/70">
+                    WAT ZOU JIJ DOEN?
+                  </span>
+                </button>
+                
+                <button
+                  className="relative px-5 py-2 font-['Courier_New'] text-base flex items-center group border-b-2 border-transparent hover:bg-[#1a1a1a]/60"
+                >
+                  <BookOpen className="mr-2 text-[#FF6B00]/70" size={16} />
+                  <span className="relative text-white/70">
+                    MEER INFO
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+          
+          {/* Vintage radio section - wartime propaganda styling */}
+          <div className="mb-10 border border-[#3d3d3d] bg-[#1a1a1a] relative overflow-hidden">
+            {/* Propaganda-style header banner */}
+            <div className="bg-[#1f1f1f] border-b border-[#3d3d3d] py-2 px-4 flex justify-between items-center">
+              <div className="flex items-center">
+                <div className="p-1 bg-[#FF6B00]/20 rounded-sm mr-2">
+                  <Headphones className="text-[#FF6B00]" size={16} />
+                </div>
+                <h3 className="font-['Courier_New'] text-base tracking-wider text-white font-bold">
+                  FRONTLINIE UITZENDING
+                </h3>
+              </div>
+              
+              {/* Simulated frequency dial */}
+              <div className="hidden sm:flex items-center">
+                <div className="text-xs font-['Courier_New'] text-white/70 mr-2">FM 94.5</div>
+                <div className="w-12 h-4 bg-[#252525] rounded-sm border border-[#3d3d3d] overflow-hidden relative">
+                  <div className="absolute top-0 left-0 h-full w-1 bg-[#FF6B00]" style={{ left: '60%' }}></div>
                 </div>
               </div>
-            </motion.div>
-          </motion.div>
+            </div>
+
+            {/* War-time radio console */}
+            <div className="p-6 relative">
+              {/* Diagonal classified overlay */}
+              <div className="absolute right-4 top-0 rotate-12 z-20 opacity-20">
+                <div className="border border-[#FF6B00] px-4 py-1 rounded-sm">
+                  <div className="text-[#FF6B00] text-xs font-['Courier_New'] tracking-wider font-bold">
+                    VERZETS UITZENDING
+                  </div>
+                </div>
+              </div>
+              
+              {/* Faux vintage radio dials */}
+              <div className="flex mb-6 space-x-5 justify-center sm:justify-start">
+                <div className="flex flex-col items-center">
+                  <div className="w-12 h-12 bg-[#252525] rounded-full border border-[#3d3d3d] flex items-center justify-center shadow-inner">
+                    <div className="w-4 h-4 bg-[#191919] border border-[#ff6b00]/30 rounded-full"></div>
+                  </div>
+                  <div className="text-xs text-white/60 mt-1 font-['Courier_New']">VOLUME</div>
+                </div>
+                
+                <div className="flex flex-col items-center">
+                  <div className="w-12 h-12 bg-[#252525] rounded-full border border-[#3d3d3d] flex items-center justify-center shadow-inner">
+                    <div className="w-2 h-8 bg-[#ff6b00] rounded-sm transform rotate-45"></div>
+                  </div>
+                  <div className="text-xs text-white/60 mt-1 font-['Courier_New']">KANAAL</div>
+                </div>
+              </div>
+              
+              {/* Improved Spotify embed with war-time frame */}
+              <div className="relative border-2 border-[#3d3d3d] bg-[#0c0c0c] rounded-sm overflow-hidden my-4">
+                {/* Vintage scan lines effect */}
+                <div className="absolute inset-0 mix-blend-overlay opacity-5 pointer-events-none">
+                  <div 
+                    className="w-full h-full" 
+                    style={{
+                      backgroundImage: 'repeating-linear-gradient(180deg, #fff, #fff 1px, transparent 1px, transparent 3px)',
+                      backgroundSize: '100% 3px',
+                    }}
+                  ></div>
+                </div>
+                
+                {/* Frame corners */}
+                <div className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-[#3d3d3d]"></div>
+                <div className="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-[#3d3d3d]"></div>
+                <div className="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-[#3d3d3d]"></div>
+                <div className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-[#3d3d3d]"></div>
+                
+                {/* Spotify player */}
+                <iframe 
+                  src={spotifyEpisodeUrl}
+                  width="100%" 
+                  height="152" 
+                  frameBorder="0" 
+                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+                  loading="lazy"
+                  title="Gezichten van Verzet Podcast"
+                  className="z-10"
+                  style={{
+                    colorScheme: 'dark',
+                    border: 'none',
+                    backgroundColor: 'transparent',
+                  }}
+                ></iframe>
+              </div>
+              
+              {/* Radio metadata panel */}
+              <div className="flex flex-wrap justify-between items-center mt-3 bg-[#141414] border border-[#3d3d3d] p-2 rounded-sm">
+                <div className="flex items-center">
+                  <div className="w-2 h-2 rounded-full bg-[#FF6B00] animate-pulse mr-2"></div>
+                  <span className="text-white/80 text-sm font-['Courier_New'] tracking-wide">ACTIEVE UITZENDING</span>
+                </div>
+                
+                <a 
+                  href={spotifyEpisodeUrl.replace('/embed/', '/').split('?')[0]}
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="text-xs font-['Courier_New'] text-[#FF6B00] hover:underline hover:text-white tracking-wide mt-2 sm:mt-0"
+                >
+                  BELUISTER OP SPOTIFY →
+                </a>
+              </div>
+            </div>
+          </div>
 
           {/* Interactive 'What would you do?' component - now enhanced */}
           <motion.div
@@ -374,175 +344,152 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
                 </div>
               </div>
               
-              <motion.div 
-                className="bg-[#242424] border border-[#3d3d3d] p-6 md:p-8 rounded-sm relative overflow-hidden"
-                whileHover={{ boxShadow: "0 0 30px rgba(155,58,0,0.15)" }}
-              >
-                {/* Enhanced paper texture */}
-                <div className="absolute inset-0 opacity-5 mix-blend-overlay bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIj48ZmlsdGVyIGlkPSJhIj48ZmVUdXJidWxlbmNlIGJhc2VGcmVxdWVuY3k9Ii4yIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIiB0eXBlPSJmcmFjdGFsTm9pc2UiLz48ZmVEaWZmdXNlTGlnaHRpbmcgbGlnaHRpbmctY29sb3I9IiNmZmYiIHJlc3VsdD0iZGlmZnVzZSIgc3VyZmFjZVNjYWxlPSIxIj48ZmVEaXN0YW50TGlnaHQgYXppbXV0aD0iNDUiIGVsZXZhdGlvbj0iMzUiLz48L2ZlRGlmZnVzZUxpZ2h0aW5nPjxmZUNvbXBvc2l0ZSBpbj0iZGlmZnVzZSIgaW4yPSJTb3VyY2VHcmFwaGljIiBrMT0iMSIgazI9IjAiIGszPSIwIiBrND0iMCIgb3BlcmF0b3I9ImFyaXRobWV0aWMiIHJlc3VsdD0iY29tcG9zaXRlIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsdGVyPSJ1cmwoI2EpIiBvcGFjaXR5PSIuMSIvPjwvc3ZnPg==')]"></div>
-                
-                {/* Coffee stain effect - purely decorative */}
-                <div className="absolute -bottom-10 -right-10 w-28 h-28 rounded-full bg-[#5c3520] opacity-[0.04] blur-lg"></div>
-                
-                {/* Enhanced story links - much more interactive */}
-                <motion.div 
-                  className="relative"
-                  initial={{ y: 20, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  transition={{ delay: 1.3, duration: 0.6 }}
-                >
-                  {story.id === 1 && (
-                    <div className="flex flex-col sm:flex-row items-start justify-between">
-                      <div className="max-w-md mb-6 sm:mb-0">
-                        <h4 className="text-2xl font-['Bebas_Neue'] tracking-wide text-[#e0d9c5] mb-3">
-                          Lees het complete verhaal
-                        </h4>
-                        <p className="text-[#e0d9c5]/80 font-['Courier_New'] text-sm mb-4">
-                          Ontdek de volledige geschiedenis van Samuel Esmeijer, inclusief zeldzame historische documenten en getuigenissen.
-                        </p>
-                      </div>
-                      <motion.a 
-                        href="https://4en5meialmere.nl/b5-c-samuel-esmeijerstraat/" 
-                        target="_blank" 
-                        rel="noopener noreferrer"
-                        className="relative overflow-hidden group flex items-center bg-[#FF6B00] hover:bg-[#9b3a00] text-white font-['Bebas_Neue'] tracking-wide px-6 py-3 rounded-sm transition-all duration-300 shadow-md"
-                        whileHover={{ 
-                          scale: 1.05,
-                          boxShadow: "0 10px 25px -5px rgba(155,58,0,0.4)"
-                        }}
-                        whileTap={{ scale: 0.98 }}
-                      >
-                        <span className="relative z-10">Bezoek de website van comité 4 en 5 mei Almere</span>
-                        <motion.div 
-                          className="absolute inset-0 opacity-20 bg-gradient-to-r from-transparent via-white to-transparent"
-                          initial={{ x: '-100%' }}
-                          whileHover={{ x: '100%' }}
-                          transition={{ duration: 0.6 }}
-                        />
-                        <Award className="ml-2 relative z-10 transition-transform group-hover:translate-x-1" size={16} />
-                      </motion.a>
+              {/* Wartime document styling */}
+              <div className="bg-[#181818] border-2 border-[#3d3d3d] rounded-none relative overflow-hidden">
+                {/* Document header with Nazi-era typewriter style */}
+                <div className="border-b-2 border-[#3d3d3d] bg-[#0f0f0f] p-3 flex justify-between items-center">
+                  <div className="flex items-center">
+                    <div className="flex items-center justify-center w-8 h-8 border-2 border-[#FF6B00]/30 rounded-full mr-3">
+                      <BookOpen size={16} className="text-[#FF6B00]" />
                     </div>
-                  )}
-                  
-                  {story.id === 2 && (
-                    <div className="flex flex-col sm:flex-row items-start justify-between">
-                      <div className="max-w-md mb-6 sm:mb-0">
-                        <h4 className="text-2xl font-['Bebas_Neue'] tracking-wide text-[#e0d9c5] mb-3">
-                          Lees het complete verhaal
-                        </h4>
-                        <p className="text-[#e0d9c5]/80 font-['Courier_New'] text-sm mb-4">
-                          Ontdek de volledige geschiedenis van Bies de Lange, inclusief zeldzame historische documenten en getuigenissen.
-                        </p>
+                    <div>
+                      <div className="text-white font-['Courier_New'] text-xs font-bold tracking-wider uppercase">
+                        DOSSIER {story.id <= 4 ? ['00721', '00493', '00156', '00385'][story.id-1] : '00000'}
                       </div>
-                      <motion.a 
-                        href="https://4en5meialmere.nl/b4-c-kapitein-de-langestraat/" 
-                        target="_blank" 
-                        rel="noopener noreferrer"
-                        className="relative overflow-hidden group flex items-center bg-[#FF6B00] hover:bg-[#9b3a00] text-white font-['Bebas_Neue'] tracking-wide px-6 py-3 rounded-sm transition-all duration-300 shadow-md"
-                        whileHover={{ 
-                          scale: 1.05,
-                          boxShadow: "0 10px 25px -5px rgba(155,58,0,0.4)"
-                        }}
-                        whileTap={{ scale: 0.98 }}
-                      >
-                        <span className="relative z-10">Bezoek de website van comité 4 en 5 mei Almere</span>
-                        <motion.div 
-                          className="absolute inset-0 opacity-20 bg-gradient-to-r from-transparent via-white to-transparent"
-                          initial={{ x: '-100%' }}
-                          whileHover={{ x: '100%' }}
-                          transition={{ duration: 0.6 }}
-                        />
-                        <Award className="ml-2 relative z-10 transition-transform group-hover:translate-x-1" size={16} />
-                      </motion.a>
-                    </div>
-                  )}
-                  
-                  {story.id === 3 && (
-                    <div className="flex flex-col sm:flex-row items-start justify-between">
-                      <div className="max-w-md mb-6 sm:mb-0">
-                        <h4 className="text-2xl font-['Bebas_Neue'] tracking-wide text-[#e0d9c5] mb-3">
-                          Lees het complete verhaal
-                        </h4>
-                        <p className="text-[#e0d9c5]/80 font-['Courier_New'] text-sm mb-4">
-                          Ontdek de volledige geschiedenis van Helena Kuipers-Rietberg, inclusief zeldzame historische documenten en getuigenissen.
-                        </p>
+                      <div className="text-[#e0d9c5]/60 font-['Courier_New'] text-xs tracking-wider uppercase">
+                        NEDERL. VERZET | {story.id <= 4 ? 
+                          ['ROTTERDAM', 'MEDAN', 'WINTERSWIJK', 'AMSTERDAM'][story.id-1] : 
+                          'ONBEKEND'
+                        }
                       </div>
-                      <motion.a 
-                        href="https://4en5meialmere.nl/b3-b-helena-kuipers-rietbergstraat/" 
-                        target="_blank" 
-                        rel="noopener noreferrer"
-                        className="relative overflow-hidden group flex items-center bg-[#FF6B00] hover:bg-[#9b3a00] text-white font-['Bebas_Neue'] tracking-wide px-6 py-3 rounded-sm transition-all duration-300 shadow-md"
-                        whileHover={{ 
-                          scale: 1.05,
-                          boxShadow: "0 10px 25px -5px rgba(155,58,0,0.4)"
-                        }}
-                        whileTap={{ scale: 0.98 }}
-                      >
-                        <span className="relative z-10">Bezoek de website van comité 4 en 5 mei Almere</span>
-                        <motion.div 
-                          className="absolute inset-0 opacity-20 bg-gradient-to-r from-transparent via-white to-transparent"
-                          initial={{ x: '-100%' }}
-                          whileHover={{ x: '100%' }}
-                          transition={{ duration: 0.6 }}
-                        />
-                        <Award className="ml-2 relative z-10 transition-transform group-hover:translate-x-1" size={16} />
-                      </motion.a>
-                    </div>
-                  )}
-                  
-                  {story.id === 4 && (
-                    <div className="flex flex-col sm:flex-row items-start justify-between">
-                      <div className="max-w-md mb-6 sm:mb-0">
-                        <h4 className="text-2xl font-['Bebas_Neue'] tracking-wide text-[#e0d9c5] mb-3">
-                          Lees het complete verhaal
-                        </h4>
-                        <p className="text-[#e0d9c5]/80 font-['Courier_New'] text-sm mb-4">
-                          Ontdek de volledige geschiedenis van Frans Duwaer, inclusief zeldzame historische documenten en getuigenissen.
-                        </p>
-                      </div>
-                      <motion.a 
-                        href="https://4en5meialmere.nl/b2-d-frans-duwaerstraat/" 
-                        target="_blank" 
-                        rel="noopener noreferrer"
-                        className="relative overflow-hidden group flex items-center bg-[#FF6B00] hover:bg-[#9b3a00] text-white font-['Bebas_Neue'] tracking-wide px-6 py-3 rounded-sm transition-all duration-300 shadow-md"
-                        whileHover={{ 
-                          scale: 1.05,
-                          boxShadow: "0 10px 25px -5px rgba(155,58,0,0.4)"
-                        }}
-                        whileTap={{ scale: 0.98 }}
-                      >
-                        <span className="relative z-10">Bezoek de website van comité 4 en 5 mei Almere</span>
-                        <motion.div 
-                          className="absolute inset-0 opacity-20 bg-gradient-to-r from-transparent via-white to-transparent"
-                          initial={{ x: '-100%' }}
-                          whileHover={{ x: '100%' }}
-                          transition={{ duration: 0.6 }}
-                        />
-                        <Award className="ml-2 relative z-10 transition-transform group-hover:translate-x-1" size={16} />
-                      </motion.a>
-                    </div>
-                  )}
-                </motion.div>
-                
-                {/* Enhanced stamped classification with animation */}
-                <motion.div 
-                  className="mt-12 flex justify-end"
-                  initial={{ rotate: -5, opacity: 0.3 }}
-                  animate={{ rotate: -5, opacity: 0.5 }}
-                  whileHover={{ scale: 1.1, opacity: 0.8 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <div className="relative border-2 border-[#e0d9c5]/40 rounded-sm px-4 py-2">
-                    {/* Stamp effect */}
-                    <div className="absolute inset-0 bg-[#3d3d3d]/10 mix-blend-overlay"></div>
-                    <div className="absolute inset-0 bg-gradient-to-br from-transparent to-[#000]/30"></div>
-                    
-                    <div className="text-[#e0d9c5] text-center font-['Courier_New'] tracking-wider text-sm font-bold relative">
-                      OFFICIELE DOCUMENTEN
                     </div>
                   </div>
-                </motion.div>
-              </motion.div>
+                  
+                  <div className="px-2 py-1 bg-[#FF6B00]/10 border border-[#3d3d3d] rounded-sm">
+                    <div className="text-[#FF6B00] font-['Courier_New'] text-xs font-bold">
+                      VERTROUWELIJK
+                    </div>
+                  </div>
+                </div>
+                
+                {/* Paper aged texture */}
+                <div className="absolute inset-0 opacity-8 mix-blend-overlay pointer-events-none z-0">
+                  <div 
+                    className="w-full h-full"
+                    style={{
+                      backgroundImage: "url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIj48ZmlsdGVyIGlkPSJhIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjUiIHN0aXRjaFRpbGVzPSJzdGl0Y2giLz48ZmVDb2xvck1hdHJpeCB2YWx1ZXM9IjAgMCAwIDAgMSAwIDAgMCAwIDEgMCAwIDAgMCAxIDAgMCAwIC4xIDAiLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWx0ZXI9InVybCgjYSkiLz48L3N2Zz4=')"
+                    }}
+                  ></div>
+                </div>
+                
+                {/* Document stains - coffee and ink */}
+                <div className="absolute top-1/3 right-10 w-16 h-16 rounded-full bg-[#5c3520] opacity-[0.03] blur-xl pointer-events-none"></div>
+                <div className="absolute bottom-1/4 left-5 w-12 h-12 rounded-full bg-[#000000] opacity-[0.05] blur-sm pointer-events-none"></div>
+                
+                {/* Document content with folder tab styling */}
+                <div className="p-6 relative z-10">
+                  {/* Side folder tabs */}
+                  <div className="absolute left-0 top-20 bg-[#FF6B00]/20 h-14 w-3 rounded-r-sm"></div>
+                  <div className="absolute left-0 top-40 bg-[#FF6B00]/20 h-10 w-3 rounded-r-sm"></div>
+                  <div className="absolute left-0 top-60 bg-[#FF6B00]/10 h-8 w-3 rounded-r-sm"></div>
+                  
+                  {/* Content */}
+                  <div className="mb-8">
+                    <h3 className="text-xl font-['Courier_New'] text-white font-bold tracking-wide mb-4 uppercase relative inline-block">
+                      AANVULLENDE INFORMATIE
+                      <div className="absolute left-0 bottom-0 w-full h-[2px] bg-[#FF6B00]/30"></div>
+                    </h3>
+                    
+                    {/* Typewriter document styling */}
+                    <div className="space-y-6 relative">
+                      {/* Page fold corner */}
+                      <div className="absolute -top-2 -right-2 w-12 h-12 bg-[#1a1a1a] transform rotate-45 border-l border-[#3d3d3d] opacity-80 z-10"></div>
+                      
+                      {/* Resistance fighter details formatted as wartime document */}
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 font-['Courier_New'] text-white">
+                        <div className="p-4 bg-[#1a1a1a]/70 border border-[#3d3d3d] rounded-sm">
+                          <div className="text-[#FF6B00]/70 text-xs font-bold mb-1 uppercase">NAAM</div>
+                          <div className="text-sm">{story.title.split('–')[0].trim()}</div>
+                        </div>
+                        
+                        <div className="p-4 bg-[#1a1a1a]/70 border border-[#3d3d3d] rounded-sm">
+                          <div className="text-[#FF6B00]/70 text-xs font-bold mb-1 uppercase">ACTIEF TIJDENS</div>
+                          <div className="text-sm">{story.timeframe}</div>
+                        </div>
+                        
+                        <div className="p-4 bg-[#1a1a1a]/70 border border-[#3d3d3d] rounded-sm">
+                          <div className="text-[#FF6B00]/70 text-xs font-bold mb-1 uppercase">LOCATIE</div>
+                          <div className="text-sm">{story.id <= 4 ? 
+                            ['Rotterdam', 'Nederlands-Indië', 'Winterswijk', 'Amsterdam'][story.id-1] : 'Onbekend'
+                          }</div>
+                        </div>
+                        
+                        <div className="p-4 bg-[#1a1a1a]/70 border border-[#3d3d3d] rounded-sm">
+                          <div className="text-[#FF6B00]/70 text-xs font-bold mb-1 uppercase">VERZETSACTIVITEIT</div>
+                          <div className="text-sm">{story.id <= 4 ? 
+                            ['Politieman in het verzet', 'Militair verzet', 'Onderduikershulp', 'Vervalser van documenten'][story.id-1] : 'Onbekend'
+                          }</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="mt-8">
+                    <div className="flex flex-wrap justify-between items-center">
+                      <div className="flex items-center mb-4 md:mb-0">
+                        <div className="mr-3 p-2 bg-[#1a1a1a] border border-[#3d3d3d] rounded-sm">
+                          <Award size={20} className="text-[#FF6B00]" />
+                        </div>
+                        <div>
+                          <h4 className="text-base font-['Courier_New'] text-white font-bold">
+                            VOOR MEER INFORMATIE
+                          </h4>
+                          <p className="text-[#e0d9c5]/60 text-sm font-['Courier_New']">
+                            Bezoek de officiële website
+                          </p>
+                        </div>
+                      </div>
+                      
+                      <a 
+                        href={story.id === 1 ? "https://4en5meialmere.nl/b5-c-samuel-esmeijerstraat/" :
+                             story.id === 2 ? "https://4en5meialmere.nl/b4-c-kapitein-de-langestraat/" :
+                             story.id === 3 ? "https://4en5meialmere.nl/b3-b-helena-kuipers-rietbergstraat/" :
+                             story.id === 4 ? "https://4en5meialmere.nl/b2-d-frans-duwaerstraat/" : "#"}
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        className="text-[#FF6B00] font-['Courier_New'] text-sm font-bold tracking-wider hover:text-white transition-colors flex items-center"
+                      >
+                        <span className="border-b border-[#FF6B00]/40 hover:border-white">BEKIJK DOSSIER</span>
+                        <Award className="ml-1 w-4 h-4" />
+                      </a>
+                    </div>
+                  </div>
+                  
+                  {/* Multiple "official" rubber stamps */}
+                  <div className="absolute bottom-6 right-10 rotate-12 opacity-20">
+                    <div className="border-2 border-[#FF0000]/70 rounded-sm px-4 py-1">
+                      <div className="text-[#FF0000]/90 text-center font-bold text-sm">
+                        GEARCHIVEERD
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="absolute top-10 right-20 -rotate-6 opacity-15">
+                    <div className="border-2 border-[#000000] rounded-sm px-3 py-1">
+                      <div className="text-[#000000] text-center font-bold text-xs">
+                        VERTROUWELIJK
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                {/* Paper holes for document binding */}
+                <div className="absolute left-[15px] inset-y-0 flex flex-col justify-around pointer-events-none">
+                  {[1, 2, 3, 4, 5].map((i) => (
+                    <div key={i} className="w-2 h-6 border border-[#3d3d3d] bg-black rounded-sm"></div>
+                  ))}
+                </div>
+              </div>
               
               {/* Decorative film strip sprocket holes - top */}
               <div className="absolute -top-4 left-0 right-0 h-4 overflow-hidden pointer-events-none">
