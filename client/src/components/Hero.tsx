@@ -2,6 +2,7 @@ import { Link } from 'wouter';
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import { useState, useEffect, useRef } from 'react';
 import verzetswijkImage from '@assets/Verzetswijk_achterzijde.png';
+import almereLogoImg from '../assets/1almere-logo.png';
 
 export default function Hero() {
   const [isVisible, setIsVisible] = useState(false);
@@ -81,6 +82,19 @@ export default function Hero() {
       >
         <div className="absolute top-1/4 left-1/3 w-[500px] h-[500px] rounded-full bg-[hsl(var(--memorial-orange-500))] blur-[120px] opacity-10"></div>
         <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] rounded-full bg-[hsl(var(--memorial-blue-500))] blur-[120px] opacity-10"></div>
+      </motion.div>
+
+      {/* 1Almere logo in top-left corner */}
+      <motion.div
+        className="absolute top-8 left-8 z-10"
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 1.5, duration: 0.8 }}
+      >
+        <div className="relative p-2 bg-black/50 backdrop-blur-md rounded-lg border border-white/10 shadow-[0_0_25px_rgba(0,0,0,0.3)]">
+          <img src={almereLogoImg} alt="1Almere" className="h-12 w-auto" />
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent animate-shimmer"></div>
+        </div>
       </motion.div>
 
       {/* Content container with parallax effect */}
