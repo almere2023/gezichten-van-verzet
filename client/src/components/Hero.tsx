@@ -7,6 +7,10 @@ export default function Hero() {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   
+  useEffect(() => {
+    setIsVisible(true);
+  }, []);
+  
   // Setup parallax scrolling effect with layoutEffect false to prevent hydration warnings
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -18,10 +22,6 @@ export default function Hero() {
   const backgroundY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
   const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "60%"]);
   const opacityHeader = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
-  
-  useEffect(() => {
-    setIsVisible(true);
-  }, []);
 
   return (
     <section ref={sectionRef} className="relative text-white overflow-hidden h-screen">
@@ -38,11 +38,16 @@ export default function Hero() {
         animate={{ scale: 1.0, opacity: 1 }}
         transition={{ duration: 2, ease: "easeOut" }}
       >
-        <img 
-          src={verzetswijkImage}
-          alt="Gezichten van Verzet - Verzetsheldenportret"
-          className="w-full h-full object-cover brightness-90 contrast-110"
-        />
+        <motion.div
+          style={{ y: backgroundY }}
+          className="w-full h-full"
+        >
+          <img 
+            src={verzetswijkImage}
+            alt="Gezichten van Verzet - Verzetsheldenportret"
+            className="w-full h-full object-cover brightness-90 contrast-110"
+          />
+        </motion.div>
         
         {/* Dramatic lighting overlay with better readability */}
         <motion.div 
@@ -78,8 +83,14 @@ export default function Hero() {
         <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] rounded-full bg-[hsl(var(--memorial-blue-500))] blur-[120px] opacity-10"></div>
       </motion.div>
 
-      {/* Content container */}
-      <div className="container max-w-6xl h-full mx-auto px-6 md:px-8 lg:px-12 flex items-center justify-center relative z-[5]">
+      {/* Content container with parallax effect */}
+      <motion.div 
+        style={{ 
+          y: contentY, 
+          opacity: opacityHeader 
+        }}
+        className="container max-w-6xl h-full mx-auto px-6 md:px-8 lg:px-12 flex items-center justify-center relative z-[5]"
+      >
         <div className="w-full md:w-4/5 lg:w-4/5 text-center">
           <AnimatePresence>
             {isVisible && (
@@ -124,7 +135,7 @@ export default function Hero() {
                         className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/40 to-transparent"
                         animate={{ x: ['-100%', '100%'] }}
                         transition={{ repeat: Infinity, duration: 2, ease: "easeInOut", repeatDelay: 0.5 }}
-                      />
+                      ></motion.div>
                     </motion.div>
                   </h1>
                 </motion.div>
@@ -145,7 +156,7 @@ export default function Hero() {
             )}
           </AnimatePresence>
         </div>
-      </div>
+      </motion.div>
       
       {/* Enhanced scroll indicator - better centered */}
       <motion.div 
@@ -164,7 +175,7 @@ export default function Hero() {
             className="w-2 h-3 bg-white/90 rounded-full"
             animate={{ y: [0, 8, 0] }}
             transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
-          />
+          ></motion.div>
         </motion.div>
       </motion.div>
     </section>

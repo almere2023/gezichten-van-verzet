@@ -19,6 +19,19 @@ const cardVariants = {
     transition: { 
       duration: 0.6
     }
+  },
+  hover: {
+    y: -8,
+    scale: 1.02,
+    transition: { 
+      duration: 0.4, 
+      ease: [0.22, 1, 0.36, 1] 
+    }
+  },
+  tap: { 
+    scale: 0.98,
+    y: -5,
+    transition: { duration: 0.1 }
   }
 };
 
@@ -62,8 +75,6 @@ export default function StoryCard({ story }: StoryCardProps) {
     });
   }, [controls]);
 
-  // Debug log removed
-
   return (
     <motion.div 
       ref={cardRef}
@@ -71,6 +82,7 @@ export default function StoryCard({ story }: StoryCardProps) {
       variants={cardVariants}
       animate={controls}
       whileHover="hover"
+      whileTap="tap"
       onHoverStart={() => setIsHovered(true)}
       onHoverEnd={() => setIsHovered(false)}
     >
@@ -87,6 +99,13 @@ export default function StoryCard({ story }: StoryCardProps) {
         </svg>
       </div>
 
+      {/* Film strip effect at the top */}
+      <div className="h-4 w-full flex justify-between px-2 bg-black">
+        {[...Array(12)].map((_, i) => (
+          <div key={i} className="w-2 h-full bg-[#333]"></div>
+        ))}
+      </div>
+      
       <div className="aspect-[4/5] relative overflow-hidden group">
         {/* Sepia tone overlay for war-time atmosphere */}
         <div className="absolute inset-0 bg-[#e0d9c5]/10 mix-blend-multiply z-10"></div>
@@ -96,6 +115,14 @@ export default function StoryCard({ story }: StoryCardProps) {
 
         {/* Orange highlight on hover */}
         <div className="absolute inset-0 bg-gradient-to-b from-[#9b3a00]/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 z-10"></div>
+        
+        {/* Fingerprint overlay - only visible on hover */}
+        <div className="absolute inset-0 opacity-0 group-hover:opacity-5 transition-opacity duration-700 z-10">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" className="w-full h-full">
+            <path d="M50 5C76.5 5 95 23.5 95 50S76.5 95 50 95 5 76.5 5 50 23.5 5 50 5" fill="#fff" fillOpacity=".15"/>
+            <path d="M50 2C22.4 1 0 23.4 0 51s22.4 49 49.9 49C1.7 70 29.9 99 57.5 99s49-22.4 49-49.9S84.1 1 56.5 1c-2.2 0-4.4 0-6.5.1z" fill="#fff" fillOpacity=".15"/>
+          </svg>
+        </div>
 
         <motion.div 
           className="h-full w-full"

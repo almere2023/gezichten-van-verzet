@@ -367,27 +367,54 @@ export default function WhatWouldYouDo({ heroId = 1 }: WhatWouldYouDoProps) {
                     <motion.button
                       onClick={() => handleChoiceSelect(choice.id)}
                       disabled={showResponse}
-                      whileHover={{ scale: 1.005, transition: { duration: 0.2 } }}
+                      whileHover={{ 
+                        scale: 1.01, 
+                        transition: { duration: 0.2 } 
+                      }}
+                      whileTap={{ 
+                        scale: 0.98, 
+                        transition: { duration: 0.1 } 
+                      }}
                       className={`w-full text-left p-5 border transition-all duration-300 font-['Courier_New'] flex items-center group rounded-sm relative overflow-hidden
                         ${selectedChoice === choice.id 
-                          ? 'bg-[#1a1a1a] border-[#FF6B00] text-white' 
+                          ? 'bg-[#1a1a1a] border-[#FF6B00] text-white shadow-[0_0_15px_rgba(255,107,0,0.15)]' 
                           : 'border-[#3d3d3d] text-white hover:bg-[#1a1a1a] hover:border-[#FF6B00]/50'}
-                        ${showResponse && selectedChoice !== choice.id ? 'opacity-40' : ''}
+                        ${showResponse && selectedChoice !== choice.id ? 'opacity-40 saturate-0' : ''}
                       `}
                     >
-                      {/* Decoratieve achtergrond voor geselecteerde keuze */}
+                      {/* Decoratieve achtergrond effecten */}
+                      <div className="absolute inset-0 opacity-10 mix-blend-overlay bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIj48ZmlsdGVyIGlkPSJhIj48ZmVUdXJidWxlbmNlIGJhc2VGcmVxdWVuY3k9Ii4yIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIiB0eXBlPSJmcmFjdGFsTm9pc2UiLz48ZmVEaWZmdXNlTGlnaHRpbmcgbGlnaHRpbmctY29sb3I9IiNmZmYiIHJlc3VsdD0iZGlmZnVzZSIgc3VyZmFjZVNjYWxlPSIxIj48ZmVEaXN0YW50TGlnaHQgYXppbXV0aD0iNDUiIGVsZXZhdGlvbj0iMzUiLz48L2ZlRGlmZnVzZUxpZ2h0aW5nPjxmZUNvbXBvc2l0ZSBpbj0iZGlmZnVzZSIgaW4yPSJTb3VyY2VHcmFwaGljIiBrMT0iMSIgazI9IjAiIGszPSIwIiBrND0iMCIgb3BlcmF0b3I9ImFyaXRobWV0aWMiIHJlc3VsdD0iY29tcG9zaXRlIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsdGVyPSJ1cmwoI2EpIiBvcGFjaXR5PSIuMSIvPjwvc3ZnPg==')]"></div>
+                      
+                      {/* Film grain effect */}
+                      <div className="absolute inset-0 opacity-20 mix-blend-overlay bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJhIiB4PSIwIiB5PSIwIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjc1IiBzdGl0Y2hUaWxlcz0ic3RpdGNoIi8+PGZlQ29sb3JNYXRyaXggdHlwZT0ic2F0dXJhdGUiIHZhbHVlcz0iMCIvPjwvZmlsdGVyPjxwYXRoIGZpbHRlcj0idXJsKCNhKSIgb3BhY2l0eT0iLjA1IiBkPSJNMCAwaDMwMHYzMDBIMHoiLz48L3N2Zz4=')]"></div>
+                      
+                      {/* Highlight effect for selected choice */}
                       {selectedChoice === choice.id && (
-                        <div className="absolute inset-0 bg-[#FF6B00]/5 pointer-events-none"></div>
+                        <>
+                          <div className="absolute inset-0 bg-[#FF6B00]/5 pointer-events-none"></div>
+                          <div className="absolute inset-0 box-border bg-[radial-gradient(ellipse_at_center,_transparent_0%,_rgba(255,107,0,0.2)_80%)] pointer-events-none"></div>
+                        </>
                       )}
                       
-                      <div className={`min-w-8 h-8 flex items-center justify-center mr-4 text-sm border-2 transition-all font-['Bebas_Neue']
+                      {/* Light sweep effect on hover */}
+                      <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-all duration-1500 ease-in-out"></div>
+                      
+                      {/* Choice indicator */}
+                      <div className={`min-w-8 h-8 flex items-center justify-center mr-4 text-sm border-2 rounded-sm transition-all transform group-hover:rotate-3 font-['Bebas_Neue']
                         ${selectedChoice === choice.id 
-                          ? 'border-[#FF6B00] bg-[#FF6B00]/20 text-[#FF6B00]' 
-                          : 'border-[#3d3d3d] group-hover:border-[#FF6B00]/50 group-hover:text-[#FF6B00]'}
+                          ? 'border-[#FF6B00] bg-[#FF6B00]/20 text-[#FF6B00] shadow-[0_0_10px_rgba(255,107,0,0.2)]' 
+                          : 'border-[#3d3d3d] group-hover:border-[#FF6B00]/50 group-hover:text-[#FF6B00] group-hover:bg-[#FF6B00]/10'}
                       `}>
                         {choice.id.slice(-1)}
                       </div>
-                      <span className="flex-1 text-base">{choice.text}</span>
+                      
+                      {/* Choice text */}
+                      <span className="flex-1 text-base relative z-10">{choice.text}</span>
+                      
+                      {/* Arrow indicator on hover */}
+                      <span className="ml-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-[#FF6B00] transform translate-x-[-10px] group-hover:translate-x-0 transition-transform">
+                        <ArrowRightCircle size={16} className="ml-1" />
+                      </span>
                     </motion.button>
                     
                     {/* Sam's reactie direct onder de geselecteerde keuze */}
