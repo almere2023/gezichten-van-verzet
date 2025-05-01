@@ -121,23 +121,34 @@ export default function Hero() {
                   transition={{ delay: 0.3, duration: 1 }}
                 >
                   <h1 className="px-4 text-center">
-                    <motion.div
-                      className="mb-3 inline-block"
-                      initial={{ opacity: 0, y: 100 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.4, duration: 0.8 }}
-                    >
-                      <span className="inline-block font-['Bebas_Neue'] text-5xl sm:text-6xl md:text-8xl lg:text-9xl tracking-tight leading-[0.9] text-white drop-shadow-[0_5px_15px_rgba(255,255,255,0.2)]">GEZICHTEN VAN</span>
-                    </motion.div>
-                    
-                    <motion.div 
-                      className="block mt-0"
-                      initial={{ opacity: 0, y: 100 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.6, duration: 0.8 }}
-                    >
-                      <span className="inline-block font-['Bebas_Neue'] text-5xl sm:text-6xl md:text-8xl lg:text-9xl tracking-tight leading-[0.9] text-[#FF6B00] drop-shadow-[0_5px_20px_rgba(255,107,0,0.35)]">VERZET</span>
-                    </motion.div>
+                    <div className="max-w-5xl mx-auto flex flex-col items-center">
+                      <motion.div
+                        className="mb-0 inline-block"
+                        initial={{ opacity: 0, y: 100 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.4, duration: 0.8 }}
+                      >
+                        <span className="inline-block font-['Bebas_Neue'] text-5xl sm:text-6xl md:text-8xl lg:text-9xl tracking-wider leading-[0.9] text-white drop-shadow-[0_5px_15px_rgba(255,255,255,0.2)]">GEZICHTEN</span>
+                      </motion.div>
+                      
+                      <motion.div 
+                        className="block"
+                        initial={{ opacity: 0, y: 100 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.5, duration: 0.8 }}
+                      >
+                        <span className="inline-block font-['Bebas_Neue'] text-5xl sm:text-6xl md:text-8xl lg:text-9xl tracking-wider leading-[0.9] text-white drop-shadow-[0_5px_15px_rgba(255,255,255,0.2)]">VAN</span>
+                      </motion.div>
+                      
+                      <motion.div 
+                        className="block mt-0"
+                        initial={{ opacity: 0, y: 100 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.6, duration: 0.8 }}
+                      >
+                        <span className="inline-block font-['Bebas_Neue'] text-5xl sm:text-6xl md:text-8xl lg:text-9xl tracking-wider leading-[0.9] text-[#FF6B00] drop-shadow-[0_5px_20px_rgba(255,107,0,0.35)]">VERZET</span>
+                      </motion.div>
+                    </div>
                     
                     <motion.div 
                       className="w-32 h-2 bg-gradient-to-r from-[#FF6B00] to-[#FF8A3D] mx-auto rounded-full mt-5 relative overflow-hidden"
@@ -156,12 +167,12 @@ export default function Hero() {
                 
                 {/* Tagline with improved readability */}
                 <motion.p 
-                  className="text-xl sm:text-2xl md:text-3xl max-w-2xl mx-auto mb-10 text-white font-light tracking-wide leading-relaxed text-shadow drop-shadow-xl"
+                  className="text-xl sm:text-2xl md:text-3xl max-w-3xl mx-auto mb-10 text-white font-light tracking-wide leading-relaxed text-shadow drop-shadow-xl"
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.8, duration: 0.8 }}
                 >
-                  Een podcast over moedige Nederlandse verzetsstrijders 
+                  <span className="block">Een podcast over moedige Nederlandse verzetsstrijders</span>
                   <span className="block mt-1">die hun leven riskeerden voor vrijheid en rechtvaardigheid.</span>
                 </motion.p>
                 
