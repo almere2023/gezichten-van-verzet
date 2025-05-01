@@ -161,6 +161,16 @@ export class MemStorage implements IStorage {
     
     this.addStory({
       title: "Frans Duwaer: Meestervervalser voor het verzet",
+      subtitle: "Frans Duwaer was een Amsterdamse drukker die duizenden valse persoonsbewijzen maakte voor het verzet",
+      description: "",
+      spotifyUrl: "https://open.spotify.com/episode/4eCkJoHpZ3vJh6x8mnsiaX",
+      spotifyEmbedId: "4eCkJoHpZ3vJh6x8mnsiaX",
+      audioFile: "",
+      duration: "10:23 minuten",
+      location: "Amsterdam",
+      timeframe: "1911-1944",
+      imageUrl: "/Frans_Duwaer(c)OGS.png"
+    });rzet",
       subtitle: "Frans Duwaer gebruikte zijn drukkerij om duizenden vervalste documenten te produceren die levens redden tijdens de bezetting.",
       description: "",
       spotifyUrl: "https://open.spotify.com/episode/1ezdL2LcfszVeIyHFB1MWZ",
