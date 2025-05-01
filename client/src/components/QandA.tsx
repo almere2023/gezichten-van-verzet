@@ -2,6 +2,7 @@
 import { motion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 import { useState } from 'react';
+import almereLogoImg from '../assets/1almere-logo.png';
 
 export default function QandA() {
   const [openQuestion, setOpenQuestion] = useState<number | null>(null);
@@ -118,9 +119,17 @@ export default function QandA() {
               Ze kunnen zich niet uitspreken. Wat wij hebben geprobeerd te doen met deze podcast is niet alleen 
               over hen praten, maar jou als luisteraar het gevoel geven alsof je naast ze staat.
             </p>
-            <p className="text-[#e0d9c5] font-medium">
-              Meer informatie: <a href="https://www.1almere.nl" className="text-[#FF6B00] hover:text-[#e0d9c5] transition-colors" target="_blank" rel="noopener noreferrer">www.1almere.nl</a>
-            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-between mt-6">
+              <p className="text-[#e0d9c5] font-medium mb-4 sm:mb-0">
+                Meer informatie: <a href="https://www.1almere.nl" className="text-[#FF6B00] hover:text-[#e0d9c5] transition-colors" target="_blank" rel="noopener noreferrer">www.1almere.nl</a>
+              </p>
+              <div className="flex items-center relative">
+                <div className="absolute inset-0 bg-[#9b3a00]/10 mix-blend-overlay rounded-md"></div>
+                <div className="relative p-2 border border-[#FF6B00]/20 rounded-md bg-[#1a1a1a] shadow-[0_0_15px_rgba(255,107,0,0.1)]">
+                  <img src={almereLogoImg} alt="1Almere logo" className="h-10 w-auto relative z-10" />
+                </div>
+              </div>
+            </div>
           </div>
         </motion.div>
       </div>
