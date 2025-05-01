@@ -183,25 +183,27 @@ export default function Hero() {
         </div>
       </motion.div>
       
-      {/* Enhanced scroll indicator - better centered */}
+      {/* Enhanced scroll indicator - better positioned to avoid text overlap */}
       <motion.div 
-        className="absolute bottom-10 left-0 right-0 mx-auto w-max flex flex-col items-center z-10"
+        className="absolute bottom-8 right-8 flex flex-col items-center z-30"
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 2, duration: 1 }}
       >
-        <span className="text-white/90 text-sm font-medium mb-2 tracking-wide text-center">Scroll naar beneden</span>
-        <motion.div 
-          className="w-8 h-16 border-2 border-white/50 rounded-full flex justify-center p-2 mx-auto"
-          animate={{ y: [0, 10, 0] }}
-          transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
-        >
+        <div className="bg-black/50 backdrop-blur-md p-3 rounded-lg border border-white/10 shadow-lg">
+          <span className="text-white/90 text-xs font-medium mb-2 tracking-wide text-center block">Scroll naar beneden</span>
           <motion.div 
-            className="w-2 h-3 bg-white/90 rounded-full"
-            animate={{ y: [0, 8, 0] }}
+            className="w-6 h-12 border-2 border-white/50 rounded-full flex justify-center p-1.5 mx-auto"
+            animate={{ y: [0, 5, 0] }}
             transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
-          ></motion.div>
-        </motion.div>
+          >
+            <motion.div 
+              className="w-1.5 h-2.5 bg-white/90 rounded-full"
+              animate={{ y: [0, 5, 0] }}
+              transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
+            ></motion.div>
+          </motion.div>
+        </div>
       </motion.div>
     </section>
   );
