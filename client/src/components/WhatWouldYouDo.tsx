@@ -229,6 +229,7 @@ export default function WhatWouldYouDo({ heroId = 1 }: WhatWouldYouDoProps) {
   // Kies de juiste situaties op basis van heroId
   const activeSituations = 
     heroId === 2 ? biesSituations : 
+    heroId === 3 ? helenaSituations :
     heroId === 4 ? fransSituations :
     samuelSituations;
   
@@ -239,6 +240,9 @@ export default function WhatWouldYouDo({ heroId = 1 }: WhatWouldYouDoProps) {
   if (heroId === 2) {
     heroName = "Bies de Lange";
     heroYears = "1896-1943";
+  } else if (heroId === 3) {
+    heroName = "Helena Kuipers-Rietberg";
+    heroYears = "1893-1944";
   } else if (heroId === 4) {
     heroName = "Frans Duwaer";
     heroYears = "1911-1944";
@@ -398,7 +402,7 @@ export default function WhatWouldYouDo({ heroId = 1 }: WhatWouldYouDoProps) {
                         <div className="flex items-center mb-2">
                           <Award className="text-[#FF6B00] mr-2" size={16} />
                           <h5 className="text-white font-['Bebas_Neue'] tracking-wide text-base">
-                            Wat {heroId === 2 ? "Bies" : "Samuel"} deed:
+                            Wat {heroId === 2 ? "Bies" : heroId === 3 ? "Helena" : heroId === 4 ? "Frans" : "Samuel"} deed:
                           </h5>
                         </div>
                         <p className="text-white font-['Courier_New'] text-base leading-relaxed">
@@ -439,6 +443,10 @@ export default function WhatWouldYouDo({ heroId = 1 }: WhatWouldYouDoProps) {
               <p className="text-white font-['Courier_New'] text-base leading-relaxed mb-4">
                 {heroId === 2 
                   ? `De keuzes die Bies de Lange maakte waren uitzonderlijk — en gevaarlijk. Als kapitein in Nederlands-Indië stond hij voor moeilijke beslissingen onder Japanse bezetting. Niet iedereen kon of durfde zulke stappen te zetten. Vaak speelden ook angst, gezin, geloof en persoonlijke omstandigheden mee.`
+                  : heroId === 3
+                  ? `Helena Kuipers-Rietberg maakte keuzes die voortkwamen uit haar geloof, haar netwerk en haar plichtsgevoel. Ze zocht niet de voorgrond — maar liet zich ook niet tegenhouden. Haar kracht zat in het verbinden van mensen, in volhouden ondanks alles.`
+                  : heroId === 4
+                  ? `Frans Duwaer zette zijn vak, zijn bedrijf en zijn leven in voor een verzetsoperatie waarin papier levens redde. Hij koos voor precisie en verantwoordelijkheid — voor stilte in plaats van erkenning. Zijn keuzes waren technisch én moreel.`
                   : `De keuzes die Sam Esmeijer maakte waren uitzonderlijk — en gevaarlijk. Niet iedereen kon of durfde zulke stappen te zetten. Vaak speelden ook angst, gezin, geloof en persoonlijke omstandigheden mee.`
                 }
               </p>

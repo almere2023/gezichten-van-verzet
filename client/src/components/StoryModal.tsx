@@ -196,9 +196,11 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
             </div>
           </div>
 
-          {/* Interactive 'What would you do?' component - voor Samuel Esmeijer en Bies de Lange */}
+          {/* Interactive 'What would you do?' component - voor alle verzetshelden */}
           {story.id === 1 && <WhatWouldYouDo heroId={1} />}
           {story.id === 2 && <WhatWouldYouDo heroId={2} />}
+          {story.id === 3 && <WhatWouldYouDo heroId={3} />}
+          {story.id === 4 && <WhatWouldYouDo heroId={4} />}
           
           {/* Story Content with Vintage Styling */}
           <div className="prose lg:prose-lg max-w-none prose-headings:font-['Bebas_Neue'] prose-headings:tracking-wide prose-headings:text-[#e0d9c5] prose-p:text-[#e0d9c5] prose-p:font-normal">
