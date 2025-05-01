@@ -1,17 +1,30 @@
 import { Link } from 'wouter';
-import { motion, AnimatePresence } from 'framer-motion';
-import { useState, useEffect } from 'react';
+import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
+import { useState, useEffect, useRef } from 'react';
 import verzetswijkImage from '@assets/Verzetswijk_achterzijde.png';
 
 export default function Hero() {
   const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  
+  // Setup parallax scrolling effect with layoutEffect false to prevent hydration warnings
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+    layoutEffect: false
+  });
+  
+  // Transform values for parallax elements
+  const backgroundY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
+  const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "60%"]);
+  const opacityHeader = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
   
   useEffect(() => {
     setIsVisible(true);
   }, []);
 
   return (
-    <section className="relative text-white overflow-hidden h-screen">
+    <section ref={sectionRef} className="relative text-white overflow-hidden h-screen">
       {/* Base dark background */}
       <div className="absolute inset-0 bg-black z-0"></div>
       
