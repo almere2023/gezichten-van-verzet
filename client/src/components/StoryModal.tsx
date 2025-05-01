@@ -419,7 +419,7 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
                           whileHover={{ x: '100%' }}
                           transition={{ duration: 0.6 }}
                         />
-                        <ExternalLink className="ml-2 relative z-10 transition-transform group-hover:translate-x-1" size={16} />
+                        <Award className="ml-2 relative z-10 transition-transform group-hover:translate-x-1" size={16} />
                       </motion.a>
                     </div>
                   )}
@@ -452,7 +452,7 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
                           whileHover={{ x: '100%' }}
                           transition={{ duration: 0.6 }}
                         />
-                        <ExternalLink className="ml-2 relative z-10 transition-transform group-hover:translate-x-1" size={16} />
+                        <Award className="ml-2 relative z-10 transition-transform group-hover:translate-x-1" size={16} />
                       </motion.a>
                     </div>
                   )}
@@ -485,7 +485,7 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
                           whileHover={{ x: '100%' }}
                           transition={{ duration: 0.6 }}
                         />
-                        <ExternalLink className="ml-2 relative z-10 transition-transform group-hover:translate-x-1" size={16} />
+                        <Award className="ml-2 relative z-10 transition-transform group-hover:translate-x-1" size={16} />
                       </motion.a>
                     </div>
                   )}
@@ -518,7 +518,7 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
                           whileHover={{ x: '100%' }}
                           transition={{ duration: 0.6 }}
                         />
-                        <ExternalLink className="ml-2 relative z-10 transition-transform group-hover:translate-x-1" size={16} />
+                        <Award className="ml-2 relative z-10 transition-transform group-hover:translate-x-1" size={16} />
                       </motion.a>
                     </div>
                   )}
