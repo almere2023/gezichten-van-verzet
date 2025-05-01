@@ -122,8 +122,99 @@ const biesSituations: Situation[] = [
   }
 ];
 
-// Standaard wordt Samuel's situaties gebruikt, maar we kunnen switchen naar andere verzetshelden
-const situations: Situation[] = samuelSituations;
+const helenaSituations: Situation[] = [
+  {
+    id: 1,
+    title: "Situatie 1 – Jongens moeten naar Duitsland",
+    description: "De bezetter roept jonge mannen op voor dwangarbeid. Je kent gezinnen die in paniek zijn. Je huis is ruim, maar je hebt een gezin met vijf kinderen.",
+    choices: [
+      { id: "1A", text: "Ik verwijs mensen door naar anderen." },
+      { id: "1B", text: "Ik bied hulp als er echt geen andere opties zijn." },
+      { id: "1C", text: "Ik stel mijn huis actief open als schuiladres." }
+    ],
+    samResponse: "Helena en haar man boden direct onderdak. Hun huis in Winterswijk werd een belangrijk schuiladres, bekend bij onderduikers als dat van 'Tante Riek' en 'Oom Piet'."
+  },
+  {
+    id: 2,
+    title: "Situatie 2 – Je kunt het verzet helpen organiseren",
+    description: "Dominee Frits Slomp is ondergedoken. Hij wil iets doen, maar twijfelt. Jij kent het veld, en je weet hoe hard een landelijke structuur nodig is.",
+    choices: [
+      { id: "2A", text: "Ik luister en laat hem zelf beslissen." },
+      { id: "2B", text: "Ik wijs hem op zijn verantwoordelijkheid, maar laat de keuze aan hem." },
+      { id: "2C", text: "Ik spreek hem direct aan en vraag hem het voortouw te nemen." }
+    ],
+    samResponse: "Helena legde hem een duidelijke vraag voor: \"Is het werkelijk zo erg je leven te geven, als daarmee duizenden jongens worden gered?\" Maar ze dwong hem niet. Slomp dacht na, en besloot: \"Ik doe het.\" Zo werd de LO geboren."
+  },
+  {
+    id: 3,
+    title: "Situatie 3 – De druk wordt te groot",
+    description: "Je huis is vol, je gezondheid lijdt eronder, de buurt roddelt. Familie zegt: stop, dit gaat mis. Maar de hulpvraag groeit met de dag.",
+    choices: [
+      { id: "3A", text: "Ik trek me terug om bij te komen." },
+      { id: "3B", text: "Ik blijf actief, maar op kleinere schaal." },
+      { id: "3C", text: "Ik ga door zoals ik begonnen ben." }
+    ],
+    samResponse: "Helena bleef actief, maar paste zich aan. Ze reisde minder vanuit huis, zocht hulp van anderen, en verdeelde het werk. Haar man zei later: \"Het was op het laatst geen leven meer.\" Maar ze hield vol."
+  },
+  {
+    id: 4,
+    title: "Situatie 4 – Je moet onderduiken",
+    description: "De Sicherheitsdienst is je op het spoor. Je kunt onderduiken, maar alleen als je volledig stopt. Geen werk, geen contact. Je wordt afhankelijk van anderen.",
+    choices: [
+      { id: "4A", text: "Ik respecteer de voorwaarden — veiligheid eerst." },
+      { id: "4B", text: "Ik probeer toch weer in beweging te komen." },
+      { id: "4C", text: "Ik vlucht naar het buitenland." }
+    ],
+    samResponse: "Helena dook onder bij een sigarenfabrikant in Bennekom, maar vroeg via-via om valse papieren. Toen die werden onderschept, viel de SD binnen. Ze werd gearresteerd en uiteindelijk gedeporteerd naar Ravensbrück."
+  }
+];
+
+const fransSituations: Situation[] = [
+  {
+    id: 1,
+    title: "Situatie 1 – Je drukpers wordt een wapen",
+    description: "Je bent een gerespecteerd vakdrukker. Via contacten uit de kunstwereld word je gevraagd om persoonsbewijzen te vervalsen voor onderduikers. Je weet: als je instapt, is er geen weg terug. Dit werk is illegaal, levensgevaarlijk, en je kunt niemand in vertrouwen nemen.",
+    choices: [
+      { id: "1A", text: "Ik weiger. Mijn vak is kunst, geen sabotage." },
+      { id: "1B", text: "Ik help op kleine schaal, zolang ik anoniem blijf." },
+      { id: "1C", text: "Ik gebruik mijn drukpers bewust als wapen en sluit me aan." }
+    ],
+    samResponse: "Frans sloot zich aan bij de Persoonsbewijzencentrale. Hij maakte van zijn drukkerij een ondergrondse werkplaats. In het geheim drukte hij op zondagen tienduizenden valse persoonsbewijzen en bonkaarten. Hij nam technische en morele verantwoordelijkheid voor de vervalsingen."
+  },
+  {
+    id: 2,
+    title: "Situatie 2 – Je kunt je medewerkers in gevaar brengen",
+    description: "Je kunt dit werk niet alleen doen. Je hebt hulp nodig van mensen in je eigen bedrijf. Hoe meer mensen meedoen, hoe groter de kans dat het uitkomt. Maar zonder hen red je het niet.",
+    choices: [
+      { id: "2A", text: "Ik werk alleen. Zo neem ik geen risico met andermans leven." },
+      { id: "2B", text: "Ik laat anderen meewerken, maar vertel ze zo min mogelijk." },
+      { id: "2C", text: "Ik betrek alleen de meest betrouwbare mensen en deel het risico." }
+    ],
+    samResponse: "Frans betrok een klein aantal medewerkers, op basis van vertrouwen. Ze werkten in volledige stilte, op momenten dat niemand anders aanwezig was. Hij nam alle verantwoordelijkheid op zich om hen te beschermen. Tot het eind bleef hij volhouden dat hij alleen handelde."
+  },
+  {
+    id: 3,
+    title: "Situatie 3 – De SD komt dichterbij",
+    description: "Na de arrestatie van je collega Gerrit Jan van der Veen is het duidelijk: jullie groep wordt gevolgd. Anderen smeken je om onder te duiken. Je weet dat je arrestatie elk moment kan komen.",
+    choices: [
+      { id: "3A", text: "Ik duik onder. Ik ben te belangrijk voor het werk." },
+      { id: "3B", text: "Ik verhuis naar een ander adres, maar blijf werken." },
+      { id: "3C", text: "Ik blijf waar ik ben, uit overtuiging en loyaliteit." }
+    ],
+    samResponse: "Frans weigerde onder te duiken. Hij geloofde in zijn taak en wilde solidair zijn met zijn verzetsgenoten. In zijn afscheidsbrief schreef hij dat hij dit besluit bewust had genomen, en dat hij er geen spijt van had."
+  },
+  {
+    id: 4,
+    title: "Situatie 4 – Je kunt schuld afschuiven",
+    description: "Je zit gevangen. De SD ondervraagt je. Je weet dat als je wijst naar anderen, je misschien je eigen leven redt. De druk is enorm. Je weet ook: als jij zwijgt, lopen anderen mogelijk gevaar.",
+    choices: [
+      { id: "4A", text: "Ik geef gedeeltelijke informatie, om tijd te rekken." },
+      { id: "4B", text: "Ik zwijg — wat er ook gebeurt." },
+      { id: "4C", text: "Ik neem alle schuld op me, om anderen te beschermen." }
+    ],
+    samResponse: "Frans nam in zijn verhoor de volledige verantwoordelijkheid op zich. Hij verklaarde dat hij alleen had gehandeld en waarschuwde expliciet dat Van der Veen níet degene was die hem had verraden. Hij probeerde zo zijn collega's te beschermen, zelfs in zijn laatste uren."
+  }
+];
 
 interface WhatWouldYouDoProps {
   heroId?: number; // 1 voor Samuel, 2 voor Bies, etc.
@@ -136,10 +227,22 @@ export default function WhatWouldYouDo({ heroId = 1 }: WhatWouldYouDoProps) {
   const [completed, setCompleted] = useState<boolean>(false);
   
   // Kies de juiste situaties op basis van heroId
-  const activeSituations = heroId === 2 ? biesSituations : samuelSituations;
+  const activeSituations = 
+    heroId === 2 ? biesSituations : 
+    heroId === 4 ? fransSituations :
+    samuelSituations;
   
-  const heroName = heroId === 2 ? "Bies de Lange" : "Samuel Esmeijer";
-  const heroYears = heroId === 2 ? "1896-1943" : "1919-1944";
+  // Stel de juiste naam en jaren in op basis van heroId
+  let heroName = "Samuel Esmeijer";
+  let heroYears = "1919-1944";
+  
+  if (heroId === 2) {
+    heroName = "Bies de Lange";
+    heroYears = "1896-1943";
+  } else if (heroId === 4) {
+    heroName = "Frans Duwaer";
+    heroYears = "1911-1944";
+  }
 
   const handleChoiceSelect = (choiceId: string) => {
     setSelectedChoice(choiceId);
@@ -309,7 +412,7 @@ export default function WhatWouldYouDo({ heroId = 1 }: WhatWouldYouDoProps) {
                             className="flex items-center text-white bg-[#9b3a00]/20 border border-[#FF6B00]/50 py-1 px-3 rounded-sm group transition-colors duration-300 hover:bg-[#9b3a00]/40"
                           >
                             <span className="text-xs font-['Courier_New']">
-                              {currentSituation === situations.length - 1 ? 'Afronden' : 'Volgende situatie'}
+                              {currentSituation === activeSituations.length - 1 ? 'Afronden' : 'Volgende situatie'}
                             </span>
                             <ArrowRightCircle className="w-3 h-3 ml-2 transition-transform group-hover:translate-x-1" />
                           </motion.button>
