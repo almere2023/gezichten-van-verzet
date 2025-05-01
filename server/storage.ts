@@ -170,16 +170,6 @@ export class MemStorage implements IStorage {
       location: "Amsterdam",
       timeframe: "1911-1944",
       imageUrl: "/Frans_Duwaer(c)OGS.png"
-    });rzet",
-      subtitle: "Frans Duwaer gebruikte zijn drukkerij om duizenden vervalste documenten te produceren die levens redden tijdens de bezetting.",
-      description: "",
-      spotifyUrl: "https://open.spotify.com/episode/1ezdL2LcfszVeIyHFB1MWZ",
-      spotifyEmbedId: "1ezdL2LcfszVeIyHFB1MWZ",
-      audioFile: "",
-      duration: "32 minuten",
-      location: "Amsterdam",
-      timeframe: "1911-1944",
-      imageUrl: "/Frans_Duwaer(c)OGS.png"
     });
     
     // Seed locations
