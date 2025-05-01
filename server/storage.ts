@@ -147,7 +147,7 @@ export class MemStorage implements IStorage {
     });
     
     this.addStory({
-      title: "Helena Kuipers-Rietberg: Moeder van het verzet",
+      title: "Helena Kuipers-Rietberg: onderduikers kregen een plek",
       subtitle: "Helena Kuipers-Rietberg was een van de oprichters van de Landelijke Organisatie voor Hulp aan Onderduikers (LO).",
       description: "",
       spotifyUrl: "https://open.spotify.com/episode/6aOHMQCT3DKY5OGNQLvjk0?si=949fcrTXSOyqQ77LC2reBw",

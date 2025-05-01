@@ -103,9 +103,15 @@ export default function QandA() {
               Colofon
             </h3>
             <p className="text-[#e0d9c5] text-base leading-relaxed mb-4 font-['Courier_New']">
-              Gezichten van Verzet is een podcastserie van 1Almere. Het project is inhoudelijk ontwikkeld en geproduceerd 
-              door Vincent Smit, die ook hoofdredacteur is van 1Almere. De teksten zijn geschreven op basis van het boek 
-              Gezichten van Verzetswijk Almere, in samenspraak met de auteurs Marco Penninkhof en Richard Schuurman.
+              Gezichten van Verzet is een experimenteel journalistiek kunstproject van 1Almere. 
+              In onze stad Almere staan straatnamen die verwijzen naar mensen uit het verzet. 
+              Mensen die hun leven riskeerden — en verloren — voor iets groters dan henzelf. 
+              Maar wie ze waren, wat ze dachten, waar ze bang voor waren, wat ze hoopten… dat weten de meesten van ons niet.
+            </p>
+            <p className="text-[#e0d9c5] text-base leading-relaxed mb-4 font-['Courier_New']">
+              Wij wilden hen een stem geven. En ja, daar kun je iets van vinden. Want ze zijn overleden. 
+              Ze kunnen zich niet uitspreken. Wat wij hebben geprobeerd te doen met deze podcast is niet alleen 
+              over hen praten, maar jou als luisteraar het gevoel geven alsof je naast ze staat.
             </p>
             <p className="text-[#e0d9c5] font-medium">
               Meer informatie: <a href="https://www.1almere.nl" className="text-[#FF6B00] hover:text-[#e0d9c5] transition-colors" target="_blank" rel="noopener noreferrer">www.1almere.nl</a>

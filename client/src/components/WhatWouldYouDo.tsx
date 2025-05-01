@@ -331,6 +331,88 @@ export default function WhatWouldYouDo({ heroId = 1 }: WhatWouldYouDoProps) {
   const titleControls = useAnimation();
   const backgroundControls = useAnimation();
   
+  // Event handlers
+  const handleChoiceSelect = (choiceId: string) => {
+    setSelectedChoice(choiceId);
+    setShowResponse(true);
+    
+    // Animate background
+    backgroundControls.start({
+      backgroundColor: "rgba(155, 58, 0, 0.08)",
+      transition: { duration: 1.5, ease: "easeOut" }
+    });
+    
+    // Scroll to response after selection
+    setTimeout(() => {
+      if (responseRef.current) {
+        responseRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 100);
+  };
+
+  const handleNext = () => {
+    // Animation sequence for next situation
+    controls.start({
+      opacity: 0,
+      y: -20,
+      transition: { duration: 0.3 }
+    }).then(() => {
+      if (currentSituation < activeSituations.length - 1) {
+        setCurrentSituation(prev => prev + 1);
+        setSelectedChoice(null);
+        setShowResponse(false);
+        
+        // Reset background color
+        backgroundControls.start({
+          backgroundColor: "rgba(155, 58, 0, 0)",
+          transition: { duration: 0.3 }
+        });
+        
+        // Animate in the new situation
+        controls.start({
+          opacity: 1,
+          y: 0,
+          transition: { 
+            duration: 0.5,
+            type: "spring",
+            stiffness: 100
+          }
+        });
+        
+        // Scroll to top of container
+        if (containerRef.current) {
+          containerRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      } else {
+        setCompleted(true);
+      }
+    });
+  };
+
+  const handleReset = () => {
+    controls.start({
+      opacity: 0,
+      transition: { duration: 0.3 }
+    }).then(() => {
+      setCurrentSituation(0);
+      setSelectedChoice(null);
+      setShowResponse(false);
+      setCompleted(false);
+      
+      // Reset background color
+      backgroundControls.start({
+        backgroundColor: "rgba(155, 58, 0, 0)",
+        transition: { duration: 0.3 }
+      });
+      
+      // Animate in the first situation
+      controls.start({
+        opacity: 1,
+        transition: { duration: 0.5 }
+      });
+    });
+  };
+  
   // Kies de juiste situaties op basis van heroId
   const activeSituations = 
     heroId === 2 ? biesSituations : 
@@ -353,27 +435,7 @@ export default function WhatWouldYouDo({ heroId = 1 }: WhatWouldYouDoProps) {
     heroYears = "1911-1944";
   }
 
-  const handleChoiceSelect = (choiceId: string) => {
-    setSelectedChoice(choiceId);
-    setShowResponse(true);
-  };
 
-  const handleNext = () => {
-    if (currentSituation < activeSituations.length - 1) {
-      setCurrentSituation(prev => prev + 1);
-      setSelectedChoice(null);
-      setShowResponse(false);
-    } else {
-      setCompleted(true);
-    }
-  };
-
-  const handleReset = () => {
-    setCurrentSituation(0);
-    setSelectedChoice(null);
-    setShowResponse(false);
-    setCompleted(false);
-  };
 
   const situation = activeSituations[currentSituation];
 

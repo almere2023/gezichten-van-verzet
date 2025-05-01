@@ -95,7 +95,7 @@ export default function StoryCard({ story }: StoryCardProps) {
       {/* Torn paper edge effect on top */}
       <div className="absolute top-0 left-0 right-0 h-2 z-30">
         <svg width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1000 20" className="fill-[#1a1a1a] opacity-90">
-          <path d="M0,0 Q50,10 100,5 Q150,0 200,10 Q250,20 300,5 Q350,0 400,10 Q450,15 500,5 Q550,0 600,10 Q650,15 700,5 Q750,0 800,10 Q850,15 900,5 Q950,0 1000,10 L1000,0 Z"></path>
+          <path d="M0,20 Q50,10 100,15 Q150,20 200,10 Q250,0 300,15 Q350,20 400,10 Q450,5 500,15 Q550,20 600,10 Q650,5 700,15 Q750,20 800,10 Q850,5 900,15 Q950,20 1000,10 L1000,20 Z"></path>
         </svg>
       </div>
 
