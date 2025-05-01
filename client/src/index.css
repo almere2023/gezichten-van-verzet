@@ -557,7 +557,248 @@
     }
   }
   
-  /* Enhanced hero card hover effect */
+  /* Enhanced hero section effects */
+.hero-3d-container {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+.hero-3d-element {
+  transform: translateZ(20px);
+  transition: transform 0.3s ease;
+}
+
+.hero-3d-element:hover {
+  transform: translateZ(30px) scale(1.05);
+}
+
+/* Typewriter effect for text */
+.typewriter-effect {
+  overflow: hidden;
+  border-right: 2px solid #FF6B00;
+  white-space: nowrap;
+  margin: 0 auto;
+  animation: 
+    typing 3.5s steps(40, end),
+    blink-caret 0.75s step-end infinite;
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+@keyframes blink-caret {
+  from, to { border-color: transparent }
+  50% { border-color: #FF6B00 }
+}
+
+/* Document classification stamps */
+.classified-stamp {
+  position: relative;
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border: 2px solid #FF6B00;
+  color: #FF6B00;
+  transform: rotate(-5deg);
+  font-family: 'Special Elite', cursive;
+  text-transform: uppercase;
+  font-weight: bold;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  opacity: 0.8;
+  text-shadow: 0 0 1px rgba(255, 107, 0, 0.4);
+}
+
+.classified-stamp::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border: 1px dashed currentColor;
+  opacity: 0.7;
+  transform: scale(0.95);
+}
+
+/* Morse code animation */
+.morse-dot {
+  width: 6px;
+  height: 6px;
+  background-color: #FF6B00;
+  border-radius: 50%;
+  display: inline-block;
+  margin: 0 2px;
+  animation: morse-blink 1.5s infinite;
+}
+
+.morse-dash {
+  width: 15px;
+  height: 6px;
+  background-color: #FF6B00;
+  display: inline-block;
+  margin: 0 2px;
+  animation: morse-blink 1.5s infinite;
+  animation-delay: 0.5s;
+}
+
+@keyframes morse-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* File folder/tab system */
+.file-tab {
+  position: relative;
+  padding: 0.5rem 1.25rem;
+  background-color: #1a1a1a;
+  color: white;
+  border-radius: 4px 4px 0 0;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9rem;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 -2px 3px rgba(0,0,0,0.2);
+  transition: all 0.2s ease;
+}
+
+.file-tab.active {
+  background-color: #FF6B00;
+  color: white;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.2), 0 -2px 3px rgba(0,0,0,0.3);
+}
+
+.file-tab:hover:not(.active) {
+  background-color: #303030;
+}
+
+.file-tab::before, .file-tab::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 6px;
+  height: 100%;
+  background-color: inherit;
+}
+
+.file-tab::before {
+  left: -5px;
+  border-radius: 8px 0 0 0;
+  transform: skewX(-15deg);
+}
+
+.file-tab::after {
+  right: -5px;
+  border-radius: 0 8px 0 0;
+  transform: skewX(15deg);
+}
+
+/* Worn edge effect for images */
+.worn-edge-container {
+  position: relative;
+  display: inline-block;
+}
+
+.worn-edge-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent 97%, rgba(0,0,0,0.4) 100%),
+              linear-gradient(135deg, transparent 97%, rgba(0,0,0,0.4) 100%),
+              linear-gradient(225deg, transparent 97%, rgba(0,0,0,0.4) 100%),
+              linear-gradient(315deg, transparent 97%, rgba(0,0,0,0.4) 100%);
+  pointer-events: none;
+}
+
+/* Paper tear effect */
+.torn-paper-top {
+  position: relative;
+}
+
+.torn-paper-top::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background-image: url("data:image/svg+xml,%3Csvg width='100%25' height='100%25' viewBox='0 0 1000 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,0 C100,33 200,66 300,50 C400,33 500,16 600,40 C700,66 800,90 900,75 C950,66 980,33 1000,20 L1000,100 L0,100 Z' fill='%23ffffff'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+}
+
+.torn-paper-bottom {
+  position: relative;
+}
+
+.torn-paper-bottom::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background-image: url("data:image/svg+xml,%3Csvg width='100%25' height='100%25' viewBox='0 0 1000 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,0 C100,33 200,66 300,50 C400,33 500,16 600,40 C700,66 800,90 900,75 C950,66 980,33 1000,20 L1000,100 L0,100 Z' fill='%23ffffff' transform='rotate(180)'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+}
+
+/* Enhanced compass styling */
+.vintage-compass {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background-color: #e0d9c5;
+  background-image: linear-gradient(45deg, #e0d9c5 25%, #d5cbb6 25%, #d5cbb6 50%, #e0d9c5 50%, #e0d9c5 75%, #d5cbb6 75%, #d5cbb6);
+  background-size: 10px 10px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.2), inset 0 0 8px rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transform: rotate(0deg);
+  transition: transform 1s ease;
+}
+
+.vintage-compass:hover {
+  transform: rotate(180deg);
+}
+
+.compass-needle {
+  position: absolute;
+  width: 4px;
+  height: 70px;
+  background: linear-gradient(to bottom, #FF6B00 49%, black 49%, black 51%, white 51%);
+  transform-origin: center center;
+}
+
+.compass-center {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #303030;
+  border: 2px solid #FF6B00;
+  box-shadow: 0 0 5px rgba(0,0,0,0.3);
+}
+
+/* Card transformation effects */
+.card-transform-container {
+  perspective: 1000px;
+}
+
+.card-transform {
+  transition: all 0.5s ease;
+  transform-style: preserve-3d;
+}
+
+.card-transform:hover {
+  transform: rotateY(5deg) rotateX(5deg) scale(1.03);
+  box-shadow: -10px 10px 20px rgba(0,0,0,0.3);
+}
+
+/* Enhanced hero card hover effect */
   .hero-card {
     transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
     overflow: hidden;

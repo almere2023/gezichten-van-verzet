@@ -1,6 +1,7 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronRight, Check, HelpCircle, Award, FileBadge2, BookOpen, ArrowRightCircle } from 'lucide-react';
+import { useState, useRef, useEffect } from 'react';
+import { motion, AnimatePresence, useAnimation, Variants } from 'framer-motion';
+import { ChevronRight, Check, HelpCircle, Award, FileBadge2, BookOpen, ArrowRightCircle, 
+  AlertCircle, Clock, FileWarning, Sparkles, ShieldAlert, Skull, Target, ScrollText } from 'lucide-react';
 
 // Typen voor het keuze verhaal
 type Choice = {
@@ -220,11 +221,115 @@ interface WhatWouldYouDoProps {
   heroId?: number; // 1 voor Samuel, 2 voor Bies, etc.
 }
 
+// Animatievarianten
+const containerVariants: Variants = {
+  hidden: { opacity: 0 },
+  visible: { 
+    opacity: 1,
+    transition: { 
+      staggerChildren: 0.15,
+      delayChildren: 0.2
+    }
+  },
+  exit: {
+    opacity: 0,
+    y: 20,
+    transition: { duration: 0.4 }
+  }
+};
+
+const itemVariants: Variants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { 
+    opacity: 1, 
+    y: 0,
+    transition: { 
+      type: "spring", 
+      stiffness: 150, 
+      damping: 15 
+    } 
+  }
+};
+
+const choiceVariants: Variants = {
+  hidden: { opacity: 0, x: -10 },
+  visible: { 
+    opacity: 1, 
+    x: 0,
+    transition: { 
+      type: "spring", 
+      stiffness: 150 
+    } 
+  },
+  hover: { 
+    scale: 1.02, 
+    boxShadow: "0 5px 15px rgba(0,0,0,0.2)",
+    y: -2,
+    transition: { 
+      type: "spring", 
+      stiffness: 300, 
+      damping: 20 
+    } 
+  },
+  tap: { 
+    scale: 0.98,
+    boxShadow: "0 2px 5px rgba(0,0,0,0.15)",
+    transition: { 
+      type: "spring", 
+      stiffness: 400, 
+      damping: 17 
+    } 
+  },
+  selected: {
+    backgroundColor: "rgba(255, 107, 0, 0.25)",
+    borderColor: "#FF6B00",
+    boxShadow: "0 0 0 2px rgba(255, 107, 0, 0.5)",
+  }
+};
+
+const responseVariants: Variants = {
+  hidden: { opacity: 0, y: 20, height: 0 },
+  visible: { 
+    opacity: 1, 
+    y: 0,
+    height: "auto",
+    transition: { 
+      type: "spring", 
+      stiffness: 100, 
+      damping: 15 
+    } 
+  },
+  exit: {
+    opacity: 0,
+    height: 0,
+    transition: { duration: 0.3 }
+  }
+};
+
+// Pictogrammen voor verschillende typen dilemma's
+const situationIcons = [
+  <ShieldAlert className="text-[#FF6B00]" />,
+  <AlertCircle className="text-[#FF6B00]" />,
+  <FileWarning className="text-[#FF6B00]" />,
+  <Target className="text-[#FF6B00]" />,
+  <Skull className="text-[#FF6B00]" />
+];
+
 export default function WhatWouldYouDo({ heroId = 1 }: WhatWouldYouDoProps) {
+  // State
   const [currentSituation, setCurrentSituation] = useState<number>(0);
   const [selectedChoice, setSelectedChoice] = useState<string | null>(null);
   const [showResponse, setShowResponse] = useState<boolean>(false);
   const [completed, setCompleted] = useState<boolean>(false);
+  
+  // Refs voor scroll animaties
+  const containerRef = useRef<HTMLDivElement>(null);
+  const responseRef = useRef<HTMLDivElement>(null);
+  
+  // Animation controls
+  const controls = useAnimation();
+  const titleControls = useAnimation();
+  const backgroundControls = useAnimation();
   
   // Kies de juiste situaties op basis van heroId
   const activeSituations = 
