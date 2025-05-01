@@ -417,36 +417,75 @@ export default function WhatWouldYouDo({ heroId = 1 }: WhatWouldYouDoProps) {
                       </span>
                     </motion.button>
                     
-                    {/* Sam's reactie direct onder de geselecteerde keuze */}
+                    {/* Sam's reactie direct onder de geselecteerde keuze - verbeterde weergave */}
                     {selectedChoice === choice.id && showResponse && (
                       <motion.div
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: 'auto' }}
                         exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.3 }}
-                        className="mt-1 border-l-2 border-[#FF6B00] bg-[#1a1a1a]/60 p-4 rounded-sm"
+                        transition={{ duration: 0.4 }}
+                        className="mt-3 overflow-hidden relative"
                       >
-                        <div className="flex items-center mb-2">
-                          <Award className="text-[#FF6B00] mr-2" size={16} />
-                          <h5 className="text-white font-['Bebas_Neue'] tracking-wide text-base">
-                            Wat {heroId === 2 ? "Bies" : heroId === 3 ? "Helena" : heroId === 4 ? "Frans" : "Samuel"} deed:
-                          </h5>
-                        </div>
-                        <p className="text-white font-['Courier_New'] text-base leading-relaxed">
-                          {situation.samResponse}
-                        </p>
+                        <div className="absolute top-0 bottom-0 left-0 w-[2px] bg-gradient-to-b from-[#FF6B00] via-[#FF6B00]/70 to-transparent"></div>
                         
-                        <div className="flex justify-end mt-4">
-                          <motion.button 
-                            onClick={handleNext}
-                            whileHover={{ scale: 1.05 }}
-                            className="flex items-center text-white bg-[#9b3a00]/20 border border-[#FF6B00]/50 py-1 px-3 rounded-sm group transition-colors duration-300 hover:bg-[#9b3a00]/40"
+                        <div className="pl-6 pr-4 py-5 bg-[#1a1a1a]/80 rounded-sm border border-[#3d3d3d]/60 backdrop-blur-sm relative">
+                          {/* Vintage paper/card texture overlay */}
+                          <div className="absolute inset-0 opacity-10 mix-blend-overlay bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIj48ZmlsdGVyIGlkPSJhIj48ZmVUdXJidWxlbmNlIGJhc2VGcmVxdWVuY3k9Ii4yIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIiB0eXBlPSJmcmFjdGFsTm9pc2UiLz48ZmVEaWZmdXNlTGlnaHRpbmcgbGlnaHRpbmctY29sb3I9IiNmZmYiIHJlc3VsdD0iZGlmZnVzZSIgc3VyZmFjZVNjYWxlPSIxIj48ZmVEaXN0YW50TGlnaHQgYXppbXV0aD0iNDUiIGVsZXZhdGlvbj0iMzUiLz48L2ZlRGlmZnVzZUxpZ2h0aW5nPjxmZUNvbXBvc2l0ZSBpbj0iZGlmZnVzZSIgaW4yPSJTb3VyY2VHcmFwaGljIiBrMT0iMSIgazI9IjAiIGszPSIwIiBrND0iMCIgb3BlcmF0b3I9ImFyaXRobWV0aWMiIHJlc3VsdD0iY29tcG9zaXRlIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsdGVyPSJ1cmwoI2EpIiBvcGFjaXR5PSIuMSIvPjwvc3ZnPg==')]"></div>
+                          
+                          {/* Film grain effect */}
+                          <div className="absolute inset-0 opacity-20 mix-blend-overlay bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJhIiB4PSIwIiB5PSIwIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjc1IiBzdGl0Y2hUaWxlcz0ic3RpdGNoIi8+PGZlQ29sb3JNYXRyaXggdHlwZT0ic2F0dXJhdGUiIHZhbHVlcz0iMCIvPjwvZmlsdGVyPjxwYXRoIGZpbHRlcj0idXJsKCNhKSIgb3BhY2l0eT0iLjA1IiBkPSJNMCAwaDMwMHYzMDBIMHoiLz48L3N2Zz4=')]"></div>
+                          
+                          {/* "Classified" stamp effect */}
+                          <div className="absolute top-3 right-5 -rotate-12 opacity-15 select-none pointer-events-none">
+                            <div className="border-2 border-[#FF6B00] px-3 py-1 rounded-sm">
+                              <span className="text-[#FF6B00] font-['Special_Elite'] text-base tracking-wider uppercase">Historisch feit</span>
+                            </div>
+                          </div>
+                          
+                          <div className="flex items-center mb-3 relative z-10">
+                            <div className="flex items-center justify-center w-8 h-8 rounded-full bg-[#FF6B00]/20 border border-[#FF6B00]/60 mr-3">
+                              <Award className="text-[#FF6B00]" size={16} />
+                            </div>
+                            <motion.h5 
+                              initial={{ opacity: 0, x: -5 }}
+                              animate={{ opacity: 1, x: 0 }}
+                              transition={{ delay: 0.1, duration: 0.5 }}
+                              className="text-white font-['Bebas_Neue'] tracking-wide text-xl relative inline-block"
+                            >
+                              <span className="relative z-10">Wat {heroId === 2 ? "Bies" : heroId === 3 ? "Helena" : heroId === 4 ? "Frans" : "Samuel"} deed</span>
+                              <div className="absolute left-0 bottom-0 w-full h-[2px] bg-[#FF6B00]/30 -z-10"></div>
+                            </motion.h5>
+                          </div>
+                          
+                          <motion.div 
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            transition={{ delay: 0.2, duration: 0.6 }}
                           >
-                            <span className="text-xs font-['Courier_New']">
-                              {currentSituation === activeSituations.length - 1 ? 'Afronden' : 'Volgende situatie'}
-                            </span>
-                            <ArrowRightCircle className="w-3 h-3 ml-2 transition-transform group-hover:translate-x-1" />
-                          </motion.button>
+                            <p className="text-white font-['Courier_New'] text-base leading-relaxed mb-6 relative z-10">
+                              {situation.samResponse}
+                            </p>
+                              
+                            <div className="flex justify-end mt-5 relative z-10">
+                              <motion.button 
+                                onClick={handleNext}
+                                whileHover={{ scale: 1.05, boxShadow: "0px 2px 8px rgba(255,107,0,0.15)" }}
+                                whileTap={{ scale: 0.98 }}
+                                className="flex items-center text-white bg-[#9b3a00]/20 border border-[#FF6B00]/50 py-2 px-4 rounded-sm group transition-all duration-300 hover:bg-[#9b3a00]/40 overflow-hidden relative"
+                              >
+                                {/* Paper texture overlay */}
+                                <div className="absolute inset-0 opacity-10 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIj48ZmlsdGVyIGlkPSJhIj48ZmVUdXJidWxlbmNlIGJhc2VGcmVxdWVuY3k9Ii4yIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIiB0eXBlPSJmcmFjdGFsTm9pc2UiLz48ZmVEaWZmdXNlTGlnaHRpbmcgbGlnaHRpbmctY29sb3I9IiNmZmYiIHJlc3VsdD0iZGlmZnVzZSIgc3VyZmFjZVNjYWxlPSIxIj48ZmVEaXN0YW50TGlnaHQgYXppbXV0aD0iNDUiIGVsZXZhdGlvbj0iMzUiLz48L2ZlRGlmZnVzZUxpZ2h0aW5nPjxmZUNvbXBvc2l0ZSBpbj0iZGlmZnVzZSIgaW4yPSJTb3VyY2VHcmFwaGljIiBrMT0iMSIgazI9IjAiIGszPSIwIiBrND0iMCIgb3BlcmF0b3I9ImFyaXRobWV0aWMiIHJlc3VsdD0iY29tcG9zaXRlIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsdGVyPSJ1cmwoI2EpIiBvcGFjaXR5PSIuMSIvPjwvc3ZnPg==')]"></div>
+                                
+                                {/* Light sweep effect on hover */}
+                                <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-all duration-1000 ease-in-out"></div>
+                                
+                                <span className="text-sm font-['Bebas_Neue'] tracking-wider relative z-10">
+                                  {currentSituation === activeSituations.length - 1 ? 'Afronden' : 'Volgende situatie'}
+                                </span>
+                                <ArrowRightCircle className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1 duration-300" />
+                              </motion.button>
+                            </div>
+                          </motion.div>
                         </div>
                       </motion.div>
                     )}
