@@ -103,7 +103,12 @@ export default function QandA() {
               Colofon
             </h3>
             <p className="text-[#e0d9c5] text-base leading-relaxed mb-4 font-['Courier_New']">
-              Gezichten van Verzet is een experimenteel journalistiek kunstproject van 1Almere. 
+              Gezichten van Verzet. Een experimenteel journalistiek kunstproject van 1Almere. In deze laatste aflevering 
+              nemen we je mee achter de schermen van Gezichten van Verzet. Hoe is deze serie tot stand gekomen? 
+              Waarom hebben we gekozen voor een AI stem? En hoe zorg je ervoor dat je met respect omgaat 
+              met verhalen van mensen die er niet meer zijn?
+            </p>
+            <p className="text-[#e0d9c5] text-base leading-relaxed mb-4 font-['Courier_New']">
               In onze stad Almere staan straatnamen die verwijzen naar mensen uit het verzet. 
               Mensen die hun leven riskeerden — en verloren — voor iets groters dan henzelf. 
               Maar wie ze waren, wat ze dachten, waar ze bang voor waren, wat ze hoopten… dat weten de meesten van ons niet.
