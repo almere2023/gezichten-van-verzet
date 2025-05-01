@@ -104,7 +104,7 @@ export default function QandA() {
               Colofon
             </h3>
             <p className="text-[#e0d9c5] text-base leading-relaxed mb-4 font-['Courier_New']">
-              Gezichten van Verzet is een podcastserie van 1Almere. Het project is inhoudelijk ontwikkeld en geproduceerd door Vincent Smit, die ook hoofdredacteur is van 1Almere. De teksten zijn geschreven op basis van het boek Gezichten van Verzetswijk Almere, in samenspraak met de auteurs Marco Penninkhof en Richard Schuurman. AI-technologie is ingezet als hulpmiddel bij scripting en voice-over, maar elke aflevering is journalistiek gecontroleerd en met zorg samengesteld.
+              Gezichten van Verzet is een podcastserie van 1Almere. Het project is inhoudelijk ontwikkeld en geproduceerd door Vincent Smit, die ook hoofdredacteur is van 1Almere. De teksten zijn geschreven op basis van het boek Gezichten van Verzetswijk Almere, in samenspraak met de auteurs Marco Penninkhof en Richard Schuurman. AI-technologie is ingezet als hulpmiddel bij scripting en voice-over, maar elke aflevering is journalistiek gecontroleerd en met zorg samengesteld. Ook willen wij het Comité 4 en 5 Mei Almere bedanken. 1Almere en het comité hebben een samenwerkingsverband.
             </p>
             
             <div className="flex flex-col mt-6 space-y-4">
