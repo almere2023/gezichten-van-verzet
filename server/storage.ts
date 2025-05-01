@@ -153,7 +153,7 @@ export class MemStorage implements IStorage {
       spotifyUrl: "https://open.spotify.com/episode/6aOHMQCT3DKY5OGNQLvjk0?si=949fcrTXSOyqQ77LC2reBw",
       spotifyEmbedId: "6aOHMQCT3DKY5OGNQLvjk0",
       audioFile: "",
-      duration: "35 minuten",
+      duration: "11:19 minuten",
       location: "Winterswijk",
       timeframe: "1893-1944",
       imageUrl: "/Helena_Kuipers-Rietberg(c)OGS.jpg"
@@ -166,7 +166,7 @@ export class MemStorage implements IStorage {
       spotifyUrl: "https://open.spotify.com/episode/4eCkJoHpZ3vJh6x8mnsiaX?si=frl4eC_tSAuxDm5tAXmjLg",
       spotifyEmbedId: "4eCkJoHpZ3vJh6x8mnsiaX",
       audioFile: "",
-      duration: "10:23 minuten",
+      duration: "11:07 minuten",
       location: "Amsterdam",
       timeframe: "1911-1944",
       imageUrl: "/Frans_Duwaer(c)OGS.png"
