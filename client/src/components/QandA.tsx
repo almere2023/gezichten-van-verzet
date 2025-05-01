@@ -104,26 +104,27 @@ export default function QandA() {
               Colofon
             </h3>
             <p className="text-[#e0d9c5] text-base leading-relaxed mb-4 font-['Courier_New']">
-              Gezichten van Verzet. Een experimenteel journalistiek kunstproject van 1Almere. In deze laatste aflevering 
-              nemen we je mee achter de schermen van Gezichten van Verzet. Hoe is deze serie tot stand gekomen? 
-              Waarom hebben we gekozen voor een AI stem? En hoe zorg je ervoor dat je met respect omgaat 
-              met verhalen van mensen die er niet meer zijn?
+              Gezichten van Verzet is een podcastserie van 1Almere. Het project is inhoudelijk ontwikkeld en geproduceerd door Vincent Smit, die ook hoofdredacteur is van 1Almere. De teksten zijn geschreven op basis van het boek Gezichten van Verzetswijk Almere, in samenspraak met de auteurs Marco Penninkhof en Richard Schuurman. AI-technologie is ingezet als hulpmiddel bij scripting en voice-over, maar elke aflevering is journalistiek gecontroleerd en met zorg samengesteld.
             </p>
-            <p className="text-[#e0d9c5] text-base leading-relaxed mb-4 font-['Courier_New']">
-              In onze stad Almere staan straatnamen die verwijzen naar mensen uit het verzet. 
-              Mensen die hun leven riskeerden — en verloren — voor iets groters dan henzelf. 
-              Maar wie ze waren, wat ze dachten, waar ze bang voor waren, wat ze hoopten… dat weten de meesten van ons niet.
-            </p>
-            <p className="text-[#e0d9c5] text-base leading-relaxed mb-4 font-['Courier_New']">
-              Wij wilden hen een stem geven. En ja, daar kun je iets van vinden. Want ze zijn overleden. 
-              Ze kunnen zich niet uitspreken. Wat wij hebben geprobeerd te doen met deze podcast is niet alleen 
-              over hen praten, maar jou als luisteraar het gevoel geven alsof je naast ze staat.
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-between mt-6">
-              <p className="text-[#e0d9c5] font-medium mb-4 sm:mb-0">
+            
+            <div className="flex flex-col mt-6 space-y-4">
+              <p className="text-[#e0d9c5] font-medium">
                 Meer informatie: <a href="https://www.1almere.nl" className="text-[#FF6B00] hover:text-[#e0d9c5] transition-colors" target="_blank" rel="noopener noreferrer">www.1almere.nl</a>
               </p>
-              <div className="flex items-center relative">
+              
+              <a href="https://4en5meialmere.nl/de-verzetswijk/" 
+                 className="inline-flex items-center justify-center py-3 px-5 bg-[#FF6B00]/10 hover:bg-[#FF6B00]/20 border border-[#FF6B00]/30 text-[#e0d9c5] rounded-md transition-all duration-300 group max-w-full"
+                 target="_blank" 
+                 rel="noopener noreferrer">
+                <span className="text-sm font-['Courier_New'] text-center">
+                  en lees hier meer over het boek dat journalisten Marco Penninkhof en Richard Schuurman schreven over de verzetswijk
+                </span>
+                <svg className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                  <path fillRule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clipRule="evenodd" />
+                </svg>
+              </a>
+              
+              <div className="flex items-center relative mt-4">
                 <div className="absolute inset-0 bg-[#9b3a00]/10 mix-blend-overlay rounded-md"></div>
                 <div className="relative p-2 border border-[#FF6B00]/20 rounded-md bg-[#1a1a1a] shadow-[0_0_15px_rgba(255,107,0,0.1)]">
                   <img src={almereLogoImg} alt="1Almere logo" className="h-10 w-auto relative z-10" />
