@@ -44,16 +44,22 @@ export default function StoryModal({ story, open, onOpenChange }: StoryModalProp
   // URLs voor specifieke Spotify episodess
   let spotifyEpisodeUrl;
   
-  // Gebruik de correcte episode ID voor elke verzetsheld
+  // Gebruik de correcte episode ID uit de database
   if (story.id === 1) {
     // Samuel Esmeijer episode
     spotifyEpisodeUrl = "https://open.spotify.com/embed/episode/5er0vfLKgvF5R1gNHgN3gL?utm_source=generator";
   } else if (story.id === 2) {
     // Reinder 'Bies' de Lange episode
     spotifyEpisodeUrl = "https://open.spotify.com/embed/episode/6c3CAo3VBADkswX15ctrue?utm_source=generator";
+  } else if (story.id === 3) {
+    // Helena Kuipers episode
+    spotifyEpisodeUrl = "https://open.spotify.com/embed/episode/6aOHMQCT3DKY5OGNQLvjk0?utm_source=generator";
+  } else if (story.id === 4) {
+    // Frans Duwaer episode
+    spotifyEpisodeUrl = "https://open.spotify.com/embed/episode/4eCkJoHpZ3vJh6x8mnsiaX?utm_source=generator";
   } else {
-    // Voor alle andere verhalen gebruiken we voorlopig Samuel's episode
-    spotifyEpisodeUrl = "https://open.spotify.com/embed/episode/5er0vfLKgvF5R1gNHgN3gL?utm_source=generator";
+    // Fallback
+    spotifyEpisodeUrl = `https://open.spotify.com/embed/episode/${story.spotifyEmbedId}?utm_source=generator`;
   }
   
   return (
