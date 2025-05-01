@@ -4,7 +4,7 @@ import { Story } from '@shared/schema';
 import StoryCard from './StoryCard';
 import StoryModal from './StoryModal';
 import useEmblaCarousel from 'embla-carousel-react';
-import { ArrowLeft, ArrowRight, SwipeIcon } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useIsMobile } from '@/hooks/use-mobile';
 import samuelFoto from '@assets/Samuel_Esmeijer(c)OGS.jpg';
 import helenaFoto from '@assets/Helena_Kuipers-Rietberg(c)OGS.jpg';
